@@ -1,0 +1,14 @@
+{
+ "name": "phoenix",
+ "source": "film 16:23 (983 s), lifted by cut_set.py",
+ "facing": 1,
+ "alpha_input": true,
+ "joints": {"tail": [470, 540], "chest": [540, 330], "sh_b": [470, 370], "tip_b": [20, 470], "sh_f": [610, 370], "tip_f": [1060, 70]},
+ "parts": [
+  {"name": "body", "parent": null, "pivot": "tail", "bone": ["tail", "chest"], "z": 0},
+  {"name": "wing_b", "parent": "body", "pivot": "sh_b", "bone": ["sh_b", "tip_b"], "z": -1},
+  {"name": "wing_f", "parent": "body", "pivot": "sh_f", "bone": ["sh_f", "tip_f"], "z": 1}
+ ],
+ "zones": [],
+ "cap": 1.0
+}

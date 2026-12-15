@@ -10,13 +10,16 @@ if u != 1:   # small generated sketches: enlarge first so parts are cut at stage
     for z in spec.get("zones", []): z["poly"] = [sc(p) for p in z["poly"]]
     for k in ("crop", "seed"):
         if k in spec: spec[k] = [int(x * u) for x in spec[k]]
-a = paper.alpha_of(im, k=int(151 * max(1, u / 2)))
-x0, y0, x1, y1 = spec.get("crop", [0, 0, im.shape[1], im.shape[0]])
-a = paper.keep_component(a, spec.get("seed"), bbox=(x0, y0, x1, y1))
-a = np.clip((a - 0.12) / 0.55, 0, 1)
+if spec.pop("alpha_input", False):   # the image is already a lifted alpha (white = paper), e.g. a set cutout
+    a = im[:, :, 0].astype(np.float32) / 255
+else:
+    a = paper.alpha_of(im, k=int(151 * max(1, u / 2)))
+    x0, y0, x1, y1 = spec.get("crop", [0, 0, im.shape[1], im.shape[0]])
+    a = paper.keep_component(a, spec.get("seed"), bbox=(x0, y0, x1, y1))
+    a = np.clip((a - 0.12) / 0.55, 0, 1)
 lab = puppet.cut(a, spec, out, cap=spec.get("cap", 1.0), metric=spec.get("metric", "geodesic"), tab=spec.get("tab", 1.6))
 rng = np.random.default_rng(3); cols = rng.integers(60, 255, (len(spec["parts"]), 3))
-vis = np.full(im.shape, 235, np.uint8); m = a > 0.3
+vis = np.full(a.shape + (3,), 235, np.uint8); m = a > 0.3
 vis[m] = cols[lab[m]]
 for p in spec["parts"]:
     j = spec["joints"][p["pivot"]]; cv2.circle(vis, (int(j[0]), int(j[1])), 7, (0, 0, 0), 2)

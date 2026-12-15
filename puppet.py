@@ -144,6 +144,9 @@ def cut(alpha, spec, out_dir, cap=1.0, weights=None, metric="geodesic", tab=1.6,
         cv2.imwrite(os.path.join(out_dir, p["name"] + ".png"), crop)
         p["offset"] = [int(x0), int(y0)]
     spec = dict(spec, size=[w, h], joints={k: [float(v[0]), float(v[1])] for k, v in J.items()})
+    old = os.path.join(out_dir, "puppet.json")
+    if os.path.exists(old) and "variants" in json.load(open(old)):   # keep spare parts registered across a recut
+        spec["variants"] = json.load(open(old))["variants"]
     spec["seams"] = [[n, [float(a[0]), float(a[1])], [float(b[0]), float(b[1])]] for n, a, b in seams]
     json.dump(spec, open(os.path.join(out_dir, "puppet.json"), "w"), indent=1)
     return lab
@@ -159,6 +162,13 @@ class Puppet:
         s.idx = {p["name"]: i for i, p in enumerate(s.parts)}
         s.img = [cv2.imread(os.path.join(d, p["name"] + ".png"), cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255 for p in s.parts]
         s.order = sorted(range(len(s.parts)), key=lambda i: s.parts[i].get("z", 0))
+        # replacement parts: puppet.json "variants": {part: {name: [ox, oy]}}, image variants/<part>/<name>.png.
+        # A pose picks one with "@<part>": "<name>"; same pivot, same parent, swapped like a spare paper hand.
+        s.var = {}
+        for part, vs in s.spec.get("variants", {}).items():
+            for vn, off in vs.items():
+                im = cv2.imread(os.path.join(d, "variants", part, vn + ".png"), cv2.IMREAD_GRAYSCALE)
+                if im is not None: s.var[(part, vn)] = (im.astype(np.float32) / 255, off)
         root = [p for p in s.parts if p["parent"] is None][0]
         s.root = root["name"]
         b = s.parts[s.idx[s.root]]["bone"]
@@ -235,8 +245,10 @@ class Puppet:
         H, W = canvas_a.shape
         Ms = s.world(pose)
         for i in s.order:
-            p = s.parts[i]; img = s.img[i]
-            ox, oy = p["offset"]; h, w = img.shape
+            p = s.parts[i]; img = s.img[i]; ox, oy = p["offset"]
+            v = pose.get("@" + p["name"])
+            if v and (p["name"], v) in s.var: img, (ox, oy) = s.var[(p["name"], v)]
+            h, w = img.shape
             M = Ms[i] @ np.array([[1, 0, ox], [0, 1, oy], [0, 0, 1]], np.float64)
             cs = (M @ np.array([[0, w, 0, w], [0, 0, h, h], [1, 1, 1, 1]], np.float64))[:2]
             x0, y0 = np.floor(cs.min(1)).astype(int) - 1; x1, y1 = np.ceil(cs.max(1)).astype(int) + 1

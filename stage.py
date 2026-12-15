@@ -39,8 +39,9 @@ GAITS = {
 
 
 class Actor:
-    def __init__(s, pup, scale, ground, path, gait="profile", stride=70.0, poses=(), z=0, arms_walk=None):
+    def __init__(s, pup, scale, ground, path, gait="profile", stride=70.0, poses=(), z=0, arms_walk=None, swaps=()):
         s.p, s.scale, s.ground, s.path, s.gait, s.stride, s.poses, s.z = pup, scale, ground, list(path), gait, stride, list(poses), z
+        s.swaps = sorted(swaps, key=lambda k: k[0])   # [(t, {part: variant or None})]: replacement parts, cut not tweened
         s.arms_walk = arms_walk or {}
         s.phase, s.amp, s.last_x, s.face = 0.0, 0.0, None, 1.0
         rp = pup.J[pup.parts[pup.idx[pup.root]]["pivot"]]
@@ -55,54 +56,70 @@ class Actor:
         s.amp += ((1.0 if moving else 0.0) - s.amp) * min(1.0, dt * 6)
         if moving:
             s.phase += abs(v) * dt / s.stride * math.pi
-            want = 1.0 if v > 0 else -1.0
+            if abs(v) > 6.0: s.face = 1.0 if v > 0 else -1.0     # turning round is a cut: the paper is flipped between exposures
         else:
-            want = s.face if not hasattr(s, "face_keys") else track(s.face_keys, t)
             s.phase += (round(s.phase / math.pi) * math.pi - s.phase) * min(1.0, dt * 8)   # settle feet together
-        if hasattr(s, "face_keys") and not moving: want = track(s.face_keys, t)
-        s.face += (want - s.face) * min(1.0, dt * 7)          # turning = a quick card flip
+        if hasattr(s, "face_keys") and not moving:            # keyed facing holds, then cuts (no tween)
+            for tk, f in s.face_keys:
+                if tk <= t: s.face = float(f)
         g = GAITS[s.gait](s.phase, s.amp)
         bob = g.pop("_bob")
         for k, a in s.arms_walk.items(): g[k] = g.get(k, 0.0) + a * s.amp * math.sin(s.phase)
         ges = track(s.poses, t, {}) or {}
         pose = {k: g.get(k, 0.0) + ges.get(k, 0.0) for k in set(g) | set(ges) if not k.startswith("_")}
         lift = ges.get("_y", 0.0)
-        sx = s.face if abs(s.face) > 0.06 else math.copysign(0.06, s.face)
+        sx = s.face
         pose["root"] = (x, s.ground - s.hip_h + bob + lift, ges.get("_lean", 0.0) * sx, s.scale, sx)
+        for tk, sw in s.swaps:                        # a swap holds until the next one, like a stop-motion replacement
+            if tk > t: break
+            for k, v in sw.items(): pose["@" + k] = v
         return pose
 
 
 class Prop:
-    """A rigid paper cutout (bird, carpet...): path of (t, x, y), gentle bob and wing-like squash."""
-    def __init__(s, img, keys, scale=0.3, z=0, flap=0.0):
-        s.img, s.keys, s.scale, s.z, s.flap = img, keys, scale, z, flap
+    """A flying paper cutout, animated like stop motion: everything is held for `hold` frames (on twos),
+    then cut to the next position. A jointed prop (a Puppet with wings) beats through a cycle of held wing
+    positions; nothing is ever scaled or squashed. Size stays fixed, since scale would mean moving along
+    the camera axis. Turning round is a cut (flip)."""
+    FLAP = [0.45, 0.15, -0.2, -0.5, -0.2, 0.15]           # wing_b angle per held drawing; wing_f mirrors it
+    def __init__(s, pup, keys, scale=0.3, z=0, hold=2, fps=24, wings=("wing_b", "wing_f"), lift=10.0):
+        s.p, s.keys, s.scale, s.z, s.hold, s.fps, s.wings, s.lift = pup, keys, scale, z, hold, fps, wings, lift
     def render(s, canvas, t):
+        step = s.hold / s.fps
+        t = math.floor(t / step + 1e-6) * step              # held for `hold` exposures, then moved
         if t < s.keys[0][0] or t > s.keys[-1][0]: return
-        x = track([(k[0], k[1]) for k in s.keys], t); y = track([(k[0], k[2]) for k in s.keys], t)
-        nxt = track([(k[0], k[1]) for k in s.keys], t + 0.05); sx = -1 if nxt < x else 1
-        h, w = s.img.shape
-        sy = s.scale * (1 + s.flap * math.sin(t * 7)); sc = s.scale
-        M = np.float32([[sc * sx, 0, x - sc * sx * w / 2], [0, sy, y + 6 * math.sin(t * 3.5) - sy * h / 2]])
-        wa = cv2.warpAffine(s.img, M, (canvas.shape[1], canvas.shape[0]), flags=cv2.INTER_LINEAR, borderValue=0)
-        np.maximum(canvas, wa, out=canvas)
+        xs = [(k[0], k[1]) for k in s.keys]
+        x = track(xs, t); y = track([(k[0], k[2]) for k in s.keys], t)
+        sx = -1 if track(xs, t + 0.1) < x else 1
+        i = int(round(t / step)) % len(s.FLAP); a = s.FLAP[i]
+        y += -s.lift * a                                     # the body rides up on the downstroke
+        s.p.render(canvas, {"root": (x, y, 0.0, s.scale, sx), s.wings[0]: a, s.wings[1]: -a})
 
 
 class Scene:
-    def __init__(s, W, H, back, front, tint, actors, props=(), fps=24, film=None, title=None):
-        s.W, s.H, s.back, s.front, s.tint, s.actors, s.props, s.fps = W, H, back, front, tint, actors, list(props), fps
+    def __init__(s, W, H, back, front, tint, actors, props=(), fps=24, film=None, title=None, on=2):
+        """on: exposures per drawing. 2 = 'on twos' as in stop motion: puppets are moved, then held for two
+        frames while the camera (grain, flicker, weave) keeps running. 1 = smooth, for comparison."""
+        s.W, s.H, s.back, s.front, s.tint, s.actors, s.props, s.fps, s.on = W, H, back, front, tint, actors, list(props), fps, on
+        s.held = None
         s.light = lb.backlight(H, W, tint, cy=0.42, spread=1.0)
         s.film = film or lb.Film(seed=1)
         s.t_prev = None; s.last_poses = {}
 
     def frame(s, t, fade=1.0):
-        dt = 1.0 / s.fps if s.t_prev is None else t - s.t_prev; s.t_prev = t
-        mid = np.zeros((s.H, s.W), np.float32)                      # birds fly between forest and palms
-        for pr in s.props: pr.render(mid, t)
-        act = np.zeros((s.H, s.W), np.float32)
-        s.last_poses = {}
-        for a in sorted(s.actors, key=lambda a: a.z):
-            po = a.pose(t, dt); s.last_poses[a.p.name] = po
-            a.p.render(act, po)
+        step = s.on / s.fps
+        tq = math.floor(t / step + 1e-6) * step                     # the time of the current drawing
+        if s.held is None or s.held[0] != tq:                       # move the paper only on a new drawing
+            dt = step if s.t_prev is None else tq - s.t_prev; s.t_prev = tq
+            mid = np.zeros((s.H, s.W), np.float32)                  # birds fly between forest and palms
+            for pr in s.props: pr.render(mid, tq)
+            act = np.zeros((s.H, s.W), np.float32)
+            s.last_poses = {}
+            for a in sorted(s.actors, key=lambda a: a.z):
+                po = a.pose(tq, dt); s.last_poses[a.p.name] = po
+                a.p.render(act, po)
+            s.held = (tq, mid, act)
+        _, mid, act = s.held
         img = lb.compose(s.light * fade, [(s.back, 1.0), (mid, 1.0), (act, 1.0), (s.front, 1.0)])
         return img, act
 

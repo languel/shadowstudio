@@ -37,7 +37,11 @@ achmed = Actor(pp.Puppet(f"{A}/pup/achmed"), 0.40, GROUND,
                       (14.4, {}), (15.0, {"_lean": -0.16, "forearm_a": -0.7, "forearm_b": -0.9, "head": -0.2}),
                       (17.8, {"_lean": -0.12, "forearm_a": -0.7, "forearm_b": -0.9, "head": -0.2}),
                       (19.0, {}), (20.6, {}), (21.4, {"forearm_a": -0.35, "hand_a": 0.2, "head": 0.08}),
-                      (24, {"forearm_a": -0.35, "hand_a": 0.2, "head": 0.08})])
+                      (24, {"forearm_a": -0.35, "hand_a": 0.2, "head": 0.08})],
+               # replacement parts, cut in (never tweened): greeting words, a startled fist, words again
+               swaps=[(8.7, {"head": "speak"}), (9.05, {"head": None}), (9.3, {"head": "speak"}), (9.7, {"head": None}),
+                      (15.0, {"hand_a": "fist"}), (18.6, {"hand_a": None}),
+                      (21.5, {"head": "speak"}), (21.9, {"head": None}), (22.2, {"head": "speak"}), (22.6, {"head": None})])
 
 if who == "wildman":
     stranger = Actor(pp.Puppet(f"{A}/pup/wildman"), 0.28, GROUND,
@@ -46,7 +50,9 @@ if who == "wildman":
                             (15.6, {"arm": -1.2, "hand": -0.5, "head": -0.3, "_lean": -0.1}),
                             (16.6, {"arm": 0.1, "head": 0.35, "_lean": 0.3, "thigh_f": -0.25, "shin_f": 0.3}),
                             (18.4, {"arm": 0.1, "head": 0.35, "_lean": 0.3, "thigh_f": -0.25, "shin_f": 0.3}),
-                            (19.4, {"arm": -0.25, "hand": 0.2, "_lean": 0.06}), (24, {"arm": -0.25, "hand": 0.2, "_lean": 0.06})])
+                            (19.4, {"arm": -0.25, "hand": 0.2, "_lean": 0.06}), (24, {"arm": -0.25, "hand": 0.2, "_lean": 0.06})],
+                     swaps=[(14.4, {"head": "roar", "hand": "open"}), (15.7, {"head": None}), (16.4, {"hand": None}),
+                            (19.6, {"hand": "open"})])
 else:
     stranger = Actor(pp.Puppet(f"{A}/pup/sorcerer"), 0.25, GROUND,
                      path=[(8.5, 1100), (13.5, 620), (24, 620)], gait="hop", stride=30, z=0,
@@ -54,11 +60,12 @@ else:
                             (15.6, {"upper_l": 0.95, "fore_l": -0.5, "upper_r": -0.95, "fore_r": 0.5, "head": 0.1, "_y": -14}),
                             (16.6, {"upper_l": -0.4, "fore_l": 0.6, "upper_r": 0.4, "fore_r": -0.6, "head": -0.15, "_lean": 0.18, "_y": 8}),
                             (18.4, {"upper_l": -0.4, "fore_l": 0.6, "upper_r": 0.4, "fore_r": -0.6, "head": -0.15, "_lean": 0.18, "_y": 8}),
-                            (19.4, {"upper_l": 0.35, "upper_r": 0.1, "fore_l": -0.3}), (24, {"upper_l": 0.35, "upper_r": 0.1, "fore_l": -0.3})])
+                            (19.4, {"upper_l": 0.35, "upper_r": 0.1, "fore_l": -0.3}), (24, {"upper_l": 0.35, "upper_r": 0.1, "fore_l": -0.3})],
+                     swaps=[(14.4, {"hand_l": "point"}), (16.4, {"hand_l": None}), (19.6, {"hand_l": "point"})])
 
-bird = cv2.imread(f"{A}/sets/phoenix.png", cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
-props = [Prop(bird, [(0.3, -200, 170), (4.0, 420, 120), (7.5, 1150, 190)], scale=0.22, flap=0.08),
-         Prop(bird, [(19.0, 1150, 150), (24.5, -250, 110)], scale=0.16, flap=0.08)]
+bird = pp.Puppet(f"{A}/pup/phoenix")   # cut from the film's phoenix: body and two wings
+props = [Prop(bird, [(0.3, -200, 170), (4.0, 420, 120), (7.5, 1150, 190)], scale=0.22),
+         Prop(bird, [(19.0, 1150, 150), (24.5, -250, 110)], scale=0.16)]
 scene = Scene(W, H, back, front, "night", [stranger, achmed], props, fps=FPS)
 if PASS: scene.film = lb.Film(seed=1, grain=0.015, soft=0.0)   # the pass brings its own grain and edge
 
