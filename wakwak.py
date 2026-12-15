@@ -42,10 +42,10 @@ achmed = Actor(pp.Puppet(f"{A}/pup/achmed"), 0.40, GROUND,
 if who == "wildman":
     stranger = Actor(pp.Puppet(f"{A}/pup/wildman"), 0.28, GROUND,
                      path=[(8.5, 1080), (13.5, 610), (24, 610)], stride=38, z=0, arms_walk={"arm": 0.2},
-                     poses=[(0, {}), (13.6, {}), (14.4, {"arm": -1.0, "hand": -0.5, "head": -0.08, "_lean": -0.1}),
-                            (15.6, {"arm": -1.0, "hand": -0.5, "head": -0.08, "_lean": -0.1}),
-                            (16.6, {"arm": 0.1, "head": 0.08, "_lean": 0.36, "thigh_f": -0.25, "shin_f": 0.3}),
-                            (18.4, {"arm": 0.1, "head": 0.08, "_lean": 0.36, "thigh_f": -0.25, "shin_f": 0.3}),
+                     poses=[(0, {}), (13.6, {}), (14.4, {"arm": -1.2, "hand": -0.5, "head": -0.3, "_lean": -0.1}),
+                            (15.6, {"arm": -1.2, "hand": -0.5, "head": -0.3, "_lean": -0.1}),
+                            (16.6, {"arm": 0.1, "head": 0.35, "_lean": 0.3, "thigh_f": -0.25, "shin_f": 0.3}),
+                            (18.4, {"arm": 0.1, "head": 0.35, "_lean": 0.3, "thigh_f": -0.25, "shin_f": 0.3}),
                             (19.4, {"arm": -0.25, "hand": 0.2, "_lean": 0.06}), (24, {"arm": -0.25, "hand": 0.2, "_lean": 0.06})])
 else:
     stranger = Actor(pp.Puppet(f"{A}/pup/sorcerer"), 0.25, GROUND,

@@ -11,7 +11,7 @@ The scene format and puppets don't depend on the renderer, so H3 or another diff
 | Station | File | What it does |
 |---|---|---|
 | Lift paper | `paper.py` | Alpha is how much backlight the paper blocks. The backlight is a smooth bright envelope, so tints and vignettes divide out. Thin set paper keeps its grey. |
-| Cutting table | `cut_puppet.py`, `rigs/*.json` | Joints, bones and optional zones are marked on one frame. Each pixel goes to its nearest bone within its zone. Child parts get a round paper cap at the pivot (the hinge), sized by `cap`. |
+| Cutting table | `cut_puppet.py`, `rigs/*.json`, `bend_test.py` | Joints and bones are marked on one frame. The cut has three steps. First, at each joint, a **seam** at the narrowest crossing of the paper, stopping where the paper ends. Second, every other pixel goes to the bone it reaches by travelling **along the paper**, so a strand of hair goes with what it grows from. Third, **overlapping tabs** on both sides of each joint plus a round hinge cap (`cap`, `tab`). Zones are optional; only the Sorcerer's skirt needs one. `bend_test.py` bends every joint about 30° both ways to show tears. |
 | Cutting table (new characters) | `gen_character.py` | sd-turbo makes one-step sketches of a paper-cut character, which are then cut exactly like film frames. |
 | Sets | `cut_set.py` | An empty plate is split into `front` (solid paper: palms, ground, mask) and `back` (translucent layers). |
 | Puppets | `puppet.py` | Each part keeps its source-frame coordinates, so a pose is one rotation per part. `retarget()` turns a stick figure into a pose. |
@@ -39,6 +39,7 @@ Sources: *Die Abenteuer des Prinzen Achmed* (1926), the BFI tinted print as host
 | 16:23 | Phoenix |
 
 ## Known limits
-- **Cutting one picture into parts leaves seams** wherever the shape runs across a joint, such as hair, a cloak or a mane. Reiniger designed her puppets for jointing. The next cutting table should generate or draw characters as separate overlapping parts, like a character sheet with detached limbs.
+- **The second-pass cutter fixes most tears at joints** (`results/v7_studio/bend_before_after.jpg`). What remains is a short straight cut at the Sorcerer's skirt hem.
+- **Parts are single pieces of paper.** Hands can't open and faces can't change. Reiniger cut replacement parts for that, and generating them belongs on the cutting table next.
 - **Profile puppets can't turn their heads.** Turning is a card flip of the whole figure, as in the film.
 - **Feet are cut off at the bottom of the source frames.** The ground strip of the set hides them, as Reiniger's ground rows often do.

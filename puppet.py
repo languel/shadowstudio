@@ -25,32 +25,117 @@ def seg_dist(h, w, a, b):
     return np.hypot(xx - (a[0] + t * d[0]), yy - (a[1] + t * d[1]))
 
 
-def cut(alpha, spec, out_dir, cap=1.0, weights=None):
+def geodesic(paper, seeds, max_iter=4000):
+    """Distance travelled *along the paper* from seed pixels (8-neighbour wavefront).
+    A strand of hair belongs to whatever it grows from, not to whatever bone happens to be nearest."""
+    INF = np.float32(1e9)
+    d = np.where(seeds & paper, np.float32(0), INF).astype(np.float32)
+    k = np.ones((3, 3), np.uint8)
+    for _ in range(max_iter):
+        n = cv2.erode(d, k) + 1.0
+        n[~paper] = INF
+        nd = np.minimum(d, n)
+        if np.array_equal(nd, d): break
+        d = nd
+    return d
+
+
+def seam(solid, pv, bone_dir, reach, margin=6):
+    """The shortest cut through the paper across a joint: try lines through the pivot, roughly across
+    the child bone, and keep the one that crosses the least paper within `reach`. The returned segment
+    stops where the paper stops (plus a margin), so it never slices through hair further out."""
+    best = None
+    base = math.atan2(bone_dir[1], bone_dir[0]) + math.pi / 2
+    for da in np.linspace(-1.0, 1.0, 41):
+        a = base + da; d = np.float32([math.cos(a), math.sin(a)])
+        ends = []
+        for side in (-1, 1):                      # walk out from the pivot until the paper ends (or reach)
+            r = 1
+            while r < reach:
+                x, y = (pv + side * r * d).astype(int)
+                if not (0 <= x < solid.shape[1] and 0 <= y < solid.shape[0]) or not solid[y, x]: break
+                r += 1
+            ends.append(r)
+        cost = sum(ends) + 0.15 * abs(da) * reach    # prefer cutting straight across the limb
+        if best is None or cost < best[0]: best = (cost, d, ends)
+    _, d, (r0, r1) = best
+    return pv - d * (r0 + margin), pv + d * (r1 + margin)
+
+
+def cut(alpha, spec, out_dir, cap=1.0, weights=None, metric="geodesic", tab=1.6, ds=2):
     """alpha: HxW float 0..1 silhouette (1 = paper). spec: dict with joints and parts (see module doc).
-    Each pixel goes to the nearest bone; each child part gets a round cap at its pivot so it can rotate
-    without opening a gap (the paper hinge). Optional spec['cuts'][part] = list of polygons forced to that part."""
+
+    1. Label: each paper pixel goes to the bone it is closest to *along the paper* (metric="geodesic"),
+       or in a straight line (metric="euclid", the first cutter). Optional zones restrict which parts a
+       region may go to.
+    2. Hinge: each child part gets a round paper cap at its pivot (radius = cap x local thickness).
+    3. Tabs: on both sides of every joint the neighbour's paper within tab x thickness of the pivot is
+       copied in (eroded a little so it hides inside the outline). Like Reiniger's overlapping card:
+       when the joint bends, the overlap covers the cut instead of opening a wedge."""
     os.makedirs(out_dir, exist_ok=True)
     h, w = alpha.shape
     J = {k: np.float32(v) for k, v in spec["joints"].items()}
-    parts = spec["parts"]
-    D = np.stack([seg_dist(h, w, J[p["bone"][0]], J[p["bone"][1]]) * (weights or {}).get(p["name"], 1.0) for p in parts])
+    parts = spec["parts"]; names = [p["name"] for p in parts]
+    paper = alpha > 0.05
+    seams = []
+    if metric == "geodesic":
+        hs, ws = h // ds, w // ds
+        solid0 = alpha > 0.5
+        wall = np.zeros((h, w), np.uint8)
+        for p in parts:                           # a paper wall at the narrowest crossing of every joint
+            if p["parent"] is None: continue
+            pv = J[p["pivot"]]; bd = J[p["bone"][1]] - J[p["bone"][0]]
+            t = float(cv2.distanceTransform(solid0.astype(np.uint8), cv2.DIST_L2, 5)[int(pv[1]), int(pv[0])])
+            a, b = seam(solid0, pv, bd, reach=max(40.0, 6 * t))
+            seams.append((p["name"], a, b)); cv2.line(wall, tuple(np.int32(a)), tuple(np.int32(b)), 1, 2 * ds + 1)
+        pap_s = cv2.resize((paper & (wall == 0)).astype(np.uint8), (ws, hs), interpolation=cv2.INTER_NEAREST) > 0
+        D = []
+        for p in parts:
+            sd = np.zeros((hs, ws), np.uint8)
+            a, b = J[p["bone"][0]] / ds, J[p["bone"][1]] / ds
+            a = a + (b - a) * 0.12; b = b - (b - a) * 0.12   # seed the bone's middle: its ends sit on the walls
+            cv2.line(sd, tuple(np.int32(a)), tuple(np.int32(b)), 1, 3)
+            seeds = (sd > 0) & pap_s
+            if not seeds.any():   # bone lies off the paper (a hidden upper arm): seed at the nearest paper
+                ys, xs = np.nonzero(pap_s); c = (a + b) / 2
+                i = np.argmin((xs - c[0]) ** 2 + (ys - c[1]) ** 2); seeds = np.zeros_like(pap_s); seeds[ys[i], xs[i]] = True
+            g = geodesic(pap_s, seeds)
+            g = cv2.resize(g, (w, h), interpolation=cv2.INTER_NEAREST)
+            e = seg_dist(h, w, J[p["bone"][0]], J[p["bone"][1]])
+            D.append(np.where(g < 1e8, g * ds, 1e6 + e) * (weights or {}).get(p["name"], 1.0))
+        D = np.stack(D).astype(np.float32)
+    else:
+        D = np.stack([seg_dist(h, w, J[p["bone"][0]], J[p["bone"][1]]) * (weights or {}).get(p["name"], 1.0) for p in parts])
     # zones: [{"poly": [[x,y],...], "parts": [names]}]; a pixel in a zone may only go to that zone's parts (first zone wins)
     taken = np.zeros((h, w), bool)
-    names = [p["name"] for p in parts]
     for z in spec.get("zones", []):
         m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.int32(z["poly"])], 1); m = (m > 0) & ~taken
         for i, n in enumerate(names):
             if n not in z["parts"]: D[i][m] = np.inf
         taken |= m
     lab = D.argmin(0)
-    paper = alpha > 0.05
-    thick = cv2.distanceTransform((alpha > 0.5).astype(np.uint8), cv2.DIST_L2, 5)
+    solid = alpha > 0.5
+    thick = cv2.distanceTransform(solid.astype(np.uint8), cv2.DIST_L2, 5)
+    own = [(lab == i) & paper for i in range(len(parts))]
+    masks = [o.astype(np.float32) * alpha for o in own]
+    inner = cv2.erode(solid.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
     for i, p in enumerate(parts):
-        m = ((lab == i) & paper).astype(np.float32) * alpha
-        if p["parent"] is not None:
-            pv = J[p["pivot"]]; r = max(3.0, float(thick[int(pv[1]), int(pv[0])]) * cap)
-            disc = np.zeros((h, w), np.uint8); cv2.circle(disc, (int(round(pv[0])), int(round(pv[1]))), int(round(r)), 1, -1)
-            m = np.maximum(m, disc.astype(np.float32) * (alpha > 0.5))
+        if p["parent"] is None: continue
+        pi = names.index(p["parent"])
+        pv = J[p["pivot"]]; t = max(3.0, float(thick[int(pv[1]), int(pv[0])]))
+        disc = np.zeros((h, w), np.uint8); cv2.circle(disc, (int(round(pv[0])), int(round(pv[1]))), int(round(t * cap)), 1, -1)
+        masks[i] = np.maximum(masks[i], disc.astype(np.float32) * solid)          # the hinge cap
+        if tab > 0:
+            near = np.zeros((h, w), np.uint8); cv2.circle(near, (int(round(pv[0])), int(round(pv[1]))), int(round(t * tab)), 1, -1)
+            near = near > 0
+            masks[i] = np.maximum(masks[i], (near & own[pi] & inner).astype(np.float32))    # child overlaps into parent
+            masks[pi] = np.maximum(masks[pi], (near & own[i] & inner).astype(np.float32))   # parent keeps a socket under the child
+    for i, p in enumerate(parts):
+        m = masks[i]
+        m[m < 0.12] = 0                                   # drop faint fringe pixels...
+        n, cl, st, _ = cv2.connectedComponentsWithStats((m > 0).astype(np.uint8), 8)
+        for c in range(1, n):                             # ...and stray crumbs cut off from the part
+            if st[c, 4] < 80: m[cl == c] = 0
         ys, xs = np.nonzero(m > 0.02)
         if len(xs) == 0: x0 = y0 = 0; crop = np.zeros((1, 1), np.uint8)
         else:
@@ -59,6 +144,7 @@ def cut(alpha, spec, out_dir, cap=1.0, weights=None):
         cv2.imwrite(os.path.join(out_dir, p["name"] + ".png"), crop)
         p["offset"] = [int(x0), int(y0)]
     spec = dict(spec, size=[w, h], joints={k: [float(v[0]), float(v[1])] for k, v in J.items()})
+    spec["seams"] = [[n, [float(a[0]), float(a[1])], [float(b[0]), float(b[1])]] for n, a, b in seams]
     json.dump(spec, open(os.path.join(out_dir, "puppet.json"), "w"), indent=1)
     return lab
 
