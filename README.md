@@ -21,6 +21,22 @@ The scene format and puppets don't depend on the renderer, so H3 or another diff
 | Render pass | `train_pass.py` | A pix2pix UNet trained on (stage-style rebuild of a film frame → the real frame). It restores crisp scissor edges, uneven tint and paper layering. |
 | Scene | `wakwak.py` | The demo scene, rendered with either the copied Sorcerer or the new Wild Man. `--pass model.pt` adds the render pass. |
 
+## The studio app (trick table)
+
+```
+python studio/server.py --assets $A --project studio/projects/wakwak --pass $A/pass.pt    # http://localhost:8765
+```
+
+A local web app for building a sequence by hand, Reiniger-style. Files: `server.py` (stdlib HTTP, renders on demand), `app/index.html` (the room), `sheet.py` (the exposure sheet and its operations, plus a CLI).
+
+- **The exposure sheet** (`projects/<name>/sheet.json`) is the film: a list of drawings, each held for 1–4 exposures. A drawing records every cast member's position, tilt, facing, joint angles, spare parts and visibility. What is on the sheet is exactly what is shot; nothing is interpolated at render time. Depth (scale) is fixed per cast member.
+- **Shelf:** the cast on the table (paper discs, each with its thread colour) and the paper library to add more.
+- **Table:** drag a hinge to bend a limb, drag the square to move a puppet (shift keeps the height). Views: Table (bare light box, onion skin), Film (camera artefacts), Lab (the render pass).
+- **Shoot** (return) keeps the drawing and lays out a copy to move next. **In-between** inserts stepped drawings towards the next one (facing and spares hold, then cut). **Travel** (T, then click) lays out a walk, hop or wingbeat with the puppet's own gait, turning as a cut.
+- **Project** (space) plays the sheet at film speed, holds included. **Shoot film** writes `film.mp4` (576 frames in about 6 s without the pass).
+- **Working with Claude:** notes on drawings are directions; Claude edits `sheet.json` or runs `python studio/sheet.py <sheet> <op> args…` (`shoot`, `delete`, `hold`, `inbetween`, `travel`, `add_cast`, `remove_cast`). The app reloads outside edits within a second. Undo (⌘Z) covers both.
+- `projects/wakwak_to_sheet.py` turned the scripted Wak-Wak scene into the first project: 288 drawings on twos.
+
 ## Run
 
 ```

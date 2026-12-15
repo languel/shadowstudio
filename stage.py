@@ -84,16 +84,20 @@ class Prop:
     FLAP = [0.45, 0.15, -0.2, -0.5, -0.2, 0.15]           # wing_b angle per held drawing; wing_f mirrors it
     def __init__(s, pup, keys, scale=0.3, z=0, hold=2, fps=24, wings=("wing_b", "wing_f"), lift=10.0):
         s.p, s.keys, s.scale, s.z, s.hold, s.fps, s.wings, s.lift = pup, keys, scale, z, hold, fps, wings, lift
-    def render(s, canvas, t):
+    def pose(s, t):
         step = s.hold / s.fps
         t = math.floor(t / step + 1e-6) * step              # held for `hold` exposures, then moved
-        if t < s.keys[0][0] or t > s.keys[-1][0]: return
+        if t < s.keys[0][0] or t > s.keys[-1][0]: return None
         xs = [(k[0], k[1]) for k in s.keys]
         x = track(xs, t); y = track([(k[0], k[2]) for k in s.keys], t)
         sx = -1 if track(xs, t + 0.1) < x else 1
         i = int(round(t / step)) % len(s.FLAP); a = s.FLAP[i]
         y += -s.lift * a                                     # the body rides up on the downstroke
-        s.p.render(canvas, {"root": (x, y, 0.0, s.scale, sx), s.wings[0]: a, s.wings[1]: -a})
+        return {"root": (x, y, 0.0, s.scale, sx), s.wings[0]: a, s.wings[1]: -a}
+
+    def render(s, canvas, t):
+        po = s.pose(t)
+        if po is not None: s.p.render(canvas, po)
 
 
 class Scene:

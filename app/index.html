@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lotte — trick table</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --ink:#0d0c0b; --ink2:#161412; --ink3:#211e1b; --line:#2e2a26;
+  --paper:#efe6d6; --paper2:#cfc4b2; --mute:#8b8278; --faint:#5b544d;
+  --tint:#3b9bf0; --warm:#f2b45a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font:13px/1.4 var(--sans);overflow:hidden;
+  -webkit-font-smoothing:antialiased;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.room{position:fixed;inset:0;display:grid;grid-template-rows:64px 1fr 132px;grid-template-columns:104px minmax(0,1fr) 248px}
+
+/* header */
+header{grid-column:1/4;display:flex;align-items:center;gap:22px;padding:0 26px}
+.title{font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:.2px;color:var(--paper);outline:none;white-space:nowrap}
+.title:focus{border-bottom:1px solid var(--faint)}
+.project{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.spacer{flex:1}
+.pill{display:flex;background:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:3px}
+.pill button{padding:5px 13px;border-radius:99px;color:var(--mute);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.pill button.on{background:var(--paper);color:var(--ink)}
+.pill button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:9px;align-items:center}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.dot.on{border-color:var(--paper);box-shadow:none}
+.ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mute);border:1px solid var(--line)}
+.ico:hover{color:var(--paper);border-color:var(--faint)}
+.ico.on{color:var(--ink);background:var(--warm);border-color:var(--warm)}
+.ico svg{width:16px;height:16px}
+
+/* shelf */
+.shelf{position:relative;z-index:2;grid-row:2/3;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12px;overflow-y:auto;scrollbar-width:none}
+.shelf h6{margin:6px 0 0;font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:var(--faint);font-weight:500}
+.disc{position:relative;width:62px;height:62px;border-radius:50%;background:var(--paper);display:grid;place-items:center;
+  box-shadow:0 0 0 2px var(--ink),0 0 0 4px transparent;transition:box-shadow .15s,transform .15s}
+.disc img{width:52px;height:52px}
+.disc:hover{transform:scale(1.05)}
+.disc.sel{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--c)}
+.disc.off{opacity:.38}
+.disc .thread{position:absolute;right:-2px;bottom:4px;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.disc.lib{width:44px;height:44px;background:var(--ink3)}
+.disc.lib img{width:36px;height:36px;filter:invert(.88) sepia(.2)}
+.disc.lib:hover{background:var(--paper)}
+.disc.lib:hover img{filter:none}
+.name{font-size:10px;color:var(--mute);margin-top:-8px;letter-spacing:.4px}
+
+/* table */
+.stage{grid-row:2/3;position:relative;container-type:size;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.glass{position:relative;width:min(100cqw,calc(100cqh * 944 / 720));aspect-ratio:944/720;border-radius:14px;overflow:hidden;
+  box-shadow:0 0 0 1px #000,0 30px 90px -20px color-mix(in srgb,var(--tint) 45%,transparent),0 0 160px -40px color-mix(in srgb,var(--tint) 40%,transparent)}
+.glass img,.glass svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glass svg{touch-action:none}
+.glass.travel svg{cursor:crosshair}
+.ms{position:absolute;right:12px;bottom:10px;font:10px var(--sans);letter-spacing:1px;color:rgba(255,255,255,.45);pointer-events:none}
+.toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);background:var(--paper);color:var(--ink);padding:7px 14px;
+  border-radius:99px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* inspector */
+.insp{position:relative;z-index:2;grid-row:2/3;padding:6px 26px 0 8px;overflow-y:auto;scrollbar-width:none;opacity:1;transition:opacity .2s}
+.insp.empty{opacity:.0;pointer-events:none}
+.insp h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:4px 0 2px;display:flex;align-items:center;gap:10px}
+.insp h2 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sub{color:var(--faint);font-size:11px;margin-bottom:18px}
+.row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 13px;color:var(--paper2);font-size:12px;display:inline-flex;gap:7px;align-items:center}
+.btn:hover{border-color:var(--faint);color:var(--paper)}
+.btn.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn kbd{font:10px var(--sans);color:var(--faint)}
+.btn.on kbd{color:var(--mute)}
+.sec{font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:var(--faint);margin:20px 0 9px}
+.spare{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.spare span{width:58px;color:var(--mute);font-size:11px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:11px;color:var(--paper2)}
+.chip.on{background:var(--c);border-color:var(--c);color:var(--ink)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:11px;color:var(--mute)}
+.kv b{font-weight:400;color:var(--paper2);font-variant-numeric:tabular-nums}
+.hint{font-size:11px;color:var(--faint);line-height:1.6;margin-top:18px}
+.hint b{color:var(--mute);font-weight:500}
+
+/* sheet */
+footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0 26px 14px;align-content:flex-start}
+.strip{flex:0 0 100%;position:relative;height:46px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.cells{display:flex;height:34px;align-items:stretch;gap:2px;padding:6px 0 0}
+.cell{position:relative;flex:none;border-radius:4px;background:var(--ink3);cursor:pointer;transition:background .1s}
+.cell:hover{background:var(--line)}
+.cell.cur{background:var(--tint)}
+.cell.ib{background:color-mix(in srgb,var(--ink3) 70%,var(--faint))}
+.cell.cur.ib{background:var(--tint)}
+.cell .n{position:absolute;top:-1px;left:3px;font-size:8px;color:var(--faint);letter-spacing:.5px}
+.cell .note{position:absolute;top:-6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--warm)}
+.cell.play{box-shadow:inset 0 0 0 2px var(--paper)}
+.tc{position:sticky;left:0}
+.left,.right{display:flex;align-items:center;gap:10px}
+.left{flex:1 1 0;min-width:0}.right{flex:1 1 0;min-width:max-content;justify-content:flex-end}
+.left{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.right{justify-content:flex-end}
+.center{display:flex;align-items:center;gap:12px;flex:none}
+.shutter{width:62px;height:62px;border-radius:50%;border:2px solid var(--paper);display:grid;place-items:center;transition:transform .1s}
+.shutter i{width:46px;height:46px;border-radius:50%;background:var(--paper);transition:.12s}
+.shutter:hover i{background:#fff}
+.shutter:active{transform:scale(.94)}
+.shutter.flash i{background:var(--tint)}
+.round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--paper2)}
+.round:hover{border-color:var(--faint);color:var(--paper)}
+.round svg{width:15px;height:15px}
+.round.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.read{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12px;white-space:nowrap}
+.read em{font-style:normal;color:var(--faint)}
+.read b{color:var(--paper);font-weight:500}
+.hold{display:flex;align-items:center;gap:6px;color:var(--faint);font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+.hold .pill button{padding:4px 9px}
+.note-in{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--paper2);font:italic 13px var(--serif);
+  padding:5px 2px;width:100%;min-width:80px;max-width:300px;outline:none}
+.note-in::placeholder{color:var(--faint)}
+.note-in:focus{border-color:var(--warm)}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.stepper button{width:24px;height:30px;color:var(--mute)}
+.stepper button:hover{color:var(--paper)}
+.stepper span{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.export{font-size:11px;color:var(--mute)}
+.export a{color:var(--warm)}
+</style>
+</head>
+<body>
+<div class="room">
+  <header>
+    <div>
+      <div class="title" id="title" contenteditable spellcheck="false"></div>
+    </div>
+    <div class="project" id="project"></div>
+    <div class="spacer"></div>
+    <div class="pill" id="views">
+      <button data-v="table" class="on" title="The bare light box: handles and onion skin">Table</button>
+      <button data-v="film" title="Through the camera: grain, flicker, weave">Film</button>
+      <button data-v="lab" title="The generative render pass (film lab)">Lab</button>
+    </div>
+    <button class="ico" id="onion" title="Onion skin: the last drawings as warm ghosts (O)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="8" r="4.5" opacity=".45"/><circle cx="10" cy="8" r="4.5"/></svg></button>
+    <button class="ico" id="handles" title="Show the hinges (H)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 8 8l5-3"/><circle cx="3" cy="13" r="1.6" fill="currentColor"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="13" cy="5" r="1.6" fill="currentColor"/></svg></button>
+    <div class="dots" id="tints" title="The light under the table"></div>
+  </header>
+
+  <nav class="shelf" id="shelf"></nav>
+
+  <main class="stage">
+    <div class="glass" id="glass">
+      <img id="view" alt="">
+      <svg id="rig" viewBox="0 0 944 720" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="ms" id="ms"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </main>
+
+  <aside class="insp empty" id="insp"></aside>
+
+  <footer>
+    <div class="strip" id="strip"><div class="cells" id="cells"></div></div>
+    <div class="left">
+      <div class="read" id="read"></div>
+      <input class="note-in" id="note" placeholder="a note on this drawing, for Claude…" spellcheck="false">
+    </div>
+    <div class="center">
+      <button class="round" id="prev" title="Previous drawing (←)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M11 3 5 8l6 5z"/></svg></button>
+      <button class="round" id="play" title="Project (space)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg></button>
+      <button class="shutter" id="shoot" title="Shoot: keep this drawing and move on to a copy (return)"><i></i></button>
+      <button class="round" id="loop" title="Loop the projection"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9V7a3 3 0 0 1 3-3h6m-2-2 2 2-2 2M13 7v2a3 3 0 0 1-3 3H4m2 2-2-2 2-2"/></svg></button>
+      <button class="round" id="next" title="Next drawing (→)"><svg viewBox="0 0 16 16" fill="currentColor"><path d="m5 3 6 5-6 5z"/></svg></button>
+    </div>
+    <div class="right">
+      <div class="hold">on <div class="pill" id="hold">
+        <button data-h="1">1</button><button data-h="2">2</button><button data-h="3">3</button><button data-h="4">4</button></div></div>
+      <button class="btn" id="ib" title="Insert inbetween drawings before the next one">in-between
+        <span class="stepper" onclick="event.stopPropagation()"><button id="ibm">–</button><span id="ibn">3</span><button id="ibp">+</button></span></button>
+      <button class="round" id="undo" title="Undo (⌘Z)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4 2 7l3 3"/><path d="M2 7h7a4 4 0 0 1 0 8H7"/></svg></button>
+      <button class="btn" id="exp" title="Shoot the whole sheet to film.mp4">Shoot film</button>
+      <span class="export" id="expst"></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const THREADS = ["#f2b45a", "#ff7a6b", "#6fd3c1", "#a99bff", "#f7e07b", "#7fb4ff", "#e58fd6"];
+const TINT_UI = {night: "#3b9bf0", amber: "#e9b23c", rose: "#d8624f", green: "#93a85a"};
+const S = {sheet: null, lib: null, version: 0, i: 0, sel: null, view: "table", onion: false, handles: true,
+           playing: false, loop: false, rig: {}, ib: 3, travel: false, outside: 0, lab: false};
+let cur = null;           // the drawing being moved (a copy until the hand lets go)
+let inflight = false, pending = false;
+
+const api = (p, b) => fetch(p, b === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)})
+  .then(r => r.json());
+const D = () => S.sheet.drawings;
+const castIds = () => Object.keys(S.sheet.cast);
+const color = cid => THREADS[castIds().indexOf(cid) % THREADS.length];
+const lib = name => S.lib.puppets.find(p => p.id === name);
+
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2200); }
+
+async function load(keepI = true) {
+  const st = await api("/api/state");
+  S.sheet = st.sheet; S.lib = st.library; S.version = st.version; S.lab = st.lab;
+  if (!keepI) S.i = 0;
+  S.i = Math.min(S.i, D().length - 1);
+  if (S.sel && !S.sheet.cast[S.sel]) S.sel = null;
+  $("#project").textContent = st.project;
+  if (document.activeElement !== $("#title")) $("#title").textContent = S.sheet.title;
+  $("#views [data-v=lab]").disabled = !S.lab;
+  cur = structuredClone(D()[S.i]);
+  drawAll();
+}
+
+function drawAll() { drawShelf(); drawTints(); drawInsp(); drawStrip(); drawRead(); render(); }
+
+/* ------------------------------------------------------------------ the shelf */
+function drawShelf() {
+  const sh = $("#shelf"); sh.innerHTML = "<h6>On the table</h6>";
+  for (const cid of castIds()) {
+    const c = S.sheet.cast[cid], p = cur.pose[cid] || {};
+    const d = document.createElement("button");
+    d.className = "disc" + (S.sel === cid ? " sel" : "") + (p.hide ? " off" : "");
+    d.style.setProperty("--c", color(cid));
+    d.innerHTML = `<img src="/api/thumb?puppet=${c.puppet}"><span class="thread"></span>`;
+    d.title = cid; d.onclick = () => select(S.sel === cid ? null : cid);
+    sh.appendChild(d);
+    const n = document.createElement("div"); n.className = "name"; n.textContent = cid.replace(/_/g, " "); sh.appendChild(n);
+  }
+  const h = document.createElement("h6"); h.textContent = "Paper"; sh.appendChild(h);
+  for (const p of S.lib.puppets) {
+    const d = document.createElement("button"); d.className = "disc lib"; d.title = "Put another " + p.id + " on the table";
+    d.innerHTML = `<img src="/api/thumb?puppet=${p.id}">`; d.onclick = () => addCast(p.id); sh.appendChild(d);
+  }
+}
+
+async function addCast(pid) {
+  let id = pid, k = 2; while (S.sheet.cast[id]) id = pid + "_" + k++;
+  const flyer = lib(pid).parts.includes("wing_b");
+  const gait = flyer ? "flap" : pid === "sorcerer" ? "hop" : "profile";
+  await op("add_cast", [id, pid, flyer ? 0.2 : 0.3, flyer ? "mid" : "act", gait, 472, flyer ? 200 : 560]);
+  select(id); toast(`${id} is on the table, in every drawing`);
+}
+
+/* ------------------------------------------------------------------ header */
+function drawTints() {
+  const t = $("#tints"); t.innerHTML = "";
+  for (const k of S.lib.tints) {
+    const b = document.createElement("button"); b.className = "dot" + (S.sheet.tint === k ? " on" : "");
+    b.style.background = TINT_UI[k] || "#888"; b.title = k + " light";
+    b.onclick = async () => { await meta({tint: k}); }; t.appendChild(b);
+  }
+  document.documentElement.style.setProperty("--tint", TINT_UI[S.sheet.tint] || "#3b9bf0");
+}
+async function meta(m) { const r = await api("/api/meta", m); S.version = r.version; await load(); }
+$("#title").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } e.stopPropagation(); });
+$("#title").addEventListener("blur", e => { const t = e.target.textContent.trim(); if (t && t !== S.sheet.title) meta({title: t}); });
+document.querySelectorAll("#views button").forEach(b => b.onclick = () => setView(b.dataset.v));
+function setView(v) {
+  if (v === "lab" && !S.lab) return;
+  if (v === "lab" && !S.labWarm) { S.labWarm = true; toast("Warming up the film lab…"); }
+  S.view = v; document.querySelectorAll("#views button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (S.playing) play(true); else render();
+}
+$("#onion").onclick = () => { S.onion = !S.onion; $("#onion").classList.toggle("on", S.onion); render(); };
+$("#handles").onclick = () => { S.handles = !S.handles; $("#handles").classList.toggle("on", S.handles); drawRig(); };
+$("#handles").classList.add("on");
+
+/* ------------------------------------------------------------------ inspector */
+function drawInsp() {
+  const el = $("#insp");
+  if (!S.sel) {
+    el.className = "insp";
+    el.innerHTML = `<h2 style="font-size:20px">The table</h2><div class="sub">${S.sheet.set} · ${S.sheet.tint} light · ${S.sheet.fps} fps</div>
+      <div class="hint"><b>Click</b> a puppet or its disc to take it up.<br><b>Drag a hinge</b> to bend a limb; drag the <b>square</b> to move it.<br>
+      <b>Return</b> shoots the drawing and lays out a copy to move next.<br><b>Space</b> projects the film; <b>←/→</b> step through drawings.<br>
+      Write a <b>note</b> under the table and ask Claude in the chat: the sheet updates here.</div>`;
+    return;
+  }
+  const c = S.sheet.cast[S.sel], p = cur.pose[S.sel], L = lib(c.puppet);
+  el.className = "insp"; el.style.setProperty("--c", color(S.sel));
+  let spares = "";
+  for (const [part, vs] of Object.entries(L.variants)) {
+    const on = (p.swap || {})[part] || "";
+    spares += `<div class="spare"><span>${part.replace(/_/g, " ")}</span>` +
+      [""].concat(vs).map(v => `<button class="chip${on === v ? " on" : ""}" data-part="${part}" data-v="${v}">${v || "plain"}</button>`).join("") + "</div>";
+  }
+  el.innerHTML = `<h2><i></i>${S.sel.replace(/_/g, " ")}</h2>
+    <div class="sub">${c.puppet} · ${c.gait} · ${c.plane === "mid" ? "back plane" : "front plane"}</div>
+    <div class="row">
+      <button class="btn" id="flip">Turn round <kbd>F</kbd></button>
+      <button class="btn${p.hide ? " on" : ""}" id="hide">${p.hide ? "Off the table" : "On the table"}</button>
+    </div>
+    <div class="row">
+      <button class="btn${S.travel ? " on" : ""}" id="trav" title="Click where it should go: the drawings are laid out with its own gait">Travel to… <kbd>T</kbd></button>
+      <button class="btn" id="rest">Rest pose</button>
+    </div>
+    ${spares ? `<div class="sec">Spare parts</div>${spares}` : ""}
+    <div class="sec">On this drawing</div>
+    <div class="kv"><span>x, y</span><b>${p.x.toFixed(0)}, ${p.y.toFixed(0)}</b><span>tilt</span><b>${(p.rot * 57.3).toFixed(0)}°</b>
+      <span>facing</span><b>${p.face > 0 ? "right" : "left"}</b><span>depth</span><b>${c.depth} (fixed)</b></div>
+    <div class="row" style="margin-top:22px"><button class="btn" id="off">Take off the shelf</button></div>`;
+  $("#flip").onclick = flip;
+  $("#hide").onclick = () => { p.hide = !p.hide; commit(); };
+  $("#rest").onclick = () => { p.a = {}; p.rot = 0; commit(); };
+  $("#trav").onclick = () => setTravel(!S.travel);
+  $("#off").onclick = async () => { if (confirm(`Remove ${S.sel} from every drawing? (Undo brings it back.)`)) { const id = S.sel; S.sel = null; await op("remove_cast", [id]); } };
+  el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    p.swap = p.swap || {}; if (b.dataset.v) p.swap[b.dataset.part] = b.dataset.v; else delete p.swap[b.dataset.part]; commit();
+  });
+}
+function flip() { if (!S.sel) return; const p = cur.pose[S.sel]; p.face = -p.face; commit(); }
+function setTravel(on) { S.travel = on && !!S.sel; $("#glass").classList.toggle("travel", S.travel); drawInsp(); if (S.travel) toast("Click where it should go"); }
+
+/* ------------------------------------------------------------------ the exposure sheet */
+function drawStrip() {
+  const cells = $("#cells"); cells.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  D().forEach((d, i) => {
+    const c = document.createElement("div");
+    c.className = "cell" + (i === S.i ? " cur" : "");
+    c.style.width = (d.hold * 7 - 2) + "px";
+    if (i % 12 === 0) c.innerHTML = `<span class="n">${i}</span>`;
+    if (d.note) { c.innerHTML += `<span class="note"></span>`; c.title = d.note; }
+    c.onclick = () => go(i);
+    frag.appendChild(c);
+  });
+  cells.appendChild(frag);
+  scrollStrip();
+  document.querySelectorAll("#hold button").forEach(b => b.classList.toggle("on", +b.dataset.h === D()[S.i].hold));
+}
+function scrollStrip(i = S.i) {
+  const c = $("#cells").children[i], st = $("#strip"); if (!c) return;
+  const x = c.offsetLeft - st.clientWidth / 2;
+  if (c.offsetLeft < st.scrollLeft + 40 || c.offsetLeft > st.scrollLeft + st.clientWidth - 40) st.scrollTo({left: x, behavior: "smooth"});
+}
+function drawRead() {
+  let f = 0; for (let k = 0; k < S.i; k++) f += D()[k].hold;
+  const total = D().reduce((a, d) => a + d.hold, 0), fps = S.sheet.fps;
+  $("#read").innerHTML = `drawing <b>${S.i + 1}</b> / ${D().length} <em>· ${(f / fps).toFixed(2)} / ${(total / fps).toFixed(1)}s</em>`;
+  if (document.activeElement !== $("#note")) $("#note").value = D()[S.i].note || "";
+}
+function go(i) {
+  if (S.playing) play(false);
+  S.i = Math.max(0, Math.min(D().length - 1, i)); cur = structuredClone(D()[S.i]);
+  document.querySelectorAll("#cells .cell").forEach((c, k) => c.classList.toggle("cur", k === S.i));
+  document.querySelectorAll("#hold button").forEach(b => b.classList.toggle("on", +b.dataset.h === D()[S.i].hold));
+  scrollStrip(); drawRead(); drawShelf(); drawInsp(); render();
+}
+$("#note").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") e.target.blur(); });
+$("#note").addEventListener("blur", e => { if ((cur.note || "") !== e.target.value) { cur.note = e.target.value; commit(); } });
+document.querySelectorAll("#hold button").forEach(b => b.onclick = () => op("hold", [S.i, +b.dataset.h]));
+
+/* ------------------------------------------------------------------ server round trips */
+async function op(name, args) {
+  const r = await api("/api/op", {op: name, args});
+  if (r.error) { toast(r.error); return; }
+  S.version = r.version;
+  const st = await api("/api/state"); S.sheet = st.sheet; S.version = st.version;
+  if (["shoot", "delete", "travel"].includes(name) && typeof r.result === "number") S.i = r.result;
+  S.i = Math.min(S.i, D().length - 1); cur = structuredClone(D()[S.i]);
+  drawAll(); return r;
+}
+async function commit() {
+  D()[S.i] = structuredClone(cur);
+  const r = await api("/api/drawing", {index: S.i, drawing: cur}); S.version = r.version;
+  drawShelf(); drawInsp(); drawStrip(); render();
+}
+async function render() {
+  if (S.playing || !S.sheet) return;
+  if (inflight) { pending = true; return; }
+  inflight = true;
+  try {
+    const r = await api("/api/render", {index: S.i, drawing: cur, view: S.view, onion: S.onion ? 2 : 0});
+    if (!S.playing) { $("#view").src = r.img; S.rig = r.rig; drawRig(); $("#ms").textContent = r.ms + " ms"; }
+  } finally { inflight = false; if (pending) { pending = false; render(); } }
+}
+
+/* ------------------------------------------------------------------ hinges: posing by hand */
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent && parent.appendChild(e); return e; }
+function drawRig() {
+  const svg = $("#rig"); svg.innerHTML = "";
+  const [W, H] = S.sheet.size; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  if (S.playing || S.view !== "table" || !S.handles) return;
+  for (const [cid, r] of Object.entries(S.rig)) {
+    if (r.hide) continue;
+    const col = color(cid), sel = cid === S.sel;
+    const g = el("g", {opacity: sel ? 1 : 0.55}, svg);
+    for (const p of r.parts) {
+      const ln = el("line", {x1: p.pivot[0], y1: p.pivot[1], x2: p.tip[0], y2: p.tip[1], stroke: col,
+        "stroke-width": sel ? 2 : 1.5, "stroke-linecap": "round", "stroke-dasharray": sel ? "" : "2 5"}, g);
+      const hit = el("line", {x1: p.pivot[0], y1: p.pivot[1], x2: p.tip[0], y2: p.tip[1], stroke: "transparent", "stroke-width": 18, style: "cursor:pointer"}, g);
+      hit.addEventListener("pointerdown", e => { if (S.travel) return; if (S.sel !== cid) { e.stopPropagation(); select(cid); } });
+      if (!sel) continue;
+      const h = el("circle", {cx: p.tip[0], cy: p.tip[1], r: 7, fill: "#0d0c0b", stroke: col, "stroke-width": 2, style: "cursor:grab"}, g);
+      el("title", {}, h).textContent = p.name.replace(/_/g, " ");
+      h.addEventListener("pointerdown", e => startBend(e, cid, p));
+    }
+    const root = r.parts.find(p => p.name === r.root);
+    const sq = el("rect", {x: root.pivot[0] - 8, y: root.pivot[1] - 8, width: 16, height: 16, rx: 3, fill: sel ? col : "#0d0c0b",
+      stroke: col, "stroke-width": 2, style: "cursor:move"}, g);
+    el("title", {}, sq).textContent = cid + ": move";
+    sq.addEventListener("pointerdown", e => { if (S.travel) return; if (S.sel !== cid) select(cid); startMove(e, cid); });
+  }
+}
+function pt(e) { const svg = $("#rig"), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function drag(e, onmove) {
+  e.preventDefault(); e.stopPropagation();
+  const svg = $("#rig"); svg.setPointerCapture(e.pointerId);
+  const mv = ev => { onmove(pt(ev), ev); render(); };
+  const up = () => { svg.removeEventListener("pointermove", mv); svg.removeEventListener("pointerup", up); commit(); };
+  svg.addEventListener("pointermove", mv); svg.addEventListener("pointerup", up);
+}
+function startBend(e, cid, part) {
+  const p = cur.pose[cid], isRoot = part.name === S.rig[cid].root;
+  const P = part.pivot, a0 = isRoot ? p.rot : (p.a[part.name] || 0);
+  const ang0 = Math.atan2(part.tip[1] - P[1], part.tip[0] - P[0]);
+  drag(e, m => {
+    let d = Math.atan2(m.y - P[1], m.x - P[0]) - ang0;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    if (isRoot) p.rot = a0 + d; else p.a[part.name] = a0 + d * p.face;   // a mirrored puppet bends the other way
+  });
+}
+function startMove(e, cid) {
+  const p = cur.pose[cid], m0 = pt(e), x0 = p.x, y0 = p.y;
+  drag(e, (m, ev) => { p.x = x0 + (m.x - m0.x); p.y = ev.shiftKey ? y0 : y0 + (m.y - m0.y); });
+}
+$("#rig").addEventListener("pointerdown", async e => {
+  if (!S.travel || !S.sel) { if (e.target === $("#rig")) select(null); return; }
+  const m = pt(e), p = cur.pose[S.sel], c = S.sheet.cast[S.sel];
+  const flyer = c.gait === "flap", dist = Math.hypot(m.x - p.x, flyer ? m.y - p.y : 0);
+  const n = Math.max(2, Math.min(96, Math.round(dist / (flyer ? 22 : 7))));
+  setTravel(false);
+  await op("travel", [S.i, S.sel, m.x, n, flyer ? m.y : null]);
+  toast(`${S.sel.replace(/_/g, " ")} ${flyer ? "flies" : "walks"}: ${n} drawings laid out`);
+});
+function select(cid) { S.sel = cid; if (!cid) setTravel(false); drawShelf(); drawInsp(); drawRig(); }
+
+/* ------------------------------------------------------------------ projection */
+let token = 1, playPoll = null;
+function play(on) {
+  if (on === undefined) on = !S.playing;
+  if (S.playing) { api("/api/stop", {}); clearInterval(playPoll); }
+  S.playing = on; $("#play").classList.toggle("on", on);
+  $("#play").innerHTML = on ? '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/></svg>'
+                            : '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>';
+  if (on) {
+    token++; drawRig();
+    $("#view").src = `/api/play?from=${S.i}&view=${S.view === "table" ? "film" : S.view}&token=${token}&loop=${S.loop ? 1 : 0}`;
+    $("#ms").textContent = "projecting";
+    playPoll = setInterval(async () => {
+      const v = await api("/api/version");
+      if (v.playing !== undefined && v.playing !== null) {
+        document.querySelectorAll("#cells .cell").forEach((c, k) => c.classList.toggle("play", k === v.playing));
+        scrollStrip(v.playing); S.playAt = v.playing;
+      }
+      if (!v.projecting && S.playing) { play(false); }
+    }, 200);
+  } else {
+    document.querySelectorAll("#cells .cell.play").forEach(c => c.classList.remove("play"));
+    if (S.playAt !== undefined) { const i = S.playAt; S.playAt = undefined; S.playing = false; go(i); } else render();
+  }
+}
+$("#play").onclick = () => play();
+$("#loop").onclick = () => { S.loop = !S.loop; $("#loop").classList.toggle("on", S.loop); };
+
+/* ------------------------------------------------------------------ buttons and keys */
+async function shootNow() {
+  if (S.playing) return;
+  $("#shoot").classList.add("flash"); setTimeout(() => $("#shoot").classList.remove("flash"), 140);
+  await op("shoot", [S.i]);
+}
+$("#shoot").onclick = shootNow;
+$("#prev").onclick = () => go(S.i - 1);
+$("#next").onclick = () => go(S.i + 1);
+$("#ibm").onclick = () => { S.ib = Math.max(1, S.ib - 1); $("#ibn").textContent = S.ib; };
+$("#ibp").onclick = () => { S.ib = Math.min(24, S.ib + 1); $("#ibn").textContent = S.ib; };
+$("#ib").onclick = async () => { if (S.i >= D().length - 1) return toast("No next drawing to move towards"); await op("inbetween", [S.i, S.ib]); toast(`${S.ib} inbetweens laid out`); };
+async function undo(redo) { const r = await api(redo ? "/api/redo" : "/api/undo", {}); S.version = r.version; await load(); }
+$("#undo").onclick = () => undo(false);
+$("#exp").onclick = async () => { const r = await api("/api/export", {view: S.view === "table" ? "film" : S.view}); if (r.error) toast(r.error); };
+
+document.addEventListener("keydown", e => {
+  if (e.target.isContentEditable || e.target.tagName === "INPUT") return;
+  const k = e.key;
+  if ((e.metaKey || e.ctrlKey) && k.toLowerCase() === "z") { e.preventDefault(); return undo(e.shiftKey); }
+  if (e.metaKey || e.ctrlKey) return;
+  if (k === "ArrowLeft") go(S.i - (e.shiftKey ? 12 : 1));
+  else if (k === "ArrowRight") go(S.i + (e.shiftKey ? 12 : 1));
+  else if (k === " ") { e.preventDefault(); play(); }
+  else if (k === "Enter") shootNow();
+  else if (k === "f" || k === "F") flip();
+  else if (k === "o" || k === "O") $("#onion").click();
+  else if (k === "h" || k === "H") $("#handles").click();
+  else if (k === "t" || k === "T") setTravel(!S.travel);
+  else if (k === "Escape") { setTravel(false); select(null); }
+  else if (k === "Tab") { e.preventDefault(); const ids = castIds(); select(ids[(ids.indexOf(S.sel) + 1) % ids.length]); }
+  else if (k >= "1" && k <= "4") op("hold", [S.i, +k]);
+  else if (k === "Backspace" || k === "Delete") op("delete", [S.i]);
+});
+
+/* ------------------------------------------------------------------ the sheet is shared with Claude */
+setInterval(async () => {
+  const v = await api("/api/version");
+  const ex = v.export || {};
+  $("#expst").innerHTML = ex.state === "running" ? `shooting ${ex.done}/${ex.total}` :
+    ex.state === "done" ? `<a href="/api/film.mp4" target="_blank">film.mp4</a> · ${ex.frames} frames in ${ex.seconds}s` : "";
+  if (v.version !== S.version && !S.playing && !document.querySelector(":active")) {
+    const outside = v.outside !== S.outside; S.outside = v.outside;
+    await load(); if (outside) toast("The sheet was changed outside — reloaded");
+  }
+}, 1000);
+
+load(false);
+</script>
+</body>
+</html>
