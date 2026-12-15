@@ -1,0 +1,271 @@
+{
+ "name": "wildman",
+ "source": "new character: sd-turbo seed 18, prompt in gen_character log",
+ "facing": 1,
+ "upscale": 2.5,
+ "joints": {
+  "pelvis": [
+   245,
+   330
+  ],
+  "neck": [
+   268,
+   200
+  ],
+  "head": [
+   285,
+   110
+  ],
+  "shoulder": [
+   300,
+   245
+  ],
+  "wrist": [
+   395,
+   250
+  ],
+  "hand": [
+   430,
+   228
+  ],
+  "hip_b": [
+   228,
+   335
+  ],
+  "knee_b": [
+   192,
+   395
+  ],
+  "ankle_b": [
+   172,
+   455
+  ],
+  "hip_f": [
+   262,
+   335
+  ],
+  "knee_f": [
+   308,
+   385
+  ],
+  "ankle_f": [
+   300,
+   452
+  ]
+ },
+ "parts": [
+  {
+   "name": "torso",
+   "parent": null,
+   "pivot": "pelvis",
+   "bone": [
+    "pelvis",
+    "neck"
+   ],
+   "z": 0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "pivot": "neck",
+   "bone": [
+    "neck",
+    "head"
+   ],
+   "z": 1
+  },
+  {
+   "name": "arm",
+   "parent": "torso",
+   "pivot": "shoulder",
+   "bone": [
+    "shoulder",
+    "wrist"
+   ],
+   "z": 2
+  },
+  {
+   "name": "hand",
+   "parent": "arm",
+   "pivot": "wrist",
+   "bone": [
+    "wrist",
+    "hand"
+   ],
+   "z": 2
+  },
+  {
+   "name": "thigh_b",
+   "parent": "torso",
+   "pivot": "hip_b",
+   "bone": [
+    "hip_b",
+    "knee_b"
+   ],
+   "z": -2
+  },
+  {
+   "name": "shin_b",
+   "parent": "thigh_b",
+   "pivot": "knee_b",
+   "bone": [
+    "knee_b",
+    "ankle_b"
+   ],
+   "z": -2
+  },
+  {
+   "name": "thigh_f",
+   "parent": "torso",
+   "pivot": "hip_f",
+   "bone": [
+    "hip_f",
+    "knee_f"
+   ],
+   "z": -1
+  },
+  {
+   "name": "shin_f",
+   "parent": "thigh_f",
+   "pivot": "knee_f",
+   "bone": [
+    "knee_f",
+    "ankle_f"
+   ],
+   "z": -1
+  }
+ ],
+ "zones": [
+  {
+   "poly": [
+    [
+     205,
+     0
+    ],
+    [
+     420,
+     0
+    ],
+    [
+     420,
+     210
+    ],
+    [
+     300,
+     215
+    ],
+    [
+     230,
+     200
+    ],
+    [
+     205,
+     150
+    ]
+   ],
+   "parts": [
+    "head"
+   ]
+  },
+  {
+   "poly": [
+    [
+     318,
+     212
+    ],
+    [
+     480,
+     212
+    ],
+    [
+     480,
+     320
+    ],
+    [
+     318,
+     320
+    ]
+   ],
+   "parts": [
+    "arm",
+    "hand"
+   ]
+  },
+  {
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     205,
+     0
+    ],
+    [
+     205,
+     150
+    ],
+    [
+     230,
+     200
+    ],
+    [
+     300,
+     215
+    ],
+    [
+     480,
+     205
+    ],
+    [
+     480,
+     345
+    ],
+    [
+     0,
+     345
+    ]
+   ],
+   "parts": [
+    "torso"
+   ]
+  },
+  {
+   "poly": [
+    [
+     0,
+     345
+    ],
+    [
+     512,
+     345
+    ],
+    [
+     512,
+     512
+    ],
+    [
+     0,
+     512
+    ]
+   ],
+   "parts": [
+    "thigh_b",
+    "shin_b",
+    "thigh_f",
+    "shin_f"
+   ]
+  }
+ ],
+ "crop": [
+  30,
+  15,
+  480,
+  466
+ ],
+ "seed": [
+  250,
+  300
+ ],
+ "cap": 2.2
+}

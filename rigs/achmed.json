@@ -1,0 +1,288 @@
+{
+ "name": "achmed",
+ "source": "film 8:53 (533 s)",
+ "facing": 1,
+ "joints": {
+  "pelvis": [
+   205,
+   860
+  ],
+  "neck": [
+   215,
+   405
+  ],
+  "head": [
+   205,
+   310
+  ],
+  "elbow_a": [
+   292,
+   545
+  ],
+  "wrist_a": [
+   335,
+   528
+  ],
+  "hand_a": [
+   395,
+   500
+  ],
+  "elbow_b": [
+   288,
+   600
+  ],
+  "wrist_b": [
+   345,
+   612
+  ],
+  "hand_b": [
+   398,
+   628
+  ],
+  "hip_b": [
+   195,
+   895
+  ],
+  "knee_b": [
+   172,
+   975
+  ],
+  "ankle_b": [
+   140,
+   1035
+  ],
+  "hip_f": [
+   225,
+   895
+  ],
+  "knee_f": [
+   222,
+   975
+  ],
+  "ankle_f": [
+   232,
+   1050
+  ]
+ },
+ "parts": [
+  {
+   "name": "torso",
+   "parent": null,
+   "pivot": "pelvis",
+   "bone": [
+    "pelvis",
+    "neck"
+   ],
+   "z": 0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "pivot": "neck",
+   "bone": [
+    "neck",
+    "head"
+   ],
+   "z": 1
+  },
+  {
+   "name": "forearm_b",
+   "parent": "torso",
+   "pivot": "elbow_b",
+   "bone": [
+    "elbow_b",
+    "wrist_b"
+   ],
+   "z": -1
+  },
+  {
+   "name": "hand_b",
+   "parent": "forearm_b",
+   "pivot": "wrist_b",
+   "bone": [
+    "wrist_b",
+    "hand_b"
+   ],
+   "z": -1
+  },
+  {
+   "name": "forearm_a",
+   "parent": "torso",
+   "pivot": "elbow_a",
+   "bone": [
+    "elbow_a",
+    "wrist_a"
+   ],
+   "z": 2
+  },
+  {
+   "name": "hand_a",
+   "parent": "forearm_a",
+   "pivot": "wrist_a",
+   "bone": [
+    "wrist_a",
+    "hand_a"
+   ],
+   "z": 2
+  },
+  {
+   "name": "thigh_b",
+   "parent": "torso",
+   "pivot": "hip_b",
+   "bone": [
+    "hip_b",
+    "knee_b"
+   ],
+   "z": -2
+  },
+  {
+   "name": "shin_b",
+   "parent": "thigh_b",
+   "pivot": "knee_b",
+   "bone": [
+    "knee_b",
+    "ankle_b"
+   ],
+   "z": -2
+  },
+  {
+   "name": "thigh_f",
+   "parent": "torso",
+   "pivot": "hip_f",
+   "bone": [
+    "hip_f",
+    "knee_f"
+   ],
+   "z": -1
+  },
+  {
+   "name": "shin_f",
+   "parent": "thigh_f",
+   "pivot": "knee_f",
+   "bone": [
+    "knee_f",
+    "ankle_f"
+   ],
+   "z": -1
+  }
+ ],
+ "zones": [
+  {
+   "poly": [
+    [
+     0,
+     150
+    ],
+    [
+     420,
+     150
+    ],
+    [
+     420,
+     402
+    ],
+    [
+     0,
+     402
+    ]
+   ],
+   "parts": [
+    "head"
+   ]
+  },
+  {
+   "poly": [
+    [
+     302,
+     470
+    ],
+    [
+     460,
+     470
+    ],
+    [
+     460,
+     680
+    ],
+    [
+     282,
+     680
+    ],
+    [
+     278,
+     560
+    ],
+    [
+     300,
+     530
+    ]
+   ],
+   "parts": [
+    "forearm_a",
+    "hand_a",
+    "forearm_b",
+    "hand_b"
+   ]
+  },
+  {
+   "poly": [
+    [
+     0,
+     402
+    ],
+    [
+     460,
+     402
+    ],
+    [
+     460,
+     890
+    ],
+    [
+     0,
+     890
+    ]
+   ],
+   "parts": [
+    "torso"
+   ]
+  },
+  {
+   "poly": [
+    [
+     0,
+     890
+    ],
+    [
+     420,
+     890
+    ],
+    [
+     420,
+     1080
+    ],
+    [
+     0,
+     1080
+    ]
+   ],
+   "parts": [
+    "thigh_b",
+    "shin_b",
+    "thigh_f",
+    "shin_f"
+   ]
+  }
+ ],
+ "crop": [
+  0,
+  150,
+  460,
+  1080
+ ],
+ "seed": [
+  200,
+  700
+ ],
+ "cap": 1.2
+}
