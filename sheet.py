@@ -115,6 +115,34 @@ def travel(sheet, i, cid, to_x, n, to_y=None, stride=None, amp=1.0):
     return i + n
 
 
+def parallax(sheet, L):
+    """How far paper L moves when the world scrolls by 1 px: its own "parallax" if set, else 1.0 for papers
+    in front of the back cast plane (the ground walkers stand on) and 0.5 for papers behind it (the distance)."""
+    if "parallax" in L: return float(L["parallax"])
+    ids = [l["id"] for l in stack(sheet)]
+    return 1.0 if ids.index(L["id"]) > ids.index("@mid") else 0.5
+
+
+def walk_in_place(sheet, i, cid, dist, n, world=1):
+    """Like travel, but the camera follows cid: n drawings in which it walks (or flies) dist px with its own gait
+    while staying where it is on the table. The set papers scroll the other way, each by its parallax, and the rest
+    of the cast moves with the world (world=0 keeps them put). Later drawings keep the scrolled world."""
+    D = sheet["drawings"]; p0 = D[i]["pose"][cid]; x0 = p0["x"]
+    travel(sheet, i, cid, x0 + dist, n)
+    papers = [(L["id"], parallax(sheet, L)) for L in stack(sheet) if L["id"][0] != "@"]
+    for k, d in enumerate(D[i + 1:], 1):
+        u = min(k, n) / n
+        d["pose"][cid]["x"] = x0 if k <= n else d["pose"][cid]["x"]
+        for lid, f in papers:
+            o = d.setdefault("set", {}).setdefault(lid, {"dx": 0.0, "dy": 0.0})
+            o["dx"] = o.get("dx", 0.0) - dist * u * f
+        if world:
+            for oid, c in sheet["cast"].items():
+                if oid != cid and oid in d["pose"]:
+                    d["pose"][oid]["x"] -= dist * u * (1.0 if c.get("plane") != "mid" else 0.5)
+    return i + n
+
+
 def add_cast(sheet, cid, puppet, depth=0.3, plane="act", gait="profile", x=472, y=520):
     sheet["cast"][cid] = {"puppet": puppet, "depth": depth, "plane": plane, "z": len(sheet["cast"]), "gait": gait}
     for d in sheet["drawings"]: d["pose"][cid] = blank_pose(x, y)
@@ -167,7 +195,8 @@ def exposures(sheet):
 
 
 OPS = {"shoot": shoot, "delete": delete, "hold": set_hold, "inbetween": inbetween, "travel": travel,
-       "add_cast": add_cast, "remove_cast": remove_cast, "layer_all": layer_all, "pan": pan}
+       "add_cast": add_cast, "remove_cast": remove_cast, "layer_all": layer_all, "pan": pan,
+       "walk_in_place": walk_in_place}
 
 
 # ---------------------------------------------------------------- the table: renders drawings

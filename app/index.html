@@ -331,6 +331,11 @@ function drawInsp() {
       <button class="btn${S.travel ? " on" : ""}" id="trav" title="Click where it should go: the drawings are laid out with its own gait">Travel to… <kbd>T</kbd></button>
       <button class="btn" id="rest">Rest pose</button>
     </div>
+    <div class="sec">Walk in place</div>
+    <div class="row pan"><button class="btn" data-wip="-1" title="Walk left while the world scrolls right">← walk</button>
+      <input type="number" min="20" step="20" value="${S.wipDist ?? 600}" id="wipd"> px
+      <button class="btn" data-wip="1" title="Walk right while the world scrolls left">walk →</button></div>
+    <div class="mini" style="margin:4px 0 0"><span>It stays put; papers scroll by their parallax and the others move with the world</span></div>
     ${spares ? `<div class="sec">Spare parts</div>${spares}` : ""}
     <div class="sec">On this drawing</div>
     <div class="kv"><span>x, y</span><b>${p.x.toFixed(0)}, ${p.y.toFixed(0)}</b><span>tilt</span><b>${(p.rot * 57.3).toFixed(0)}°</b>
@@ -340,6 +345,15 @@ function drawInsp() {
   $("#hide").onclick = () => { p.hide = !p.hide; commit(); };
   $("#rest").onclick = () => { p.a = {}; p.rot = 0; commit(); };
   $("#trav").onclick = () => setTravel(!S.travel);
+  el.querySelectorAll("[data-wip]").forEach(b => b.onclick = async () => {
+    const d = Math.max(20, +$("#wipd").value || 600), id = S.sel, flyer = c.gait === "flap";
+    const n = Math.max(2, Math.min(96, Math.round(d / (flyer ? 22 : 7))));
+    S.wipDist = d;
+    await op("walk_in_place", [S.i, id, d * +b.dataset.wip, n]);
+    const bare = S.sheet.layers.some(l => l.id[0] !== "@" && l.visible !== false && !l.wrap);
+    toast(`${id.replace(/_/g, " ")} ${flyer ? "flies" : "walks"} in place: ${n} drawings, the world scrolls ${d} px` +
+          (bare ? ". Some papers have bare edges: set them to repeat or mirror so they don't run out" : ""));
+  });
   $("#off").onclick = async () => { if (confirm(`Remove ${S.sel} from every drawing? (Undo brings it back.)`)) { const id = S.sel; S.sel = null; await op("remove_cast", [id]); } };
   el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
     p.swap = p.swap || {}; if (b.dataset.v) p.swap[b.dataset.part] = b.dataset.v; else delete p.swap[b.dataset.part]; commit();
@@ -393,7 +407,7 @@ async function op(name, args) {
   if (r.error) { toast(r.error); return; }
   S.version = r.version;
   const st = await api("/api/state"); S.sheet = st.sheet; S.version = st.version;
-  if (["shoot", "delete", "travel"].includes(name) && typeof r.result === "number") S.i = r.result;
+  if (["shoot", "delete", "travel", "walk_in_place"].includes(name) && typeof r.result === "number") S.i = r.result;
   S.i = Math.min(S.i, D().length - 1); cur = structuredClone(D()[S.i]);
   drawAll(); return r;
 }
@@ -559,6 +573,8 @@ function drawPlanes(el) {
         <div class="mini" style="margin:12px 0 6px"><span>Edges, when slid</span></div>
         <div class="row">${[["", "bare"], ["repeat", "repeat"], ["mirror", "mirror"]].map(([w, t]) =>
           `<button class="chip${(l.wrap || "") === w ? " on" : ""}" style="--c:var(--paper2)" data-wrap="${i}" data-w="${w}" title="${w ? "An endless paper: it wraps round as it slides" : "The paper ends at its edges"}">${t}</button>`).join("")}</div>
+        <div class="row pan" style="margin-top:12px">With a walk in place it moves ×
+          <input type="number" step="0.1" min="0" value="${l.parallax ?? paraDefault(l)}" data-para="${i}"></div>
         <div class="mini" style="margin:12px 0 6px"><span>Pan from this drawing</span></div>
         <div class="row pan"><input type="number" step="10" value="${S.panDx ?? -240}" data-pdx> px over
           <input type="number" min="1" step="1" value="${S.panN ?? 12}" data-pn> drawings
@@ -581,6 +597,7 @@ function drawPlanes(el) {
     inp.onchange = () => saveLayers();
   });
   el.querySelectorAll("[data-all]").forEach(b => b.onclick = async () => { await op("layer_all", [S.i, b.dataset.all]); toast("Same position in every drawing"); });
+  el.querySelectorAll("[data-para]").forEach(inp => inp.onchange = () => { L[+inp.dataset.para].parallax = Math.max(0, +inp.value || 0); saveLayers(); });
   el.querySelectorAll("[data-wrap]").forEach(b => b.onclick = () => { const l = L[+b.dataset.wrap]; if (b.dataset.w) l.wrap = b.dataset.w; else delete l.wrap; saveLayers(); });
   el.querySelectorAll("[data-pan]").forEach(b => b.onclick = async () => {
     const row = b.parentElement, dx = +row.querySelector("[data-pdx]").value, n = Math.max(1, +row.querySelector("[data-pn]").value | 0);
@@ -596,6 +613,7 @@ function drawPlanes(el) {
     S.layer = id; saveLayers(); toast(`${id} laid behind the cast: drag on the table to place it`);
   };
 }
+function paraDefault(l) { const L = S.sheet.layers; return L.indexOf(l) > L.findIndex(x => x.id === "@mid") ? 1 : 0.5; }
 function moveLayer(i, dir) { const L = S.sheet.layers, j = i + dir; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; saveLayers(); }
 async function saveLayers() { const r = await api("/api/meta", {layers: S.sheet.layers}); S.version = r.version; drawInsp(); render(); }
 function selLayer(lid, quiet) {
