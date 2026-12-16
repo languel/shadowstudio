@@ -1,0 +1,5 @@
+# the studio (table, film, export): numpy + opencv; the Lab view and train_pass.py: torch (+ torchvision for training)
+numpy>=2.0
+opencv-python>=4.10
+torch>=2.5
+torchvision>=0.20

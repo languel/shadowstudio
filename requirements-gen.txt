@@ -1,0 +1,5 @@
+# cutting-table helpers that sketch with sd-turbo (gen_character.py, gen_parts.py); weights download from Hugging Face on first use
+diffusers>=0.30
+transformers>=4.44
+accelerate>=0.33
+pillow

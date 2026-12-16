@@ -8,9 +8,8 @@ paper layering, grain. At inference it runs on the stage composite before any fi
 """
 import os, sys, glob, random, time, numpy as np, cv2, torch, torch.nn as nn, torch.nn.functional as F
 from torchvision.models import vgg16, VGG16_Weights
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from train_pose import GenP
+from genp import GenP
 import paper
 
 dev = "mps"; CW, CH = 384, 288

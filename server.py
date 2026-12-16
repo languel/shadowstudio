@@ -12,9 +12,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sheet as sh, lightbox as lb
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--assets", required=True); ap.add_argument("--project", required=True)
-ap.add_argument("--port", type=int, default=8765); ap.add_argument("--pass", dest="pass_path", default=None)
+HERE = os.path.dirname(os.path.abspath(__file__))
+ap.add_argument("--assets", default=os.path.join(HERE, "library"), help="puppets (pup/), set papers (sets/)")
+ap.add_argument("--project", default=os.path.join(HERE, "projects", "wakwak"), help="a folder with sheet.json")
+ap.add_argument("--port", type=int, default=8765)
+ap.add_argument("--pass", dest="pass_path", default=os.path.join(HERE, "library", "pass.pt"), help="render pass weights (Lab view)")
 args = ap.parse_args()
+if args.pass_path and not os.path.exists(args.pass_path): args.pass_path = None   # no weights: no Lab view
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app")
 SHEET = os.path.join(args.project, "sheet.json")
 

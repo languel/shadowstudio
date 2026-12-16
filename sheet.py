@@ -379,8 +379,8 @@ class Table:
     def lab_pass(s, img):
         if s.lab is None:
             import torch, sys
-            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-            from train_pose import GenP
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from genp import GenP
             G = GenP(32); G.load_state_dict(torch.load(s.pass_path, map_location="cpu")); G = G.half().to("mps").eval()
             H, W = img.shape[:2]
             seed = torch.zeros(1, 2, H // 16, W // 16, device="mps", dtype=torch.float16)

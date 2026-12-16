@@ -1,4 +1,6 @@
-# Cutout studio (first demo: At the lake of Wak-Wak)
+# Shadow Studio
+
+A silhouette-animation studio after Lotte Reiniger (first project: *At the lake of Wak-Wak*).
 
 A digital version of Lotte Reiniger's process. Puppets and sets are cut from references, stick figures and keyed poses direct them, and a light box films them. Generative models help at two stations only:
 - **Cutting table:** sketching new characters to cut.
@@ -19,13 +21,15 @@ The scene format and puppets don't depend on the renderer, so H3 or another diff
 | Puppets | `puppet.py` | Each part keeps its source-frame coordinates, so a pose is one rotation per part. `retarget()` turns a stick figure into a pose. |
 | Stage | `stage.py` | Shot on twos by default (`Scene(on=2)`): paper moves, then holds two frames while the film effects keep running. Turning round is a cut. Props are jointed puppets too (the phoenix beats its wings through held drawings); nothing is scaled. Actors on paths, with a walk generated from distance travelled (`profile` or `hop` gait), keyed gestures (`_lean`, `_y`), props, and a stick-figure workbench view. |
 | Light box | `lightbox.py` | Light is `tint * prod(1 - opacity * alpha)`, back to front. `Film` adds grain, flicker, gate weave, soft projection and dust. |
-| Render pass | `train_pass.py` | A pix2pix UNet trained on (stage-style rebuild of a film frame → the real frame). It restores crisp scissor edges, uneven tint and paper layering. |
+| Render pass | `train_pass.py`, `genp.py` | A pix2pix UNet trained on (stage-style rebuild of a film frame → the real frame). It restores crisp scissor edges, uneven tint and paper layering. |
 | Scene | `wakwak.py` | The demo scene, rendered with either the copied Sorcerer or the new Wild Man. `--pass model.pt` adds the render pass. |
 
 ## The studio app (trick table)
 
 ```
-python studio/server.py --assets $A --project studio/projects/wakwak --pass $A/pass.pt    # http://localhost:8765
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt   # once
+.venv/bin/python server.py            # http://localhost:8765; defaults: --assets library --project projects/wakwak --pass library/pass.pt
+.venv/bin/python server.py --project projects/<other> --port 8766
 ```
 
 A local web app for building a sequence by hand, Reiniger-style. Files: `server.py` (stdlib HTTP, renders on demand), `app/index.html` (the room), `sheet.py` (the exposure sheet and its operations, plus a CLI).
@@ -41,17 +45,20 @@ A local web app for building a sequence by hand, Reiniger-style. Files: `server.
 - **Camera** (top of the table panel): each drawing can carry `cam = {x, y, z}`. On the table it shows as a frame: drag its edge to move it, a corner to zoom (1–4×), or select it and drag anywhere on the empty table. Film, Lab, projection and export are shot through it, and each plane slides by its own parallax (papers by theirs, the front cast plane ×1, the back cast plane ×0.5), so a camera move is a multiplane move; the zoom is the lens, the same for every plane (moving along the camera axis, the one place scale is allowed). In-betweens move the camera too; "Camera move from this drawing" lays an eased move over N drawings and the camera stays there (CLI: `python sheet.py <sheet> camera <i> <dx> <dy> <zoom x> <n>`). In Film view, dragging grabs the picture.
 - **Camera follows** (puppet panel): from this drawing until the puppet stands still for 4 drawings or cuts away (a jump), the camera keeps it where it is in the frame, trailing a little as a hand on the crank would (lag 0.5), at the puppet's own parallax. Pair it with Travel and a long wrapping paper for a tracking shot; the other way round, Walk in place keeps the camera still and scrolls the world. Repeating papers now also wrap when the camera looks past their end. CLI: `python sheet.py <sheet> follow <i> <cast> [n] [lag] [vertical]`.
 - **Project** (space) plays the sheet at film speed, holds included. **Shoot film** writes `film.mp4` (576 frames in about 6 s without the pass).
-- **Working with Claude:** notes on drawings are directions; Claude edits `sheet.json` or runs `python studio/sheet.py <sheet> <op> args…` (`shoot`, `delete`, `hold`, `inbetween`, `travel`, `add_cast`, `remove_cast`). The app reloads outside edits within a second. Undo (⌘Z) covers both.
+- **Working with Claude:** notes on drawings are directions; Claude edits `sheet.json` or runs `.venv/bin/python sheet.py <sheet> <op> args…` (`shoot`, `delete`, `hold`, `inbetween`, `travel`, `add_cast`, `remove_cast`, `layer_all`, `pan`, `walk_in_place`, `camera`, `follow`). The app reloads outside edits within a second. Undo (⌘Z) covers both.
 - `projects/wakwak_to_sheet.py` turned the scripted Wak-Wak scene into the first project: 288 drawings on twos.
 
 ## Run
 
 ```
-A=$SCRATCH/achmed      # assets: full/, pup/, sets/, gen/
-python cut_puppet.py rigs/achmed.json $A/full/f_533.png $A/pup/achmed
-python cut_set.py $A/full/f_1044.png $A/sets/lake 0.58
-python cut_long.py $A/sets/lake $A/sets/shore 4 1       # a 4-frame shore that wraps (5664x1080)
-python wakwak.py $A $A/out/wild wildman [--pass $A/pass.pt]
+A=library            # pup/ (cut puppets), sets/ (set papers), full/ (source frames), train/ (render-pass training frames), pass.pt
+P=.venv/bin/python
+$P cut_puppet.py rigs/achmed.json $A/full/f_533.png $A/pup/achmed
+$P cut_set.py $A/full/f_1044.png $A/sets/lake 0.58
+$P cut_long.py $A/sets/lake $A/sets/shore 4 1       # a 4-frame shore that wraps (5664x1080)
+$P wakwak.py $A out/wild wildman [--pass $A/pass.pt]  # the scripted scene, as a film
+$P train_pass.py $A/train $A/pass.pt 4000             # retrain the render pass (pass.pt: 4000 iters, 0.165 s/iter, about 11 min on an M4 Max)
+# sd-turbo sketching helpers (gen_character.py, gen_parts.py): uv pip install -r requirements-gen.txt
 ```
 
 Sources: *Die Abenteuer des Prinzen Achmed* (1926), the BFI tinted print as hosted on English Wikipedia (1416×1080, 65 min). It is public domain in the US only and protected in the EU until the end of 2051. Frames used:
@@ -64,7 +71,7 @@ Sources: *Die Abenteuer des Prinzen Achmed* (1926), the BFI tinted print as host
 | 16:23 | Phoenix |
 
 ## Known limits
-- **The second-pass cutter fixes most tears at joints** (`results/v7_studio/bend_before_after.jpg`). What remains is a short straight cut at the Sorcerer's skirt hem.
+- **The second-pass cutter fixes most tears at joints** (see `bend_test.py`). What remains is a short straight cut at the Sorcerer's skirt hem.
 - **Spares are doodled one at a time.** There's no library per character yet. Mouths are subtle at film scale.
 - **Recutting a puppet keeps the spare registrations, but not their positions.** If a recut moves a part's crop, regenerate its spares.
 - **Profile puppets can't turn their heads.** Turning is a card flip of the whole figure, as in the film.

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.DS_Store
+projects/*/film.mp4
+projects/*/*.tmp
+# big or reproducible assets stay out of git (they live here on disk; see HANDOFF.md)
+library/pass.pt
+library/full/
+library/train/

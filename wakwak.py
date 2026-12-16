@@ -15,8 +15,8 @@ NF = int(sys.argv[sys.argv.index("--frames") + 1]) if "--frames" in sys.argv els
 PASS = sys.argv[sys.argv.index("--pass") + 1] if "--pass" in sys.argv else None
 if PASS:   # the fast generative render pass (film lab), fp16 on the GPU
     import torch
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-    from train_pose import GenP
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from genp import GenP
     G = GenP(32); G.load_state_dict(torch.load(PASS, map_location="cpu")); G = G.half().to("mps").eval()
     seed = torch.zeros(1, 2, 720 // 16, 944 // 16, device="mps", dtype=torch.float16)
     @torch.no_grad()
