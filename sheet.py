@@ -220,15 +220,16 @@ class Table:
         sets = sorted(n for n in os.listdir(sd) if os.path.exists(os.path.join(sd, n, "back.png")))
         papers = sorted(f"{n}/{f}" for n in sets for f in os.listdir(os.path.join(sd, n))
                         if f.endswith(".png") and f != "light.png")
-        return {"puppets": out, "sets": sets, "papers": papers, "tints": list(lb.TINTS)}
+        long = [p for p in papers if (lambda a: a.shape[1] > 1.6 * a.shape[0])(s.paper(p))]   # wider than a frame: made to scroll
+        return {"puppets": out, "sets": sets, "papers": papers, "long": long, "tints": list(lb.TINTS)}
 
     # ---- set papers: each layer of the set is a sheet of paper on its own glass plane
     def paper(s, src, W=None, H=None):
-        """Alpha of a set paper: at source resolution, or resized to the sheet (cached)."""
+        """Alpha of a set paper: at source resolution, or scaled to the sheet's height (cached)."""
         k = (src, W, H)
         if k not in s.sets:
             a = cv2.imread(os.path.join(s.A, "sets", src), cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
-            if W: a = cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA)
+            if W: a = cv2.resize(a, (round(a.shape[1] * H / a.shape[0]), H), interpolation=cv2.INTER_AREA)  # keeps its shape: long papers stay long
             s.sets[k] = a
         return s.sets[k]
 
@@ -270,16 +271,17 @@ class Table:
         off = d.get("set", {}).get(L["id"], {})
         dx, dy = off.get("dx", 0.0), off.get("dy", 0.0)
         wrap = L.get("wrap") if L.get("wrap") in ("repeat", "mirror") else None
+        pw = s.paper(L["src"], W, H).shape[1]          # the paper's width on the sheet (long papers are wider than it)
         if wrap and dx:   # an endless paper: slide within one period, drawn from a two-period strip
-            m = 1 if wrap == "repeat" else 2
+            per = pw * (1 if wrap == "repeat" else 2)
             a = s.strip(L["src"], W, H, wrap) if z <= 1.5 else s.strip(L["src"], None, None, wrap)
-            k = W * 2 * m / a.shape[1]
-            dx = dx % (W * m) - W * m
+            k = H / a.shape[0]
+            dx = dx % per - per
         elif z <= 1.5:    # sheet resolution is enough
             a = s.paper(L["src"], W, H); k = 1.0
         else:             # zoomed in: cut from the full-resolution paper
-            a = s.paper(L["src"]); k = W / a.shape[1]
-        if z == 1 and k == 1 and dx == 0 and dy == 0 and x0 == 0 and y0 == 0 and (ow, oh) == (W, H): return a
+            a = s.paper(L["src"]); k = H / a.shape[0]
+        if z == 1 and k == 1 and dx == 0 and dy == 0 and x0 == 0 and y0 == 0 and (ow, oh) == (W, H) == a.shape[::-1]: return a
         M = np.float32([[z * k, 0, z * (dx - x0)], [0, z * k, z * (dy - y0)]])
         return cv2.warpAffine(a, M, (ow, oh), flags=cv2.INTER_LINEAR, borderValue=0)
 

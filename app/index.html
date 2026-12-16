@@ -609,8 +609,11 @@ function drawPlanes(el) {
   $("#addp").onchange = e => {
     const src = e.target.value; if (!src) return;
     const base = src.split("/").pop().replace(".png", ""); let id = base, n = 2; while (L.some(l => l.id === id)) id = base + "_" + n++;
-    L.splice(Math.max(0, L.findIndex(l => l.id === "@mid")), 0, {id, src, density: 1.0, visible: true});
-    S.layer = id; saveLayers(); toast(`${id} laid behind the cast: drag on the table to place it`);
+    const paper = {id, src, density: 1.0, visible: true};
+    if ((S.lib.long || []).includes(src)) paper.wrap = "repeat";      // a long paper is cut so its ends meet
+    if (/\/back\.png$/.test(src)) paper.parallax = 0.5;
+    L.splice(Math.max(0, L.findIndex(l => l.id === (/\/front\.png$/.test(src) ? "@act" : "@mid")) + (/\/front\.png$/.test(src) ? 1 : 0)), 0, paper);
+    S.layer = id; saveLayers(); toast(`${id} laid ${/\/front\.png$/.test(src) ? "in front of" : "behind"} the cast${paper.wrap ? " (a long paper: its edges repeat)" : ""}`);
   };
 }
 function paraDefault(l) { const L = S.sheet.layers; return L.indexOf(l) > L.findIndex(x => x.id === "@mid") ? 1 : 0.5; }
