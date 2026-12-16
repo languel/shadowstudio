@@ -1,0 +1,52 @@
+name: Film CI and Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install 'numpy>=2,<3' 'opencv-python-headless>=4.10,<5'
+      - name: Check Python and render Wak-Wak
+        run: |
+          python -m compileall -q *.py doodles
+          python -c 'import server; server.export("film")'
+          mv projects/wakwak/film.mp4 site/
+          expected=$(python -c 'import server; print(len(server.sh.exposures(server.ST.sheet)))')
+          actual=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 site/film.mp4)
+          test "$actual" = "$expected"
+          ffmpeg -v error -xerror -i site/film.mp4 -f null -
+          ffmpeg -v error -ss 4 -i site/film.mp4 -frames:v 1 -q:v 2 site/poster.jpg
+          test -s site/poster.jpg
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: site
+  deploy:
+    needs: render
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish

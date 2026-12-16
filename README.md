@@ -1,5 +1,9 @@
 # Shadow Studio
 
+[Watch the film](https://languel.github.io/shadowstudio/) · [GitHub Actions](https://github.com/languel/shadowstudio/actions)
+
+Pull requests and pushes to main render the Wak-Wak sheet in Film mode and check the video. Successful main builds publish the film to GitHub Pages. The interactive editor requires the local Python server.
+
 A silhouette-animation studio after Lotte Reiniger (first project: *At the lake of Wak-Wak*).
 
 A digital version of Lotte Reiniger's process. Puppets and sets are cut from references, stick figures and keyed poses direct them, and a light box films them. Generative models help at two stations only:
