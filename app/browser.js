@@ -366,7 +366,8 @@ window.studio = (() => {
     const s = structuredClone(sheet),
       ids = timeline(s),
       out = canvas(...s.size),
-      stream = out.captureStream(s.fps),
+      // tick already paces the canvas. A second FPS cap can skip exposures.
+      stream = out.captureStream(),
       chunks = [];
     const recorder = new MediaRecorder(stream, { videoBitsPerSecond: 6000000 });
     ex = { state: "running", done: 0, total: ids.length };
