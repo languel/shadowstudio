@@ -1,4 +1,4 @@
-name: Film CI and Pages
+name: Studio CI and Pages
 on:
   push:
     branches: [main]
@@ -14,6 +14,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and test the static editor in Chrome
+        run: |
+          node build.mjs
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          python3 -m http.server 8937 --bind 127.0.0.1 -d dist &
+          node test-browser.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -25,17 +34,17 @@ jobs:
         run: |
           python -m compileall -q *.py doodles
           python -c 'import server; server.export("film")'
-          mv projects/wakwak/film.mp4 site/
+          mv projects/wakwak/film.mp4 dist/
           expected=$(python -c 'import server; print(len(server.sh.exposures(server.ST.sheet)))')
-          actual=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 site/film.mp4)
+          actual=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 dist/film.mp4)
           test "$actual" = "$expected"
-          ffmpeg -v error -xerror -i site/film.mp4 -f null -
-          ffmpeg -v error -ss 4 -i site/film.mp4 -frames:v 1 -q:v 2 site/poster.jpg
-          test -s site/poster.jpg
+          ffmpeg -v error -xerror -i dist/film.mp4 -f null -
+          ffmpeg -v error -ss 4 -i dist/film.mp4 -frames:v 1 -q:v 2 dist/poster.jpg
+          test -s dist/poster.jpg
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
-          path: site
+          path: dist
   deploy:
     needs: render
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

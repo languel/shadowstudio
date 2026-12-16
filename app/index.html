@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><link rel="icon" href="data:,">
 <meta charset="utf-8">
 <title>Lotte — trick table</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,9 +56,9 @@ header{grid-column:1/4;display:flex;align-items:center;gap:22px;padding:0 26px}
 .stage{grid-row:2/3;position:relative;container-type:size;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
 .glass{position:relative;width:min(100cqw,calc(100cqh * 944 / 720));aspect-ratio:944/720;border-radius:14px;overflow:hidden;
   box-shadow:0 0 0 1px #000,0 30px 90px -20px color-mix(in srgb,var(--tint) 45%,transparent),0 0 160px -40px color-mix(in srgb,var(--tint) 40%,transparent)}
-.glass img,.glass svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glass :is(img,canvas),.glass svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .glass svg{touch-action:none}
-.glass img{transform-origin:0 0}
+.glass :is(img,canvas){transform-origin:0 0}
 .glass.slide svg{cursor:move}
 .zoom{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;background:rgba(13,12,11,.55);backdrop-filter:blur(8px);
   border-radius:99px;padding:2px;opacity:.55;transition:opacity .2s}
@@ -229,8 +229,8 @@ const S = {sheet: null, lib: null, version: 0, i: 0, sel: null, view: "table", o
 let cur = null;           // the drawing being moved (a copy until the hand lets go)
 let inflight = false, pending = false;
 
-const api = (p, b) => fetch(p, b === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)})
-  .then(r => r.json());
+const api = window.studio?.api ?? ((p, b) => fetch(p, b === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)})
+  .then(r => r.json()));
 const D = () => S.sheet.drawings;
 const castIds = () => Object.keys(S.sheet.cast);
 const color = cid => THREADS[castIds().indexOf(cid) % THREADS.length];
@@ -261,7 +261,7 @@ function drawShelf() {
     const d = document.createElement("button");
     d.className = "disc" + (S.sel === cid ? " sel" : "") + (p.hide ? " off" : "");
     d.style.setProperty("--c", color(cid));
-    d.innerHTML = `<img src="/api/thumb?puppet=${c.puppet}"><span class="thread"></span>`;
+    d.innerHTML = `<img src="${window.studio?.thumbs[c.puppet] ?? ("/api/thumb?puppet="+ c.puppet)}"><span class="thread"></span>`;
     d.title = cid; d.onclick = () => select(S.sel === cid ? null : cid);
     sh.appendChild(d);
     const n = document.createElement("div"); n.className = "name"; n.textContent = cid.replace(/_/g, " "); sh.appendChild(n);
@@ -269,7 +269,7 @@ function drawShelf() {
   const h = document.createElement("h6"); h.textContent = "Paper"; sh.appendChild(h);
   for (const p of S.lib.puppets) {
     const d = document.createElement("button"); d.className = "disc lib"; d.title = "Put another " + p.id + " on the table";
-    d.innerHTML = `<img src="/api/thumb?puppet=${p.id}">`; d.onclick = () => addCast(p.id); sh.appendChild(d);
+    d.innerHTML = `<img src="${window.studio?.thumbs[p.id] ?? ("/api/thumb?puppet="+ p.id)}">`; d.onclick = () => addCast(p.id); sh.appendChild(d);
   }
 }
 
@@ -430,7 +430,7 @@ async function render() {
     if (S.vw) { body.region = reg; body.out = [Math.round($("#glass").clientWidth * Math.min(2, devicePixelRatio || 1))]; }
     const r = await api("/api/render", body);
     if (!S.playing) {
-      const im = $("#view"); im.src = r.img; await im.decode().catch(() => {});
+      if (r.img) { const im = $("#view"); im.src = r.img; await im.decode().catch(() => {}); }
       S.imgReg = reg; placeImg(); S.rig = r.rig; drawRig(); $("#ms").textContent = r.ms + " ms";
     }
   } finally { inflight = false; if (pending) { pending = false; render(); } }
@@ -696,7 +696,8 @@ function play(on) {
                             : '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>';
   if (on) {
     token++; drawRig(); S.imgReg = full(); placeImg();
-    $("#view").src = `/api/play?from=${S.i}&view=${S.view === "table" ? "film" : S.view}&token=${token}&loop=${S.loop ? 1 : 0}`;
+    if (window.studio) studio.play(S.i, S.loop);
+    else $("#view").src = `/api/play?from=${S.i}&view=${S.view === "table" ? "film" : S.view}&token=${token}&loop=${S.loop ? 1 : 0}`;
     $("#ms").textContent = "projecting";
     playPoll = setInterval(async () => {
       const v = await api("/api/version");
@@ -757,6 +758,8 @@ setInterval(async () => {
   const v = await api("/api/version");
   const ex = v.export || {};
   $("#expst").innerHTML = ex.state === "running" ? `shooting ${ex.done}/${ex.total}` :
+    ex.state === "error" ? "Export failed" :
+    ex.url ? `<a href="${ex.url}" download="film.${ex.ext}">Download film.${ex.ext}</a>` :
     ex.state === "done" ? `<a href="/api/film.mp4" target="_blank">film.mp4</a> · ${ex.frames} frames in ${ex.seconds}s` : "";
   if (v.version !== S.version && !S.playing && !document.querySelector(":active")) {
     const outside = v.outside !== S.outside; S.outside = v.outside;
@@ -764,7 +767,7 @@ setInterval(async () => {
   }
 }, 1000);
 
-load(false);
+load(false).catch(e => { console.error(e); toast("Could not open the project. Reload to retry."); });
 </script>
 </body>
 </html>

@@ -7,3 +7,4 @@ projects/*/*.tmp
 library/pass.pt
 library/full/
 library/train/
+dist/

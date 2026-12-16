@@ -1,8 +1,10 @@
 # Shadow Studio
 
-[Watch the film](https://languel.github.io/shadowstudio/) · [GitHub Actions](https://github.com/languel/shadowstudio/actions)
+[Open the browser editor](https://languel.github.io/shadowstudio/) · [Watch the film](https://languel.github.io/shadowstudio/film.html) · [GitHub Actions](https://github.com/languel/shadowstudio/actions)
 
-Pull requests and pushes to main render the Wak-Wak sheet in Film mode and check the video. Successful main builds publish the film to GitHub Pages. The interactive editor requires the local Python server.
+The browser editor runs entirely in JavaScript and Canvas. Click a puppet to pose it, press Return to shoot a drawing, and press Space to play. Edits autosave in this browser. Use **Save JSON** to back up your sheet and **Open JSON** to restore it. **Shoot film** records in real time using MediaRecorder. Keep the tab active during recording. The browser approximates the film effects. The model-based Lab view and asset preparation tools remain in Python.
+
+Run `node build.mjs` to generate the static editor in `dist/`, then serve that directory over HTTP. CI tests the editor in Chrome, renders the committed sheet with Python, and checks the MP4. Successful main builds publish both to Pages. Browser edits stay on your device.
 
 A silhouette-animation studio after Lotte Reiniger (first project: *At the lake of Wak-Wak*).
 
