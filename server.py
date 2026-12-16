@@ -77,6 +77,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/api/state":
             ST.check_disk()
             with ST.lock:
+                sh.stack(ST.sheet)
                 return s.send(200, {"version": ST.version, "sheet": ST.sheet, "library": ST.table.library(),
                                     "project": os.path.basename(os.path.abspath(args.project)), "lab": bool(args.pass_path),
                                     "can_undo": len(ST.undo) > 0, "can_redo": len(ST.redo) > 0})
@@ -132,10 +133,15 @@ class H(BaseHTTPRequestHandler):
             with ST.lock:
                 D = ST.sheet["drawings"]; i = min(int(b.get("index", 0)), len(D) - 1)
                 d = b.get("drawing") or D[i]
+                S = ST.sheet
+                if b.get("layers"): S = dict(ST.sheet, layers=b["layers"])   # papers being adjusted, not yet kept
                 on = [D[j] for j in range(i - 1, max(-1, i - 1 - int(b.get("onion", 0))), -1)] if b.get("onion") else []
                 t = time.perf_counter()
-                img = ST.table.frame(ST.sheet, d, b.get("view", "table"), ST.film, 1.0, on)
-                rig = ST.table.rig(ST.sheet, d)
+                reg = b.get("region"); out = b.get("out")
+                if reg and out:
+                    out = [int(max(64, min(2400, out[0]))), 0]; out[1] = int(round(out[0] * reg[3] / reg[2]))
+                img = ST.table.frame(S, d, b.get("view", "table"), ST.film, 1.0, on, reg if out else None, out)
+                rig = ST.table.rig(S, d)
                 ms = 1000 * (time.perf_counter() - t)
             return s.send(200, {"img": "data:image/jpeg;base64," + base64.b64encode(ST.jpeg(img)).decode(), "rig": rig, "ms": round(ms, 1)})
         if u.path == "/api/drawing":
@@ -146,7 +152,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/api/meta":
             with ST.lock:
                 before = copy.deepcopy(ST.sheet)
-                for k in ("title", "set", "tint", "fade"):
+                for k in ("title", "set", "tint", "fade", "layers"):
                     if k in b: ST.sheet[k] = b[k]
                 for cid, c in b.get("cast", {}).items():
                     if cid in ST.sheet["cast"]:

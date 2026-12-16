@@ -73,6 +73,9 @@ def inbetween(sheet, i, n, eased=True):
         for cid, p0 in a["pose"].items():
             p1 = b["pose"].get(cid, p0)
             d["pose"][cid] = _lerp_pose(p0, p1, u)
+        for lid in set(a.get("set", {})) | set(b.get("set", {})):     # set papers slide (pans, parallax)
+            o0 = a.get("set", {}).get(lid, {}); o1 = b.get("set", {}).get(lid, {})
+            d.setdefault("set", {})[lid] = {k: o0.get(k, 0.0) * (1 - u) + o1.get(k, 0.0) * u for k in ("dx", "dy")}
         new.append(d)
     D[i + 1:i + 1] = new
     return i
@@ -123,6 +126,24 @@ def remove_cast(sheet, cid):
     for d in sheet["drawings"]: d["pose"].pop(cid, None)
 
 
+def stack(sheet):
+    """The table's planes, back to front. Set papers are {"id", "src": "<set>/<file>.png", "density", "visible"};
+    "@mid" and "@act" are the two glass planes the cast stands on. Older sheets only name a set."""
+    if "layers" not in sheet:
+        st = sheet.get("set", "lake")
+        sheet["layers"] = [{"id": "back", "src": f"{st}/back.png", "density": 1.0, "visible": True},
+                           {"id": "@mid"}, {"id": "@act"},
+                           {"id": "front", "src": f"{st}/front.png", "density": 1.0, "visible": True}]
+    return sheet["layers"]
+
+
+def layer_all(sheet, i, lid):
+    """Give every drawing layer lid's position from drawing i (an unmoving set)."""
+    off = dict(sheet["drawings"][i].get("set", {}).get(lid, {"dx": 0.0, "dy": 0.0}))
+    for d in sheet["drawings"]: d.setdefault("set", {})[lid] = dict(off)
+    return i
+
+
 def exposures(sheet):
     """-> list of drawing indices, one per film frame."""
     out = []
@@ -131,7 +152,7 @@ def exposures(sheet):
 
 
 OPS = {"shoot": shoot, "delete": delete, "hold": set_hold, "inbetween": inbetween, "travel": travel,
-       "add_cast": add_cast, "remove_cast": remove_cast}
+       "add_cast": add_cast, "remove_cast": remove_cast, "layer_all": layer_all}
 
 
 # ---------------------------------------------------------------- the table: renders drawings
@@ -151,15 +172,20 @@ class Table:
             P = s.puppet(n)
             out.append({"id": n, "parts": [p["name"] for p in P.parts], "root": P.root,
                         "variants": {k: sorted(v) for k, v in P.spec.get("variants", {}).items()}})
-        sets = sorted(n for n in os.listdir(os.path.join(s.A, "sets")) if os.path.exists(os.path.join(s.A, "sets", n, "back.png")))
-        return {"puppets": out, "sets": sets, "tints": list(lb.TINTS)}
+        sd = os.path.join(s.A, "sets")
+        sets = sorted(n for n in os.listdir(sd) if os.path.exists(os.path.join(sd, n, "back.png")))
+        papers = sorted(f"{n}/{f}" for n in sets for f in os.listdir(os.path.join(sd, n))
+                        if f.endswith(".png") and f != "light.png")
+        return {"puppets": out, "sets": sets, "papers": papers, "tints": list(lb.TINTS)}
 
-    def set_layers(s, name, W, H):
-        k = (name, W, H)
+    # ---- set papers: each layer of the set is a sheet of paper on its own glass plane
+    def paper(s, src, W=None, H=None):
+        """Alpha of a set paper: at source resolution, or resized to the sheet (cached)."""
+        k = (src, W, H)
         if k not in s.sets:
-            rd = lambda p: cv2.resize(cv2.imread(p, cv2.IMREAD_GRAYSCALE), (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-            d = os.path.join(s.A, "sets", name)
-            s.sets[k] = (rd(os.path.join(d, "back.png")), rd(os.path.join(d, "front.png")))
+            a = cv2.imread(os.path.join(s.A, "sets", src), cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
+            if W: a = cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA)
+            s.sets[k] = a
         return s.sets[k]
 
     def light(s, tint, W, H):
@@ -168,30 +194,62 @@ class Table:
         return s.lights[k]
 
     @staticmethod
-    def ppose(cast, p):
-        po = {"root": (p["x"], p["y"], p.get("rot", 0.0), cast["depth"], p.get("face", 1))}
+    def ppose(cast, p, z=1.0, x0=0.0, y0=0.0):
+        po = {"root": ((p["x"] - x0) * z, (p["y"] - y0) * z, p.get("rot", 0.0), cast["depth"] * z, p.get("face", 1))}
         po.update(p.get("a", {}))
         for k, v in p.get("swap", {}).items():
             if v: po["@" + k] = v
         return po
 
-    def layers(s, sheet, d):
-        W, H = sheet["size"]
-        mid = np.zeros((H, W), np.float32); act = np.zeros((H, W), np.float32)
+    def cast_plane(s, sheet, d, plane, view):
+        x0, y0, z, ow, oh = view
+        a = np.zeros((oh, ow), np.float32)
         for cid, c in sorted(sheet["cast"].items(), key=lambda kv: kv[1].get("z", 0)):
+            if (c.get("plane") == "mid") != (plane == "@mid"): continue
             p = d["pose"].get(cid)
             if not p or p.get("hide"): continue
-            s.puppet(c["puppet"]).render(mid if c.get("plane") == "mid" else act, s.ppose(c, p))
-        return mid, act
+            s.puppet(c["puppet"]).render(a, s.ppose(c, p, z, x0, y0))
+        return a
 
-    def compose(s, sheet, d, fade=1.0, onion=()):
+    def set_paper(s, sheet, d, L, view):
+        x0, y0, z, ow, oh = view
         W, H = sheet["size"]
-        back, front = s.set_layers(sheet["set"], W, H)
-        mid, act = s.layers(sheet, d)
-        img = lb.compose(s.light(sheet.get("tint", "night"), W, H) * fade, [(back, 1.0), (mid, 1.0), (act, 1.0), (front, 1.0)])
+        off = d.get("set", {}).get(L["id"], {})
+        dx, dy = off.get("dx", 0.0), off.get("dy", 0.0)
+        if z <= 1.5:      # sheet resolution is enough
+            a = s.paper(L["src"], W, H); k = 1.0
+        else:             # zoomed in: cut from the full-resolution paper
+            a = s.paper(L["src"]); k = W / a.shape[1]
+        if z == 1 and k == 1 and dx == 0 and dy == 0 and x0 == 0 and y0 == 0 and (ow, oh) == (W, H): return a
+        M = np.float32([[z * k, 0, z * (dx - x0)], [0, z * k, z * (dy - y0)]])
+        return cv2.warpAffine(a, M, (ow, oh), flags=cv2.INTER_LINEAR, borderValue=0)
+
+    def stack(s, sheet):
+        return stack(sheet)
+
+    def planes(s, sheet, d, view, only_cast=False):
+        """-> [(alpha, density)] back to front, for the view (x0, y0, zoom, out_w, out_h)."""
+        out = []
+        for L in s.stack(sheet):
+            if L["id"] in ("@mid", "@act"): out.append((s.cast_plane(sheet, d, L["id"], view), 1.0, True))
+            elif not only_cast and L.get("visible", True):
+                out.append((s.set_paper(sheet, d, L, view), float(L.get("density", 1.0)), False))
+        return out
+
+    def compose(s, sheet, d, fade=1.0, onion=(), region=None, out=None):
+        W, H = sheet["size"]
+        x0, y0, rw, rh = region or (0, 0, W, H)
+        ow, oh = out or (W, H)
+        z = ow / rw; view = (x0, y0, z, ow, oh)
+        light = s.light(sheet.get("tint", "night"), W, H)
+        if (ow, oh) != (W, H) or x0 or y0:
+            light = cv2.warpAffine(light, np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]]), (ow, oh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        pl = s.planes(sheet, d, view)
+        img = lb.compose(light * fade, [(a, op) for a, op, _ in pl])
+        cast_now = np.max([a for a, _, c in pl if c], axis=0) if any(c for _, _, c in pl) else 0
         for k, od in enumerate(onion):          # ghosts of the previous drawings, warm, fading with distance
-            om, oa = s.layers(sheet, od)
-            g = np.clip(np.maximum(om, oa) - np.maximum(mid, act), 0, 1)[..., None] * (0.45 / (k + 1))
+            ghost = np.max([a for a, _, c in s.planes(sheet, od, view, True) if c], axis=0)
+            g = np.clip(ghost - cast_now, 0, 1)[..., None] * (0.45 / (k + 1))
             img = img * (1 - g) + g * np.float32([1.0, 0.55, 0.25])
         return img
 
@@ -210,11 +268,20 @@ class Table:
             s.lab = run
         return np.clip(s.lab(img), 0, 1)
 
-    def frame(s, sheet, d, view="table", film=None, fade=1.0, onion=()):
-        """view: table (bare light box, onion allowed) | film (camera artefacts) | lab (render pass + film)."""
-        img = s.compose(sheet, d, fade, onion if view == "table" else ())
-        if view == "lab" and s.pass_path: img = s.lab_pass(img)
-        if view in ("film", "lab") and film is not None: img = film(img)
+    def frame(s, sheet, d, view="table", film=None, fade=1.0, onion=(), region=None, out=None):
+        """view: table (bare light box, onion allowed) | film (camera artefacts) | lab (render pass + film).
+        region/out: a part of the table rendered at a larger size (the work view zoomed in). The film and lab
+        views are always shot whole, as the camera sees them, then cut to the region."""
+        W, H = sheet["size"]
+        if view == "table":
+            img = s.compose(sheet, d, fade, onion, region, out)
+        else:
+            img = s.compose(sheet, d, fade)
+            if view == "lab" and s.pass_path: img = s.lab_pass(img)
+            if film is not None: img = film(img)
+            if region and tuple(region) != (0, 0, W, H):
+                x0, y0, rw, rh = region; ow, oh = out; z = ow / rw
+                img = cv2.warpAffine(np.float32(img), np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]]), (ow, oh), flags=cv2.INTER_LINEAR)
         return (np.clip(img, 0, 1) * 255).astype(np.uint8)
 
     def rig(s, sheet, d):

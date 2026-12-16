@@ -58,6 +58,34 @@ header{grid-column:1/4;display:flex;align-items:center;gap:22px;padding:0 26px}
   box-shadow:0 0 0 1px #000,0 30px 90px -20px color-mix(in srgb,var(--tint) 45%,transparent),0 0 160px -40px color-mix(in srgb,var(--tint) 40%,transparent)}
 .glass img,.glass svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .glass svg{touch-action:none}
+.glass img{transform-origin:0 0}
+.glass.slide svg{cursor:move}
+.zoom{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;background:rgba(13,12,11,.55);backdrop-filter:blur(8px);
+  border-radius:99px;padding:2px;opacity:.55;transition:opacity .2s}
+.zoom:hover,.zoom.on{opacity:1}
+.zoom button{height:24px;min-width:24px;padding:0 6px;border-radius:99px;color:var(--paper2);font-size:11px;font-variant-numeric:tabular-nums}
+.zoom button:hover{background:rgba(255,255,255,.1);color:#fff}
+.layers{display:flex;flex-direction:column;gap:2px}
+.layer{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.layer:hover{background:var(--ink2)}
+.layer.sel{border-color:var(--line);background:var(--ink2)}
+.layer.cast{cursor:default;color:var(--mute)}
+.layer .eye{width:22px;height:22px;display:grid;place-items:center;color:var(--paper2);border-radius:50%}
+.layer .eye.off{color:var(--faint);opacity:.5}
+.layer .eye svg{width:14px;height:14px}
+.layer .nm{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.layer .nm small{display:block;font-size:10px;color:var(--faint)}
+.layer .ord{display:flex;gap:2px;opacity:0;transition:opacity .15s}
+.layer:hover .ord,.layer.sel .ord{opacity:1}
+.layer .ord button{width:20px;height:20px;border-radius:50%;color:var(--mute);font-size:11px}
+.layer .ord button:hover{background:var(--line);color:var(--paper)}
+.layer .more{grid-column:1/4;display:none;padding:8px 0 2px 28px}
+.layer.sel .more{display:block}
+.swatch{width:14px;height:14px;border-radius:3px;margin:0 4px;background:linear-gradient(135deg,var(--paper) 0 50%,var(--ink3) 50%)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);outline:none;margin:10px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--paper);cursor:pointer}
+.mini{font-size:10px;color:var(--faint);display:flex;justify-content:space-between}
+select.add{background:transparent;border:1px dashed var(--line);border-radius:99px;color:var(--mute);font:12px var(--sans);padding:6px 12px;outline:none;margin-top:8px}
 .glass.travel svg{cursor:crosshair}
 .ms{position:absolute;right:12px;bottom:10px;font:10px var(--sans);letter-spacing:1px;color:rgba(255,255,255,.45);pointer-events:none}
 .toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);background:var(--paper);color:var(--ink);padding:7px 14px;
@@ -157,6 +185,7 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
       <img id="view" alt="">
       <svg id="rig" viewBox="0 0 944 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="ms" id="ms"></div>
+      <div class="zoom" id="zoom"><button id="zout" title="Zoom out (-)">−</button><button id="zfit" title="Whole table (0)">100%</button><button id="zin" title="Zoom in (=). Pinch or ⌘-scroll to zoom, scroll or drag the empty table to pan">+</button></div>
       <div class="toast" id="toast"></div>
     </div>
   </main>
@@ -193,7 +222,8 @@ const $ = s => document.querySelector(s);
 const THREADS = ["#f2b45a", "#ff7a6b", "#6fd3c1", "#a99bff", "#f7e07b", "#7fb4ff", "#e58fd6"];
 const TINT_UI = {night: "#3b9bf0", amber: "#e9b23c", rose: "#d8624f", green: "#93a85a"};
 const S = {sheet: null, lib: null, version: 0, i: 0, sel: null, view: "table", onion: false, handles: true,
-           playing: false, loop: false, rig: {}, ib: 3, travel: false, outside: 0, lab: false};
+           playing: false, loop: false, rig: {}, ib: 3, travel: false, outside: 0, lab: false,
+           vw: null, imgReg: null, layer: null};
 let cur = null;           // the drawing being moved (a copy until the hand lets go)
 let inflight = false, pending = false;
 
@@ -278,10 +308,7 @@ function drawInsp() {
   const el = $("#insp");
   if (!S.sel) {
     el.className = "insp";
-    el.innerHTML = `<h2 style="font-size:20px">The table</h2><div class="sub">${S.sheet.set} · ${S.sheet.tint} light · ${S.sheet.fps} fps</div>
-      <div class="hint"><b>Click</b> a puppet or its disc to take it up.<br><b>Drag a hinge</b> to bend a limb; drag the <b>square</b> to move it.<br>
-      <b>Return</b> shoots the drawing and lays out a copy to move next.<br><b>Space</b> projects the film; <b>←/→</b> step through drawings.<br>
-      Write a <b>note</b> under the table and ask Claude in the chat: the sheet updates here.</div>`;
+    drawPlanes(el);
     return;
   }
   const c = S.sheet.cast[S.sel], p = cur.pose[S.sel], L = lib(c.puppet);
@@ -378,8 +405,13 @@ async function render() {
   if (inflight) { pending = true; return; }
   inflight = true;
   try {
-    const r = await api("/api/render", {index: S.i, drawing: cur, view: S.view, onion: S.onion ? 2 : 0});
-    if (!S.playing) { $("#view").src = r.img; S.rig = r.rig; drawRig(); $("#ms").textContent = r.ms + " ms"; }
+    const reg = region(), body = {index: S.i, drawing: cur, view: S.view, onion: S.onion ? 2 : 0, layers: S.sheet.layers};
+    if (S.vw) { body.region = reg; body.out = [Math.round($("#glass").clientWidth * Math.min(2, devicePixelRatio || 1))]; }
+    const r = await api("/api/render", body);
+    if (!S.playing) {
+      const im = $("#view"); im.src = r.img; await im.decode().catch(() => {});
+      S.imgReg = reg; placeImg(); S.rig = r.rig; drawRig(); $("#ms").textContent = r.ms + " ms";
+    }
   } finally { inflight = false; if (pending) { pending = false; render(); } }
 }
 
@@ -388,7 +420,8 @@ const NS = "http://www.w3.org/2000/svg";
 function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent && parent.appendChild(e); return e; }
 function drawRig() {
   const svg = $("#rig"); svg.innerHTML = "";
-  const [W, H] = S.sheet.size; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const [W, H] = S.sheet.size; svg.setAttribute("viewBox", region().join(" "));
+  const k = region()[2] / W;     // zoomed in, hinges stay the same size on screen
   if (S.playing || S.view !== "table" || !S.handles) return;
   for (const [cid, r] of Object.entries(S.rig)) {
     if (r.hide) continue;
@@ -396,17 +429,17 @@ function drawRig() {
     const g = el("g", {opacity: sel ? 1 : 0.55}, svg);
     for (const p of r.parts) {
       const ln = el("line", {x1: p.pivot[0], y1: p.pivot[1], x2: p.tip[0], y2: p.tip[1], stroke: col,
-        "stroke-width": sel ? 2 : 1.5, "stroke-linecap": "round", "stroke-dasharray": sel ? "" : "2 5"}, g);
-      const hit = el("line", {x1: p.pivot[0], y1: p.pivot[1], x2: p.tip[0], y2: p.tip[1], stroke: "transparent", "stroke-width": 18, style: "cursor:pointer"}, g);
+        "stroke-width": (sel ? 2 : 1.5) * k, "stroke-linecap": "round", "stroke-dasharray": sel ? "" : `${2 * k} ${5 * k}`}, g);
+      const hit = el("line", {x1: p.pivot[0], y1: p.pivot[1], x2: p.tip[0], y2: p.tip[1], stroke: "transparent", "stroke-width": 18 * k, style: "cursor:pointer"}, g);
       hit.addEventListener("pointerdown", e => { if (S.travel) return; if (S.sel !== cid) { e.stopPropagation(); select(cid); } });
       if (!sel) continue;
-      const h = el("circle", {cx: p.tip[0], cy: p.tip[1], r: 7, fill: "#0d0c0b", stroke: col, "stroke-width": 2, style: "cursor:grab"}, g);
+      const h = el("circle", {cx: p.tip[0], cy: p.tip[1], r: 7 * k, fill: "#0d0c0b", stroke: col, "stroke-width": 2 * k, style: "cursor:grab"}, g);
       el("title", {}, h).textContent = p.name.replace(/_/g, " ");
       h.addEventListener("pointerdown", e => startBend(e, cid, p));
     }
     const root = r.parts.find(p => p.name === r.root);
-    const sq = el("rect", {x: root.pivot[0] - 8, y: root.pivot[1] - 8, width: 16, height: 16, rx: 3, fill: sel ? col : "#0d0c0b",
-      stroke: col, "stroke-width": 2, style: "cursor:move"}, g);
+    const sq = el("rect", {x: root.pivot[0] - 8 * k, y: root.pivot[1] - 8 * k, width: 16 * k, height: 16 * k, rx: 3 * k, fill: sel ? col : "#0d0c0b",
+      stroke: col, "stroke-width": 2 * k, style: "cursor:move"}, g);
     el("title", {}, sq).textContent = cid + ": move";
     sq.addEventListener("pointerdown", e => { if (S.travel) return; if (S.sel !== cid) select(cid); startMove(e, cid); });
   }
@@ -434,7 +467,10 @@ function startMove(e, cid) {
   drag(e, (m, ev) => { p.x = x0 + (m.x - m0.x); p.y = ev.shiftKey ? y0 : y0 + (m.y - m0.y); });
 }
 $("#rig").addEventListener("pointerdown", async e => {
-  if (!S.travel || !S.sel) { if (e.target === $("#rig")) select(null); return; }
+  const bare = e.target === $("#rig");
+  if (e.button === 1 || e.altKey || (bare && !S.travel && !S.layer)) return startPan(e, bare && e.button === 0 && !e.altKey);
+  if (S.layer && !S.travel && bare) return startSlide(e, S.layer);
+  if (!S.travel || !S.sel) return;
   const m = pt(e), p = cur.pose[S.sel], c = S.sheet.cast[S.sel];
   const flyer = c.gait === "flap", dist = Math.hypot(m.x - p.x, flyer ? m.y - p.y : 0);
   const n = Math.max(2, Math.min(96, Math.round(dist / (flyer ? 22 : 7))));
@@ -442,7 +478,118 @@ $("#rig").addEventListener("pointerdown", async e => {
   await op("travel", [S.i, S.sel, m.x, n, flyer ? m.y : null]);
   toast(`${S.sel.replace(/_/g, " ")} ${flyer ? "flies" : "walks"}: ${n} drawings laid out`);
 });
-function select(cid) { S.sel = cid; if (!cid) setTravel(false); drawShelf(); drawInsp(); drawRig(); }
+function select(cid) { S.sel = cid; if (cid) selLayer(null, true); if (!cid) setTravel(false); drawShelf(); drawInsp(); drawRig(); }
+
+/* ------------------------------------------------------------------ the work view: pan and zoom */
+const full = () => [0, 0, ...S.sheet.size];
+const region = () => S.vw || full();
+function setRegion(r) {
+  const [W, H] = S.sheet.size;
+  let [x0, y0, w] = r; w = Math.max(W / 12, Math.min(W, w)); const h = w * H / W;
+  x0 = Math.max(0, Math.min(W - w, x0)); y0 = Math.max(0, Math.min(H - h, y0));
+  S.vw = w >= W - 0.5 ? null : [x0, y0, w, h];
+  applyView(); render();
+}
+function applyView() {
+  const r = region();
+  $("#rig").setAttribute("viewBox", r.join(" ")); placeImg(); drawRig();
+  $("#zfit").textContent = Math.round(100 * S.sheet.size[0] / r[2]) + "%";
+  $("#zoom").classList.toggle("on", !!S.vw);
+}
+function placeImg() {     // show the last image where it belongs in the current view, until the sharp one arrives
+  const r = region(), r0 = S.imgReg || full(), gw = $("#glass").clientWidth, k = gw / r[2];
+  $("#view").style.transform = `translate(${(r0[0] - r[0]) * k}px,${(r0[1] - r[1]) * k}px) scale(${r0[2] / r[2]})`;
+}
+function zoomAt(f, sx, sy) {
+  const r = region(), w = r[2] / f, q = w / r[2];
+  setRegion([sx - (sx - r[0]) * q, sy - (sy - r[1]) * q, w]);
+}
+function zoomCentre(f) { const r = region(); zoomAt(f, r[0] + r[2] / 2, r[1] + r[3] / 2); }
+function startPan(e, clickDeselects) {
+  e.preventDefault();
+  const svg = $("#rig"), r0 = region(), c0 = [e.clientX, e.clientY], k = r0[2] / $("#glass").clientWidth; let moved = false;
+  svg.setPointerCapture(e.pointerId);
+  const mv = ev => {
+    const dx = ev.clientX - c0[0], dy = ev.clientY - c0[1];
+    if (!moved && Math.hypot(dx, dy) > 3) { moved = true; svg.style.cursor = "grabbing"; }
+    if (moved) setRegion([r0[0] - dx * k, r0[1] - dy * k, r0[2]]);
+  };
+  const up = () => { svg.removeEventListener("pointermove", mv); svg.removeEventListener("pointerup", up); svg.style.cursor = "";
+    if (!moved && clickDeselects) { select(null); } };
+  svg.addEventListener("pointermove", mv); svg.addEventListener("pointerup", up);
+}
+$("#glass").addEventListener("wheel", e => {
+  e.preventDefault();
+  if (e.ctrlKey || e.metaKey) { const m = pt(e); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey && !e.metaKey ? 0.012 : 0.004)), m.x, m.y); }
+  else { const r = region(), k = r[2] / $("#glass").clientWidth; setRegion([r[0] + e.deltaX * k, r[1] + e.deltaY * k, r[2]]); }
+}, {passive: false});
+$("#zin").onclick = () => zoomCentre(1.5);
+$("#zout").onclick = () => zoomCentre(1 / 1.5);
+$("#zfit").onclick = () => setRegion(full());
+new ResizeObserver(() => { if (S.sheet) { placeImg(); render(); } }).observe($("#glass"));
+
+/* ------------------------------------------------------------------ the set: papers on glass planes */
+const EYE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>';
+function offOf(lid) { return (cur.set || {})[lid] || {dx: 0, dy: 0}; }
+function drawPlanes(el) {
+  const L = S.sheet.layers || [];
+  let rows = "";
+  [...L].reverse().forEach(l => {
+    const i = L.indexOf(l);
+    const ord = `<span class="ord"><button data-up="${i}" title="Bring forward">↑</button><button data-dn="${i}" title="Send back">↓</button>` +
+                (l.id[0] === "@" ? "" : `<button data-rm="${i}" title="Take this paper off the table">×</button>`) + `</span>`;
+    if (l.id[0] === "@") {
+      const who = Object.entries(S.sheet.cast).filter(([, c]) => (c.plane === "mid") === (l.id === "@mid")).map(([k]) => k.replace(/_/g, " "));
+      rows += `<div class="layer cast"><span class="eye">${l.id === "@act" ? "●" : "○"}</span>
+        <span class="nm">Cast · ${l.id === "@act" ? "front plane" : "back plane"}<small>${who.join(", ") || "nobody yet"}</small></span>${ord}</div>`;
+      return;
+    }
+    const o = offOf(l.id), moved = Math.abs(o.dx) + Math.abs(o.dy) > 0.5;
+    rows += `<div class="layer${S.layer === l.id ? " sel" : ""}" data-l="${l.id}">
+      <button class="eye${l.visible === false ? " off" : ""}" data-eye="${i}" title="Show or hide this paper">${EYE}</button>
+      <span class="nm">${l.id.replace(/_/g, " ")}<small>${l.src}${moved ? ` · moved ${o.dx.toFixed(0)}, ${o.dy.toFixed(0)}` : ""}</small></span>${ord}
+      <div class="more">
+        <div class="mini"><span>thin tissue</span><span>density ${(+(l.density ?? 1)).toFixed(2)}</span><span>card</span></div>
+        <input type="range" min="0" max="1.2" step="0.01" value="${l.density ?? 1}" data-den="${i}">
+        <div class="mini" style="margin-bottom:8px"><span>Drag on the table to slide it, on this drawing (shift: level)</span></div>
+        <div class="row"><button class="btn" data-all="${l.id}" title="Every drawing gets this position: the paper stays put">Same in all drawings</button>
+        <button class="btn" data-reset="${l.id}">Back to place</button></div>
+      </div></div>`;
+  });
+  const opts = (S.lib.papers || []).map(p => `<option value="${p}">${p}</option>`).join("");
+  el.innerHTML = `<h2 style="font-size:20px">The table</h2><div class="sub">${S.sheet.tint} light · ${S.sheet.fps} fps · front to back</div>
+    <div class="layers">${rows}</div>
+    <select class="add" id="addp"><option value="">+ lay another paper…</option>${opts}</select>
+    <div class="hint"><b>Click</b> a puppet to take it up; <b>drag a hinge</b> to bend it.<br><b>Click a paper</b> above, then drag on the table to slide it: in-betweens turn slides into pans.<br>
+    <b>Drag</b> the empty table or <b>scroll</b> to pan; <b>pinch</b> or <b>⌘-scroll</b> to zoom; <b>0</b> shows it whole.<br><b>Return</b> shoots; <b>space</b> projects.</div>`;
+  el.querySelectorAll(".layer[data-l]").forEach(d => d.onclick = e => { if (e.target.closest("button,input")) return; selLayer(S.layer === d.dataset.l ? null : d.dataset.l); });
+  el.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const l = L[+b.dataset.eye]; l.visible = l.visible === false; saveLayers(); });
+  el.querySelectorAll("[data-up]").forEach(b => b.onclick = () => moveLayer(+b.dataset.up, 1));
+  el.querySelectorAll("[data-dn]").forEach(b => b.onclick = () => moveLayer(+b.dataset.dn, -1));
+  el.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const l = L.splice(+b.dataset.rm, 1)[0]; if (S.layer === l.id) S.layer = null; saveLayers(); toast(`${l.id} taken off (undo brings it back)`); });
+  el.querySelectorAll("[data-den]").forEach(inp => {
+    inp.oninput = () => { L[+inp.dataset.den].density = +inp.value; inp.parentElement.querySelector(".mini span:nth-child(2)").textContent = "density " + (+inp.value).toFixed(2); render(); };
+    inp.onchange = () => saveLayers();
+  });
+  el.querySelectorAll("[data-all]").forEach(b => b.onclick = async () => { await op("layer_all", [S.i, b.dataset.all]); toast("Same position in every drawing"); });
+  el.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => { (cur.set ||= {})[b.dataset.reset] = {dx: 0, dy: 0}; commit(); });
+  $("#addp").onchange = e => {
+    const src = e.target.value; if (!src) return;
+    const base = src.split("/").pop().replace(".png", ""); let id = base, n = 2; while (L.some(l => l.id === id)) id = base + "_" + n++;
+    L.splice(Math.max(0, L.findIndex(l => l.id === "@mid")), 0, {id, src, density: 1.0, visible: true});
+    S.layer = id; saveLayers(); toast(`${id} laid behind the cast: drag on the table to place it`);
+  };
+}
+function moveLayer(i, dir) { const L = S.sheet.layers, j = i + dir; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; saveLayers(); }
+async function saveLayers() { const r = await api("/api/meta", {layers: S.sheet.layers}); S.version = r.version; drawInsp(); render(); }
+function selLayer(lid, quiet) {
+  S.layer = lid; $("#glass").classList.toggle("slide", !!lid);
+  if (!quiet) { drawInsp(); if (lid) toast(`Drag on the table to slide the ${lid.replace(/_/g, " ")} paper`); }
+}
+function startSlide(e, lid) {
+  const o = ((cur.set ||= {})[lid] ||= {dx: 0, dy: 0}), m0 = pt(e), x0 = o.dx, y0 = o.dy;
+  drag(e, (m, ev) => { o.dx = x0 + (m.x - m0.x); o.dy = ev.shiftKey ? y0 : y0 + (m.y - m0.y); });
+}
 
 /* ------------------------------------------------------------------ projection */
 let token = 1, playPoll = null;
@@ -453,7 +600,7 @@ function play(on) {
   $("#play").innerHTML = on ? '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/></svg>'
                             : '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>';
   if (on) {
-    token++; drawRig();
+    token++; drawRig(); S.imgReg = full(); placeImg();
     $("#view").src = `/api/play?from=${S.i}&view=${S.view === "table" ? "film" : S.view}&token=${token}&loop=${S.loop ? 1 : 0}`;
     $("#ms").textContent = "projecting";
     playPoll = setInterval(async () => {
@@ -501,7 +648,10 @@ document.addEventListener("keydown", e => {
   else if (k === "o" || k === "O") $("#onion").click();
   else if (k === "h" || k === "H") $("#handles").click();
   else if (k === "t" || k === "T") setTravel(!S.travel);
-  else if (k === "Escape") { setTravel(false); select(null); }
+  else if (k === "Escape") { setTravel(false); select(null); selLayer(null); }
+  else if (k === "=" || k === "+") zoomCentre(1.5);
+  else if (k === "-" || k === "_") zoomCentre(1 / 1.5);
+  else if (k === "0") setRegion(full());
   else if (k === "Tab") { e.preventDefault(); const ids = castIds(); select(ids[(ids.indexOf(S.sel) + 1) % ids.length]); }
   else if (k >= "1" && k <= "4") op("hold", [S.i, +k]);
   else if (k === "Backspace" || k === "Delete") op("delete", [S.i]);
