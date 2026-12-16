@@ -144,6 +144,21 @@ def layer_all(sheet, i, lid):
     return i
 
 
+def pan(sheet, i, lid, dx, n, dy=0.0, eased=False):
+    """Slide paper lid by (dx, dy) over drawings i..i+n-1, on top of where it already is in each.
+    Linear by default (a steady camera pan); runs over existing drawings so it combines with travel."""
+    n = max(1, min(int(n), len(sheet["drawings"]) - i))
+    for k in range(n):
+        u = (k + 1) / n if n > 1 else 1.0
+        if eased: u = ease(u)
+        o = sheet["drawings"][i + k].setdefault("set", {}).setdefault(lid, {"dx": 0.0, "dy": 0.0})
+        o["dx"] = o.get("dx", 0.0) + dx * u; o["dy"] = o.get("dy", 0.0) + dy * u
+    for d in sheet["drawings"][i + n:]:   # the paper stays where the pan left it
+        o = d.setdefault("set", {}).setdefault(lid, {"dx": 0.0, "dy": 0.0})
+        o["dx"] = o.get("dx", 0.0) + dx; o["dy"] = o.get("dy", 0.0) + dy
+    return i + n - 1
+
+
 def exposures(sheet):
     """-> list of drawing indices, one per film frame."""
     out = []
@@ -152,7 +167,7 @@ def exposures(sheet):
 
 
 OPS = {"shoot": shoot, "delete": delete, "hold": set_hold, "inbetween": inbetween, "travel": travel,
-       "add_cast": add_cast, "remove_cast": remove_cast, "layer_all": layer_all}
+       "add_cast": add_cast, "remove_cast": remove_cast, "layer_all": layer_all, "pan": pan}
 
 
 # ---------------------------------------------------------------- the table: renders drawings
@@ -188,6 +203,15 @@ class Table:
             s.sets[k] = a
         return s.sets[k]
 
+    def strip(s, src, W, H, wrap):
+        """Two periods of a wrapping paper side by side: "repeat" tiles it, "mirror" folds it so seams vanish."""
+        k = (src, W, H, wrap)
+        if k not in s.sets:
+            a = s.paper(src, W, H)
+            t = a if wrap == "repeat" else np.hstack([a, a[:, ::-1]])
+            s.sets[k] = np.ascontiguousarray(np.hstack([t, t]))
+        return s.sets[k]
+
     def light(s, tint, W, H):
         k = (tint, W, H)
         if k not in s.lights: s.lights[k] = lb.backlight(H, W, tint, cy=0.42, spread=1.0)
@@ -216,7 +240,13 @@ class Table:
         W, H = sheet["size"]
         off = d.get("set", {}).get(L["id"], {})
         dx, dy = off.get("dx", 0.0), off.get("dy", 0.0)
-        if z <= 1.5:      # sheet resolution is enough
+        wrap = L.get("wrap") if L.get("wrap") in ("repeat", "mirror") else None
+        if wrap and dx:   # an endless paper: slide within one period, drawn from a two-period strip
+            m = 1 if wrap == "repeat" else 2
+            a = s.strip(L["src"], W, H, wrap) if z <= 1.5 else s.strip(L["src"], None, None, wrap)
+            k = W * 2 * m / a.shape[1]
+            dx = dx % (W * m) - W * m
+        elif z <= 1.5:    # sheet resolution is enough
             a = s.paper(L["src"], W, H); k = 1.0
         else:             # zoomed in: cut from the full-resolution paper
             a = s.paper(L["src"]); k = W / a.shape[1]

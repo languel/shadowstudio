@@ -108,6 +108,8 @@ select.add{background:transparent;border:1px dashed var(--line);border-radius:99
 .spare{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .spare span{width:58px;color:var(--mute);font-size:11px}
 .chip{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:11px;color:var(--paper2)}
+.row.pan{align-items:center;gap:6px;font-size:11px;color:var(--paper2);flex-wrap:wrap}
+.row.pan input{width:58px;background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--paper);padding:3px 6px;font:inherit}
 .chip.on{background:var(--c);border-color:var(--c);color:var(--ink)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:11px;color:var(--mute)}
 .kv b{font-weight:400;color:var(--paper2);font-variant-numeric:tabular-nums}
@@ -554,6 +556,13 @@ function drawPlanes(el) {
         <div class="mini" style="margin-bottom:8px"><span>Drag on the table to slide it, on this drawing (shift: level)</span></div>
         <div class="row"><button class="btn" data-all="${l.id}" title="Every drawing gets this position: the paper stays put">Same in all drawings</button>
         <button class="btn" data-reset="${l.id}">Back to place</button></div>
+        <div class="mini" style="margin:12px 0 6px"><span>Edges, when slid</span></div>
+        <div class="row">${[["", "bare"], ["repeat", "repeat"], ["mirror", "mirror"]].map(([w, t]) =>
+          `<button class="chip${(l.wrap || "") === w ? " on" : ""}" style="--c:var(--paper2)" data-wrap="${i}" data-w="${w}" title="${w ? "An endless paper: it wraps round as it slides" : "The paper ends at its edges"}">${t}</button>`).join("")}</div>
+        <div class="mini" style="margin:12px 0 6px"><span>Pan from this drawing</span></div>
+        <div class="row pan"><input type="number" step="10" value="${S.panDx ?? -240}" data-pdx> px over
+          <input type="number" min="1" step="1" value="${S.panN ?? 12}" data-pn> drawings
+          <button class="btn" data-pan="${l.id}" title="Slide this paper steadily across the next drawings (it stays there after)">Pan</button></div>
       </div></div>`;
   });
   const opts = (S.lib.papers || []).map(p => `<option value="${p}">${p}</option>`).join("");
@@ -572,6 +581,13 @@ function drawPlanes(el) {
     inp.onchange = () => saveLayers();
   });
   el.querySelectorAll("[data-all]").forEach(b => b.onclick = async () => { await op("layer_all", [S.i, b.dataset.all]); toast("Same position in every drawing"); });
+  el.querySelectorAll("[data-wrap]").forEach(b => b.onclick = () => { const l = L[+b.dataset.wrap]; if (b.dataset.w) l.wrap = b.dataset.w; else delete l.wrap; saveLayers(); });
+  el.querySelectorAll("[data-pan]").forEach(b => b.onclick = async () => {
+    const row = b.parentElement, dx = +row.querySelector("[data-pdx]").value, n = Math.max(1, +row.querySelector("[data-pn]").value | 0);
+    S.panDx = dx; S.panN = n;
+    await op("pan", [S.i, b.dataset.pan, dx, n]);
+    toast(`${b.dataset.pan} pans ${dx} px over ${n} drawings`);
+  });
   el.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => { (cur.set ||= {})[b.dataset.reset] = {dx: 0, dy: 0}; commit(); });
   $("#addp").onchange = e => {
     const src = e.target.value; if (!src) return;
