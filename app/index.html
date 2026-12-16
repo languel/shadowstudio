@@ -331,6 +331,7 @@ function drawInsp() {
       <button class="btn${S.travel ? " on" : ""}" id="trav" title="Click where it should go: the drawings are laid out with its own gait">Travel to… <kbd>T</kbd></button>
       <button class="btn" id="rest">Rest pose</button>
     </div>
+    <div class="row"><button class="btn" id="follow" title="From this drawing until it stops (or cuts away), the camera follows it, a little behind, as a hand on the crank would">Camera follows</button></div>
     <div class="sec">Walk in place</div>
     <div class="row pan"><button class="btn" data-wip="-1" title="Walk left while the world scrolls right">← walk</button>
       <input type="number" min="20" step="20" value="${S.wipDist ?? 600}" id="wipd"> px
@@ -345,6 +346,10 @@ function drawInsp() {
   $("#hide").onclick = () => { p.hide = !p.hide; commit(); };
   $("#rest").onclick = () => { p.a = {}; p.rot = 0; commit(); };
   $("#trav").onclick = () => setTravel(!S.travel);
+  $("#follow").onclick = async () => {
+    const id = S.sel, i0 = S.i, r = await op("follow", [S.i, id]);
+    if (r && typeof r.result === "number") toast(`The camera follows ${id.replace(/_/g, " ")} over ${r.result - i0 + 1} drawings${S.view === "table" ? ": switch to Film to look through it" : ""}`);
+  };
   el.querySelectorAll("[data-wip]").forEach(b => b.onclick = async () => {
     const d = Math.max(20, +$("#wipd").value || 600), id = S.sel, flyer = c.gait === "flap";
     const n = Math.max(2, Math.min(96, Math.round(d / (flyer ? 22 : 7))));

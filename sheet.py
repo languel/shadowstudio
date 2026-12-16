@@ -208,6 +208,37 @@ def camera(sheet, i, dx, dy, zoom, n, eased=1):
     return i + n - 1
 
 
+def follow(sheet, i, cid, n=0, lag=0.5, vertical=0):
+    """The camera follows cast member cid from drawing i over n drawings (n=0: until it stops moving). The puppet
+    keeps the place in the frame it has at drawing i, so nothing jumps; the camera trails it a little (lag 0..0.9:
+    the operator's hand on the crank), and catches up when it stops. Horizontal only unless vertical=1.
+    A puppet on the back cast plane is followed at its own parallax. Later drawings keep where the camera ends."""
+    D = sheet["drawings"]; f = 0.5 if sheet["cast"][cid].get("plane") == "mid" else 1.0
+    if not n:                                          # until it has stood still for 4 drawings, or jumps (a cut)
+        n, still = 1, 0
+        for k in range(i + 1, len(D)):
+            p0, p1 = D[k - 1]["pose"].get(cid, {}), D[k]["pose"].get(cid, {})
+            step = abs(p1.get("x", 0) - p0.get("x", 0)) + abs(p1.get("y", 0) - p0.get("y", 0))
+            if step > 80 or p1.get("hide"): break
+            still = still + 1 if step < 0.5 else 0
+            n = k - i + 1
+            if still >= 4: break
+    n = max(1, min(int(n), len(D) - i)); lag = min(max(float(lag), 0.0), 0.9)
+    c0 = {**CAM, **D[i].get("cam", {})}; p0 = D[i]["pose"][cid]
+    ox, oy = c0["x"] - p0["x"] / f, c0["y"] - p0["y"] / f       # the camera's offset from the puppet, kept
+    cx, cy = c0["x"], c0["y"]
+    for k in range(n):
+        d = D[i + k]; p = d["pose"].get(cid, p0)
+        tx, ty = p["x"] / f + ox, (p["y"] / f + oy) if vertical else c0["y"]
+        cx += (tx - cx) * (1 - lag); cy += (ty - cy) * (1 - lag)
+        d["cam"] = {**c0, **{kk: v for kk, v in d.get("cam", {}).items() if kk == "z"}, "x": cx, "y": cy}
+    dx, dy = cx - c0["x"], cy - c0["y"]
+    for d in D[i + n:]:
+        c = {**CAM, **d.get("cam", {})}
+        d["cam"] = {**c, "x": c["x"] + dx, "y": c["y"] + dy}
+    return i + n - 1
+
+
 def exposures(sheet):
     """-> list of drawing indices, one per film frame."""
     out = []
@@ -217,7 +248,8 @@ def exposures(sheet):
 
 OPS = {"shoot": shoot, "delete": delete, "hold": set_hold, "inbetween": inbetween, "travel": travel,
        "add_cast": add_cast, "remove_cast": remove_cast, "layer_all": layer_all, "pan": pan,
-       "walk_in_place": walk_in_place, "camera": camera}
+       "walk_in_place": walk_in_place, "camera": camera,
+       "follow": follow}
 
 
 # ---------------------------------------------------------------- the table: renders drawings
@@ -293,11 +325,11 @@ class Table:
         dx, dy = off.get("dx", 0.0), off.get("dy", 0.0)
         wrap = L.get("wrap") if L.get("wrap") in ("repeat", "mirror") else None
         pw = s.paper(L["src"], W, H).shape[1]          # the paper's width on the sheet (long papers are wider than it)
-        if wrap and dx:   # an endless paper: slide within one period, drawn from a two-period strip
+        if wrap and (dx or x0 < 0 or x0 + ow / z > pw):   # an endless paper, slid or looked past its end
             per = pw * (1 if wrap == "repeat" else 2)
             a = s.strip(L["src"], W, H, wrap) if z <= 1.5 else s.strip(L["src"], None, None, wrap)
             k = H / a.shape[0]
-            dx = dx % per - per
+            dx = x0 - ((x0 - dx) % per)        # the strip starts at the period the view's left edge falls in
         elif z <= 1.5:    # sheet resolution is enough
             a = s.paper(L["src"], W, H); k = 1.0
         else:             # zoomed in: cut from the full-resolution paper
