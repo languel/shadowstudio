@@ -39,6 +39,27 @@
    "plane": "mid",
    "z": 1,
    "gait": "flap"
+  },
+  "achmed_2": {
+   "puppet": "achmed",
+   "depth": 0.3,
+   "plane": "act",
+   "z": 4,
+   "gait": "profile"
+  },
+  "sorcerer": {
+   "puppet": "sorcerer",
+   "depth": 0.3,
+   "plane": "act",
+   "z": 5,
+   "gait": "hop"
+  },
+  "phoenix_2": {
+   "puppet": "phoenix",
+   "depth": 0.2,
+   "plane": "mid",
+   "z": 6,
+   "gait": "flap"
   }
  },
  "drawings": [
@@ -47,40 +68,82 @@
    "note": "",
    "pose": {
     "wildman": {
-     "x": 1080.0,
+     "x": 1080,
      "y": 602.5,
-     "rot": 0.0,
+     "rot": 0,
      "face": 1,
      "a": {},
      "swap": {},
      "hide": false
     },
     "achmed": {
-     "x": -120.0,
-     "y": 614.0,
-     "rot": 0.0,
+     "x": -120,
+     "y": 614,
+     "rot": 0,
      "face": 1,
      "a": {},
      "swap": {},
      "hide": false
     },
     "phoenix": {
-     "x": -400.0,
-     "y": 150.0,
-     "rot": 0.0,
-     "face": 1,
+     "x": -400,
+     "y": 150,
+     "rot": 0,
+     "face": -1,
      "a": {},
      "swap": {},
      "hide": true
     },
     "phoenix_far": {
-     "x": -400.0,
-     "y": 150.0,
-     "rot": 0.0,
+     "x": -400,
+     "y": 150,
+     "rot": 0,
      "face": 1,
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 567.7055969238281,
+     "y": 590.0160522460938,
+     "rot": 0.07237336509070658,
+     "face": 1,
+     "a": {},
+     "swap": {
+      "head": "speak"
+     },
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 289.8979797363281,
+     "y": 542.3678894042969,
+     "rot": 0,
+     "face": 1,
+     "a": {
+      "shin_l": 0.6086561831997501,
+      "thigh_l": 0.1520640944297471,
+      "fore_l": -1.3144502557724744,
+      "hand_l": -0.09317297679137226,
+      "head": 0.28628482598951366,
+      "hand_r": 0.06277085168225516,
+      "fore_r": 0.9093560298853721,
+      "thigh_r": 0.7544143913595084,
+      "shin_r": 0.322742255515726
+     },
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 531.4184875488281,
+     "y": 379.4042663574219,
+     "rot": 0,
+     "face": 1,
+     "a": {
+      "wing_b": 0.3936861078548673,
+      "wing_f": 0.2685916955724084
+     },
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -123,6 +186,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -165,6 +255,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -207,6 +324,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -252,6 +396,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -297,6 +468,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -342,6 +540,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -387,6 +612,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -432,6 +684,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -477,6 +756,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -522,6 +828,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -567,6 +900,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -612,6 +972,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -657,6 +1044,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -702,6 +1116,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -747,6 +1188,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -792,6 +1260,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -837,6 +1332,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -882,6 +1404,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -933,6 +1482,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -984,6 +1560,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1035,6 +1638,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1086,6 +1716,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1137,6 +1794,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1188,6 +1872,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1239,6 +1950,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1290,6 +2028,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1341,6 +2106,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1392,6 +2184,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1443,6 +2262,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1494,6 +2340,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1545,6 +2418,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1596,6 +2496,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1647,6 +2574,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1698,6 +2652,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1749,6 +2730,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1800,6 +2808,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1851,6 +2886,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1902,6 +2964,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -1953,6 +3042,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2004,6 +3120,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2055,6 +3198,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2106,6 +3276,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2157,6 +3354,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2208,6 +3432,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2259,6 +3510,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2310,6 +3588,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2361,6 +3666,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2412,6 +3744,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2463,6 +3822,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2514,6 +3900,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2565,6 +3978,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2616,6 +4056,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2667,6 +4134,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2718,6 +4212,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2769,6 +4290,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2820,6 +4368,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2871,6 +4446,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2922,6 +4524,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -2973,6 +4602,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3024,6 +4680,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3075,6 +4758,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3126,6 +4836,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3177,6 +4914,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3228,6 +4992,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3279,6 +5070,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3330,6 +5148,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3381,6 +5226,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3432,6 +5304,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3483,6 +5382,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3534,6 +5460,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3585,6 +5538,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3636,6 +5616,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3687,6 +5694,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3738,6 +5772,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3789,6 +5850,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3840,6 +5928,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3891,6 +6006,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3942,6 +6084,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -3993,6 +6162,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4044,6 +6240,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4095,6 +6318,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4146,6 +6396,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4197,6 +6474,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4248,6 +6552,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4299,6 +6630,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4350,6 +6708,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4401,6 +6786,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4452,6 +6864,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4503,6 +6942,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4554,6 +7020,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4605,6 +7098,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4656,6 +7176,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4707,6 +7254,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4760,6 +7334,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4810,6 +7411,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4860,6 +7488,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4910,6 +7565,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -4960,6 +7642,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5010,6 +7719,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5060,6 +7796,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5110,6 +7873,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5160,6 +7950,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5214,6 +8031,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5268,6 +8112,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5324,6 +8195,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5380,6 +8278,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5436,6 +8361,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5492,6 +8444,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5546,6 +8525,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5600,6 +8606,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5654,6 +8687,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5710,6 +8770,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5766,6 +8853,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5822,6 +8936,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5878,6 +9019,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5934,6 +9102,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -5988,6 +9183,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6042,6 +9264,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6096,6 +9345,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6150,6 +9426,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6204,6 +9507,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6258,6 +9588,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6312,6 +9669,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6366,6 +9750,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6420,6 +9831,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6474,6 +9912,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6528,6 +9993,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6582,6 +10074,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6636,6 +10155,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6686,6 +10232,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6736,6 +10309,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6786,6 +10386,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6836,6 +10463,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6886,6 +10540,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6936,6 +10617,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -6986,6 +10694,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7036,6 +10771,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7086,6 +10848,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7136,6 +10925,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7186,6 +11002,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7236,6 +11079,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7286,6 +11156,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7336,6 +11233,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7386,6 +11310,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7436,6 +11387,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7486,6 +11464,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7536,6 +11541,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7586,6 +11618,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7636,6 +11695,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7686,6 +11772,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7736,6 +11849,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7786,6 +11926,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7836,6 +12003,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7886,6 +12080,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7936,6 +12157,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -7986,6 +12234,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8036,6 +12311,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8086,6 +12388,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8136,6 +12465,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8186,6 +12542,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8236,6 +12619,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8286,6 +12696,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8336,6 +12773,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8388,6 +12852,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8440,6 +12931,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8492,6 +13010,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8542,6 +13087,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8592,6 +13164,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8642,6 +13241,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8692,6 +13318,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8742,6 +13395,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8750,9 +13430,9 @@
    "note": "Wild Man roars; Achmed startled",
    "pose": {
     "wildman": {
-     "x": 610.0,
+     "x": 610,
      "y": 602.5,
-     "rot": 0.098,
+     "rot": 0.2567723972988757,
      "face": -1,
      "a": {
       "hand": -0.4902,
@@ -8764,18 +13444,18 @@
      "hide": false
     },
     "achmed": {
-     "x": 330.0,
-     "y": 614.0,
-     "rot": 0.0,
+     "x": 330,
+     "y": 614,
+     "rot": 0,
      "face": 1,
      "a": {},
      "swap": {},
      "hide": false
     },
     "phoenix": {
-     "x": 1150.0,
+     "x": 1150,
      "y": 185.5,
-     "rot": 0.0,
+     "rot": 0,
      "face": 1,
      "a": {
       "wing_b": 0.45,
@@ -8785,13 +13465,40 @@
      "hide": true
     },
     "phoenix_far": {
-     "x": -400.0,
-     "y": 150.0,
-     "rot": 0.0,
+     "x": -400,
+     "y": 150,
+     "rot": 0,
      "face": 1,
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472,
+     "y": 560,
+     "rot": 0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472,
+     "y": 560,
+     "rot": 0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472,
+     "y": 200,
+     "rot": 0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8849,6 +13556,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8906,6 +13640,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -8962,6 +13723,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9021,6 +13809,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9080,6 +13895,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9139,6 +13981,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9198,6 +14067,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9259,6 +14155,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9320,6 +14243,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9381,6 +14331,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9442,6 +14419,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9503,6 +14507,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9564,6 +14595,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9625,6 +14683,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9686,6 +14771,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9749,6 +14861,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9811,6 +14950,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9873,6 +15039,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9935,6 +15128,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -9997,6 +15217,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10059,6 +15306,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10121,6 +15395,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10183,6 +15484,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10245,6 +15573,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10303,6 +15658,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10361,6 +15743,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10419,6 +15828,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10476,6 +15912,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10533,6 +15996,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10590,6 +16080,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10647,6 +16164,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10704,6 +16248,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10760,6 +16331,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10816,6 +16414,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10872,6 +16497,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10928,6 +16580,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -10984,6 +16663,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11040,6 +16746,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11096,6 +16829,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11152,6 +16912,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11208,6 +16995,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11264,6 +17078,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11320,6 +17161,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11376,6 +17244,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11432,6 +17327,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11488,6 +17410,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11544,6 +17493,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11600,6 +17576,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11657,6 +17660,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11714,6 +17744,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11771,6 +17828,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11829,6 +17913,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11887,6 +17998,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -11945,6 +18083,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12003,6 +18168,33 @@
      "a": {},
      "swap": {},
      "hide": true
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12061,6 +18253,33 @@
       "wing_b": 0.45,
       "wing_f": -0.45
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -12123,6 +18342,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12181,6 +18427,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -12243,6 +18516,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12303,6 +18603,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12358,6 +18685,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -12417,6 +18771,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12472,6 +18853,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -12533,6 +18941,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12590,6 +19025,33 @@
       "wing_b": -0.5,
       "wing_f": 0.5
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -12651,6 +19113,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12708,6 +19197,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -12769,6 +19285,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12826,6 +19369,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -12887,6 +19457,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -12944,6 +19541,33 @@
       "wing_b": -0.5,
       "wing_f": 0.5
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -13005,6 +19629,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13062,6 +19713,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -13123,6 +19801,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13180,6 +19885,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -13243,6 +19975,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13302,6 +20061,33 @@
       "wing_b": -0.5,
       "wing_f": 0.5
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -13365,6 +20151,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13426,6 +20239,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13482,6 +20322,33 @@
       "wing_b": 0.45,
       "wing_f": -0.45
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -13542,6 +20409,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13598,6 +20492,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -13658,6 +20579,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13716,6 +20664,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13772,6 +20747,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -13834,6 +20836,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -13892,6 +20921,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -13953,6 +21009,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14010,6 +21093,33 @@
       "wing_b": -0.5,
       "wing_f": 0.5
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -14071,6 +21181,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14126,6 +21263,33 @@
       "wing_b": 0.15,
       "wing_f": -0.15
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -14185,6 +21349,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14242,6 +21433,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14297,6 +21515,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -14358,6 +21603,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14415,6 +21687,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -14476,6 +21775,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14533,6 +21859,33 @@
       "wing_b": 0.45,
       "wing_f": -0.45
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -14594,6 +21947,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14649,6 +22029,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -14708,6 +22115,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14763,6 +22197,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -14822,6 +22283,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14877,6 +22365,33 @@
       "wing_b": 0.45,
       "wing_f": -0.45
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -14936,6 +22451,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -14991,6 +22533,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -15050,6 +22619,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -15105,6 +22701,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -15164,6 +22787,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -15219,6 +22869,33 @@
       "wing_b": 0.45,
       "wing_f": -0.45
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -15278,6 +22955,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -15333,6 +23037,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -15392,6 +23123,33 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
   },
@@ -15447,6 +23205,33 @@
       "wing_b": -0.2,
       "wing_f": 0.2
      },
+     "swap": {},
+     "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
      "swap": {},
      "hide": false
     }
@@ -15506,8 +23291,55 @@
      },
      "swap": {},
      "hide": false
+    },
+    "achmed_2": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "sorcerer": {
+     "x": 472.0,
+     "y": 560.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
+    },
+    "phoenix_2": {
+     "x": 472.0,
+     "y": 200.0,
+     "rot": 0.0,
+     "face": 1,
+     "a": {},
+     "swap": {},
+     "hide": false
     }
    }
+  }
+ ],
+ "layers": [
+  {
+   "id": "back",
+   "src": "lake/back.png",
+   "density": 1.0,
+   "visible": true
+  },
+  {
+   "id": "@mid"
+  },
+  {
+   "id": "@act"
+  },
+  {
+   "id": "front",
+   "src": "lake/front.png",
+   "density": 1.0,
+   "visible": true
   }
  ]
 }
