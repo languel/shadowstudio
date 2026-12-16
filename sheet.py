@@ -8,13 +8,16 @@ drawings by the helpers below (used by the studio app and by Claude from the com
 sheet.json:
   {"title", "fps": 24, "size": [W, H], "set": "lake", "tint": "night", "fade": [in_s, out_s],
    "cast": {id: {"puppet": dir name, "depth": scale, "plane": "act"|"mid", "z": int, "gait": "profile"|"hop"|"flap"}},
-   "drawings": [{"hold": 2, "note": "", "pose": {id: {"x", "y", "rot", "face", "a": {part: rad}, "swap": {part: name}, "hide"}}}]}
+   "drawings": [{"hold": 2, "note": "", "cam": {"x", "y", "z"}, "pose": {id: {"x", "y", "rot", "face", "a": {part: rad}, "swap": {part: name}, "hide"}}}]}
+The camera ("cam", optional) looks at the table from above: x, y move it (px, at the cast's front plane) and z
+zooms the lens about the frame centre; each plane slides by its own parallax, so a camera move is a multiplane move.
 Size never changes on a cast member ("depth" is fixed): scale would only mean moving along the camera axis.
 """
 import copy, json, math, os, numpy as np, cv2
 import puppet as pp, lightbox as lb
 from stage import GAITS, ease
 
+CAM = {"x": 0.0, "y": 0.0, "z": 1.0}
 FLAP = [0.45, 0.15, -0.2, -0.5, -0.2, 0.15]
 
 
@@ -76,6 +79,9 @@ def inbetween(sheet, i, n, eased=True):
         for lid in set(a.get("set", {})) | set(b.get("set", {})):     # set papers slide (pans, parallax)
             o0 = a.get("set", {}).get(lid, {}); o1 = b.get("set", {}).get(lid, {})
             d.setdefault("set", {})[lid] = {k: o0.get(k, 0.0) * (1 - u) + o1.get(k, 0.0) * u for k in ("dx", "dy")}
+        if "cam" in a or "cam" in b:                                   # the camera moves too
+            c0 = {**CAM, **a.get("cam", {})}; c1 = {**CAM, **b.get("cam", {})}
+            d["cam"] = {k: c0[k] * (1 - u) + c1[k] * u for k in CAM}
         new.append(d)
     D[i + 1:i + 1] = new
     return i
@@ -187,6 +193,21 @@ def pan(sheet, i, lid, dx, n, dy=0.0, eased=False):
     return i + n - 1
 
 
+def camera(sheet, i, dx, dy, zoom, n, eased=1):
+    """Move the camera over drawings i..i+n-1: by (dx, dy) and to zoom times its lens at drawing i. Eased by default
+    (a hand on the crank starts and stops gently). It stays where it ends: later drawings move with it."""
+    D = sheet["drawings"]; n = max(1, min(int(n), len(D) - i))
+    c0 = {**CAM, **D[i].get("cam", {})}; zk = float(zoom) or 1.0
+    for k in range(n):
+        u = (k + 1) / n if n > 1 else 1.0
+        if eased: u = ease(u)
+        D[i + k]["cam"] = {"x": c0["x"] + dx * u, "y": c0["y"] + dy * u, "z": c0["z"] * zk ** u}
+    for d in D[i + n:]:
+        c = {**CAM, **d.get("cam", {})}
+        d["cam"] = {"x": c["x"] + dx, "y": c["y"] + dy, "z": c["z"] * zk}
+    return i + n - 1
+
+
 def exposures(sheet):
     """-> list of drawing indices, one per film frame."""
     out = []
@@ -196,7 +217,7 @@ def exposures(sheet):
 
 OPS = {"shoot": shoot, "delete": delete, "hold": set_hold, "inbetween": inbetween, "travel": travel,
        "add_cast": add_cast, "remove_cast": remove_cast, "layer_all": layer_all, "pan": pan,
-       "walk_in_place": walk_in_place}
+       "walk_in_place": walk_in_place, "camera": camera}
 
 
 # ---------------------------------------------------------------- the table: renders drawings
@@ -288,16 +309,25 @@ class Table:
     def stack(s, sheet):
         return stack(sheet)
 
-    def planes(s, sheet, d, view, only_cast=False):
-        """-> [(alpha, density)] back to front, for the view (x0, y0, zoom, out_w, out_h)."""
+    @staticmethod
+    def cam_view(sheet, cam, f, ow, oh):
+        """The view of one plane through the camera: it slides by the plane's parallax f, the lens zoom is shared."""
+        W, H = sheet["size"]; c = {**CAM, **(cam or {})}; z = max(c["z"], 0.05)
+        return (W / 2 + f * c["x"] - W / (2 * z), H / 2 + f * c["y"] - H / (2 * z), z * ow / W, ow, oh)
+
+    def planes(s, sheet, d, view, only_cast=False, cam=None):
+        """-> [(alpha, density)] back to front, for the view (x0, y0, zoom, out_w, out_h), or through the camera."""
         out = []
         for L in s.stack(sheet):
-            if L["id"] in ("@mid", "@act"): out.append((s.cast_plane(sheet, d, L["id"], view), 1.0, True))
+            if L["id"] in ("@mid", "@act"):
+                v = s.cam_view(sheet, cam, 0.5 if L["id"] == "@mid" else 1.0, *view[3:]) if cam else view
+                out.append((s.cast_plane(sheet, d, L["id"], v), 1.0, True))
             elif not only_cast and L.get("visible", True):
-                out.append((s.set_paper(sheet, d, L, view), float(L.get("density", 1.0)), False))
+                v = s.cam_view(sheet, cam, parallax(sheet, L), *view[3:]) if cam else view
+                out.append((s.set_paper(sheet, d, L, v), float(L.get("density", 1.0)), False))
         return out
 
-    def compose(s, sheet, d, fade=1.0, onion=(), region=None, out=None):
+    def compose(s, sheet, d, fade=1.0, onion=(), region=None, out=None, cam=None):
         W, H = sheet["size"]
         x0, y0, rw, rh = region or (0, 0, W, H)
         ow, oh = out or (W, H)
@@ -305,7 +335,7 @@ class Table:
         light = s.light(sheet.get("tint", "night"), W, H)
         if (ow, oh) != (W, H) or x0 or y0:
             light = cv2.warpAffine(light, np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]]), (ow, oh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        pl = s.planes(sheet, d, view)
+        pl = s.planes(sheet, d, view, cam=cam)   # the light stays put: it is the camera's own light, under the glass
         img = lb.compose(light * fade, [(a, op) for a, op, _ in pl])
         cast_now = np.max([a for a, _, c in pl if c], axis=0) if any(c for _, _, c in pl) else 0
         for k, od in enumerate(onion):          # ghosts of the previous drawings, warm, fading with distance
@@ -337,7 +367,7 @@ class Table:
         if view == "table":
             img = s.compose(sheet, d, fade, onion, region, out)
         else:
-            img = s.compose(sheet, d, fade)
+            img = s.compose(sheet, d, fade, cam=d.get("cam"))     # shot through the camera
             if view == "lab" and s.pass_path: img = s.lab_pass(img)
             if film is not None: img = film(img)
             if region and tuple(region) != (0, 0, W, H):

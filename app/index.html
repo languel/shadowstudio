@@ -438,7 +438,22 @@ function drawRig() {
   const svg = $("#rig"); svg.innerHTML = "";
   const [W, H] = S.sheet.size; svg.setAttribute("viewBox", region().join(" "));
   const k = region()[2] / W;     // zoomed in, hinges stay the same size on screen
-  if (S.playing || S.view !== "table" || !S.handles) return;
+  if (S.playing || S.view !== "table") return;
+  const cm = camOf(cur);
+  if (S.layer === "@cam" || cm.x || cm.y || cm.z !== 1) {           // what the camera sees (at the cast's front plane)
+    const fw = W / cm.z, fh = H / cm.z, fx = W / 2 + cm.x - fw / 2, fy = H / 2 + cm.y - fh / 2, on = S.layer === "@cam";
+    el("rect", {x: fx, y: fy, width: fw, height: fh, fill: "none", stroke: "#f2e6cf", "stroke-width": (on ? 2 : 1.2) * k,
+      "stroke-dasharray": on ? "" : `${6 * k} ${5 * k}`, opacity: on ? 0.95 : 0.6, "pointer-events": "none"}, svg);
+    const edge = el("rect", {x: fx, y: fy, width: fw, height: fh, fill: "none", stroke: "transparent", "stroke-width": 16 * k,
+      style: "cursor:move", "pointer-events": "stroke"}, svg);
+    el("title", {}, edge).textContent = "Camera: drag the frame to move it, a corner to zoom";
+    edge.addEventListener("pointerdown", e => { if (S.layer !== "@cam") selLayer("@cam"); startSlide(e, "@cam"); });
+    for (const [cx, cy] of [[fx, fy], [fx + fw, fy], [fx, fy + fh], [fx + fw, fy + fh]]) {
+      const h = el("circle", {cx, cy, r: (on ? 6 : 3) * k, fill: "#f2e6cf", opacity: on ? 0.95 : 0.6, style: "cursor:nwse-resize"}, svg);
+      h.addEventListener("pointerdown", e => { if (S.layer !== "@cam") selLayer("@cam"); camZoom(e); });
+    }
+  }
+  if (!S.handles) return;
   for (const [cid, r] of Object.entries(S.rig)) {
     if (r.hide) continue;
     const col = color(cid), sel = cid === S.sel;
@@ -581,9 +596,25 @@ function drawPlanes(el) {
           <button class="btn" data-pan="${l.id}" title="Slide this paper steadily across the next drawings (it stays there after)">Pan</button></div>
       </div></div>`;
   });
+  const cm = camOf(cur), camOn = S.layer === "@cam";
+  const camRow = `<div class="layer${camOn ? " sel" : ""}" data-l="@cam">
+      <span class="eye">◎</span>
+      <span class="nm">Camera<small>${cm.x || cm.y || cm.z !== 1 ? `at ${cm.x.toFixed(0)}, ${cm.y.toFixed(0)} · ${cm.z.toFixed(2)}×` : "the whole table"} · ${S.view === "table" ? "seen as a frame" : "you look through it"}</small></span>
+      <div class="more">
+        <div class="mini"><span>Drag on the table to move it, on this drawing (shift: level)</span></div>
+        <div class="mini" style="margin-top:8px"><span>wide</span><span>zoom ${cm.z.toFixed(2)}×</span><span>close</span></div>
+        <input type="range" min="0" max="1.386" step="0.005" value="${Math.log(cm.z)}" id="camz">
+        <div class="row"><button class="btn" id="camreset">Back to place</button></div>
+        <div class="mini" style="margin:12px 0 6px"><span>Camera move from this drawing</span></div>
+        <div class="row pan">by <input type="number" step="10" value="${S.camDx ?? 200}" id="cmx"> ,
+          <input type="number" step="10" value="${S.camDy ?? 0}" id="cmy"> px, zoom ×
+          <input type="number" step="0.1" min="0.25" value="${S.camZ ?? 1}" id="cmz"> over
+          <input type="number" min="1" step="1" value="${S.camN ?? 24}" id="cmn"> drawings
+          <button class="btn" id="cammove" title="An eased move: the camera starts and stops gently, then stays">Move</button></div>
+      </div></div>`;
   const opts = (S.lib.papers || []).map(p => `<option value="${p}">${p}</option>`).join("");
   el.innerHTML = `<h2 style="font-size:20px">The table</h2><div class="sub">${S.sheet.tint} light · ${S.sheet.fps} fps · front to back</div>
-    <div class="layers">${rows}</div>
+    <div class="layers">${camRow}${rows}</div>
     <select class="add" id="addp"><option value="">+ lay another paper…</option>${opts}</select>
     <div class="hint"><b>Click</b> a puppet to take it up; <b>drag a hinge</b> to bend it.<br><b>Click a paper</b> above, then drag on the table to slide it: in-betweens turn slides into pans.<br>
     <b>Drag</b> the empty table or <b>scroll</b> to pan; <b>pinch</b> or <b>⌘-scroll</b> to zoom; <b>0</b> shows it whole.<br><b>Return</b> shoots; <b>space</b> projects.</div>`;
@@ -597,6 +628,17 @@ function drawPlanes(el) {
     inp.onchange = () => saveLayers();
   });
   el.querySelectorAll("[data-all]").forEach(b => b.onclick = async () => { await op("layer_all", [S.i, b.dataset.all]); toast("Same position in every drawing"); });
+  if ($("#camz")) {
+    $("#camz").oninput = e => { cur.cam = {...camOf(cur), z: Math.exp(+e.target.value)}; e.target.previousElementSibling.querySelector("span:nth-child(2)").textContent = `zoom ${cur.cam.z.toFixed(2)}×`; drawRig(); render(); };
+    $("#camz").onchange = () => commit();
+    $("#camreset").onclick = () => { cur.cam = {x: 0, y: 0, z: 1}; commit(); };
+    $("#cammove").onclick = async () => {
+      const dx = +$("#cmx").value || 0, dy = +$("#cmy").value || 0, z = Math.max(0.25, +$("#cmz").value || 1), n = Math.max(1, +$("#cmn").value | 0);
+      Object.assign(S, {camDx: dx, camDy: dy, camZ: z, camN: n});
+      await op("camera", [S.i, dx, dy, z, n]);
+      toast(`The camera moves over ${n} drawings${S.view === "table" ? ": switch to Film to look through it" : ""}`);
+    };
+  }
   el.querySelectorAll("[data-para]").forEach(inp => inp.onchange = () => { L[+inp.dataset.para].parallax = Math.max(0, +inp.value || 0); saveLayers(); });
   el.querySelectorAll("[data-wrap]").forEach(b => b.onclick = () => { const l = L[+b.dataset.wrap]; if (b.dataset.w) l.wrap = b.dataset.w; else delete l.wrap; saveLayers(); });
   el.querySelectorAll("[data-pan]").forEach(b => b.onclick = async () => {
@@ -621,9 +663,20 @@ function moveLayer(i, dir) { const L = S.sheet.layers, j = i + dir; if (j < 0 ||
 async function saveLayers() { const r = await api("/api/meta", {layers: S.sheet.layers}); S.version = r.version; drawInsp(); render(); }
 function selLayer(lid, quiet) {
   S.layer = lid; $("#glass").classList.toggle("slide", !!lid);
-  if (!quiet) { drawInsp(); if (lid) toast(`Drag on the table to slide the ${lid.replace(/_/g, " ")} paper`); }
+  if (!quiet) { drawInsp(); if (lid) toast(lid === "@cam" ? "Drag on the table to move the camera" : `Drag on the table to slide the ${lid.replace(/_/g, " ")} paper`); }
+}
+function camOf(d) { return {x: 0, y: 0, z: 1, ...(d.cam || {})}; }
+function camZoom(e) {          // a corner: zoom the lens about the frame's centre, out to the whole table and in to 4×
+  const c = (cur.cam = camOf(cur)), [W, H] = S.sheet.size, cx = W / 2 + c.x, cy = H / 2 + c.y;
+  drag(e, m => { const half = Math.max(Math.abs(m.x - cx) / (W / 2), Math.abs(m.y - cy) / (H / 2));
+    c.z = Math.min(4, Math.max(1, 1 / Math.max(half, 1e-3))); drawRig(); });
 }
 function startSlide(e, lid) {
+  if (lid === "@cam") {
+    const c = (cur.cam = camOf(cur)), m0 = pt(e), x0 = c.x, y0 = c.y;
+    const g = S.view === "table" ? 1 : -1 / c.z;    // on the table you move the frame; through the camera you grab the picture
+    return drag(e, (m, ev) => { c.x = x0 + g * (m.x - m0.x); c.y = ev.shiftKey ? y0 : y0 + g * (m.y - m0.y); drawRig(); });
+  }
   const o = ((cur.set ||= {})[lid] ||= {dx: 0, dy: 0}), m0 = pt(e), x0 = o.dx, y0 = o.dy;
   drag(e, (m, ev) => { o.dx = x0 + (m.x - m0.x); o.dy = ev.shiftKey ? y0 : y0 + (m.y - m0.y); });
 }
