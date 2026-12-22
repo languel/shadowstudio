@@ -6,11 +6,11 @@ Every project is a folder with a sheet.json (see films.py); the app says with ea
 (?project=<folder>), so two tabs can work on two films. The app and Claude (editing that file, or using sheet.py's CLI)
 work on the same sheet: the server notices outside edits and the app reloads them.
 """
-import argparse, base64, copy, functools, io, json, os, subprocess, sys, threading, time, urllib.parse
+import argparse, base64, copy, functools, io, json, os, subprocess, sys, tempfile, threading, time, urllib.parse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import sheet as sh, lightbox as lb, cutting, films
+import sheet as sh, lightbox as lb, cutting, films, sound
 
 ap = argparse.ArgumentParser()
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +34,7 @@ class Studio:
         s.sheet = sh.load(s.path); s.mtime = os.path.getmtime(s.path); s.version = 1
         s.undo, s.redo = [], []
         s.film = lb.Film(seed=1, grain=0.03)
-        s.play_token = 0; s.export = {"state": "idle"}
+        s.play_token = 0; s.film_t0 = None; s.export = {"state": "idle"}
 
     def check_disk(s):
         """Reload when the sheet was changed outside the app (by Claude, or by hand)."""
@@ -149,12 +149,17 @@ class H(BaseHTTPRequestHandler):
             with ST.lock:
                 sh.stack(ST.sheet)
                 return s.send(200, {"version": ST.version, "sheet": ST.sheet, "library": ST.table.library(),
-                                    "project": os.path.basename(ST.dir), "lab": bool(args.pass_path),
+                                    "sounds": sound.files(ST.dir), "project": os.path.basename(ST.dir), "lab": bool(args.pass_path),
                                     "can_undo": len(ST.undo) > 0, "can_redo": len(ST.redo) > 0})
         if u.path == "/api/version":
             ST.check_disk()
             return s.send(200, {"version": ST.version, "outside": getattr(ST, "outside", 0), "export": ST.export,
-                                "playing": getattr(ST, "playing", None), "projecting": bool(getattr(ST, "projecting", 0))})
+                                "playing": getattr(ST, "playing", None), "projecting": bool(getattr(ST, "projecting", 0)),
+                                "clock": time.perf_counter() - ST.film_t0 if getattr(ST, "projecting", 0) and ST.film_t0 else None})
+        if u.path == "/api/sound":
+            try: f = sound.path(ST.dir, q.get("name"))
+            except ValueError as e: return s.send(404, {"error": str(e)})
+            return s.send(200, open(f, "rb").read(), sound.KEEP[os.path.splitext(f)[1]])
         if u.path == "/api/play":
             return s.play(ST, int(q.get("from", 0)), q.get("view", "film"), int(q.get("token", 0)), q.get("loop") == "1")
         if u.path == "/api/film.mp4":
@@ -163,20 +168,18 @@ class H(BaseHTTPRequestHandler):
         return s.send(404, {"error": "not found"})
 
     def play(s, ST, start, view, token, loop):
-        """MJPEG: the sheet projected at film speed, every exposure (holds included), from drawing `start`."""
+        """MJPEG: the sheet projected at film speed, every exposure (holds included), from drawing `start`.
+        The clock runs on through loops. With sound, a projector that falls behind skips exposures to stay with it."""
         ST.play_token = token
         s.send_response(200); s.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
         s.send_header("Cache-Control", "no-store"); s.send_header("Connection", "close"); s.end_headers()
-        with ST.lock: ex = sh.exposures(ST.sheet); fps = ST.sheet["fps"]
+        with ST.lock: ex = sh.exposures(ST.sheet); fps = ST.sheet["fps"]; heard = bool(ST.sheet.get("sound"))
         f0 = ex.index(min(start, ex[-1])) if ex else 0
-        t0 = time.perf_counter(); k = 0; fno = f0
-        ST.projecting = token
+        t0 = None; k = 0; ST.film_t0 = None; ST.projecting = token
         try:
             while ST.play_token == token:
-                if fno >= len(ex):
-                    if not loop: break
-                    fno = 0; t0 = time.perf_counter(); k = 0
-                i = ex[fno]
+                if f0 + k >= len(ex) and not loop: break
+                fno = (f0 + k) % len(ex); i = ex[fno]
                 with ST.lock:
                     d = ST.sheet["drawings"][i] if i < len(ST.sheet["drawings"]) else None
                     if d is None: break
@@ -185,8 +188,10 @@ class H(BaseHTTPRequestHandler):
                 s.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\nX-Drawing: " + str(i).encode() +
                               b"\r\nContent-Length: " + str(len(jp)).encode() + b"\r\n\r\n" + jp + b"\r\n")
                 ST.playing = i
-                fno += 1; k += 1
+                if t0 is None: t0 = time.perf_counter(); ST.film_t0 = t0 - f0 / fps     # the film starts with its first picture
+                k += 1
                 wait = t0 + k / fps - time.perf_counter()
+                if heard and wait < -1 / fps: k += int(-wait * fps)
                 if wait > 0: time.sleep(wait)
         except (BrokenPipeError, ConnectionResetError): pass
         finally:
@@ -225,10 +230,20 @@ class H(BaseHTTPRequestHandler):
         except LookupError as e: return s.send(404, {"error": str(e)})
         except (ValueError, TypeError) as e: return s.send(400, {"error": str(e)})
 
+    def bring_sound(s, q):
+        n = int(s.headers.get("Content-Length", 0))
+        if n > sound.MAX_BYTES: s.close_connection = True; return s.send(413, {"error": "That sound is over 200 MB"})
+        data = s.rfile.read(n)
+        try: return s.send(200, {"src": sound.store(studio(q.get("project")).dir, q.get("name", "sound"), data)})
+        except LookupError as e: return s.send(404, {"error": str(e), "gone": True})
+        except ValueError as e: return s.send(400, {"error": str(e)})
+
     def do_POST(s):
         o = s.headers.get("Origin")          # another website open in the browser must not reach into the studio
         if o and urllib.parse.urlparse(o).netloc != s.headers.get("Host"): return s.send(403, {"error": "not from here"})
-        u = urllib.parse.urlparse(s.path); b = s.body()
+        u = urllib.parse.urlparse(s.path)
+        if u.path == "/api/sound": return s.bring_sound(dict(urllib.parse.parse_qsl(u.query)))
+        b = s.body()
         if u.path in ("/api/puppet", "/api/scrap", "/api/scrap_name", "/api/scrap_bin", "/api/bench"): return s.cutting(u.path, b)
         if u.path in ("/api/project_new", "/api/project_copy", "/api/project_bin"): return s.projects(u.path, b)
         pid = dict(urllib.parse.parse_qsl(u.query)).get("project")       # never guess which film a change is for
@@ -267,6 +282,9 @@ class H(BaseHTTPRequestHandler):
                 before = copy.deepcopy(ST.sheet)
                 for k in ("title", "set", "tint", "fade", "layers"):
                     if k in b: ST.sheet[k] = b[k]
+                if "sound" in b:
+                    try: ST.sheet["sound"] = sound.clean(ST.dir, b["sound"])
+                    except (ValueError, TypeError) as e: return s.send(400, {"error": str(e)})
                 for cid, c in b.get("cast", {}).items():
                     if cid in ST.sheet["cast"]:
                         ST.sheet["cast"][cid].update({k: v for k, v in c.items() if k in ("depth", "plane", "z", "gait")})
@@ -275,7 +293,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/api/op":
             with ST.lock:
                 before = copy.deepcopy(ST.sheet)
-                try: r = sh.OPS[b["op"]](ST.sheet, *b.get("args", []))
+                try: r = sh.apply(ST.sheet, b["op"], *b.get("args", []))
                 except Exception as e: return s.send(400, {"error": str(e)})
                 ST.commit(before)
             return s.send(200, {"version": ST.version, "result": r})
@@ -296,20 +314,34 @@ class H(BaseHTTPRequestHandler):
 
 
 def export(view, ST=ST):
-    """Shoot the whole sheet to <project>/film.mp4."""
+    """Shoot the whole sheet, with its sound, to <project>/film.mp4. A film that fails leaves the last one as it was."""
     with ST.lock: S = copy.deepcopy(ST.sheet)
-    ex = sh.exposures(S); W, H = S["size"]; out = os.path.join(ST.dir, "film.mp4")
+    ex = sh.exposures(S); W, H = S["size"]; out = os.path.join(ST.dir, "film.mp4"); tmp = os.path.join(ST.dir, "film.mp4.tmp")
     ST.export = {"state": "running", "done": 0, "total": len(ex), "view": view}
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(S["fps"]),
-                          "-i", "-", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    film = lb.Film(seed=1, grain=0.015 if view == "lab" else 0.035, soft=0.0 if view == "lab" else 0.8)
-    t0 = time.time()
-    for fno, i in enumerate(ex):
-        with ST.lock:
-            fade = ST.fade(S, fno, len(ex))
-            img = ST.table.frame(S, S["drawings"][i], view, film, fade)
-        p.stdin.write(img.tobytes()); ST.export["done"] = fno + 1
-    p.stdin.close(); p.wait()
+    p = None
+    try:
+        ins, snd = sound.mix(ST.dir, S, len(ex) / S["fps"])
+        log = tempfile.TemporaryFile()
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(S["fps"]),
+                              "-i", "-", *ins, *snd, "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                              "-f", "mp4", tmp], stdin=subprocess.PIPE, stderr=log)
+        film = lb.Film(seed=1, grain=0.015 if view == "lab" else 0.035, soft=0.0 if view == "lab" else 0.8)
+        t0 = time.time()
+        for fno, i in enumerate(ex):
+            with ST.lock:
+                fade = ST.fade(S, fno, len(ex))
+                img = ST.table.frame(S, S["drawings"][i], view, film, fade)
+            p.stdin.write(img.tobytes()); ST.export["done"] = fno + 1
+        p.stdin.close()
+        if p.wait(): log.seek(0); raise RuntimeError(log.read().decode(errors="replace")[-300:].strip() or "ffmpeg stopped")
+        os.replace(tmp, out)
+    except Exception as e:
+        if p and p.poll() is None: p.kill()
+        if os.path.exists(tmp): os.remove(tmp)
+        print("export:", e, file=sys.stderr, flush=True)
+        ST.export = {"state": "error", "error": str(e) if isinstance(e, ValueError) else "Shooting the film failed", "view": view}
+        if threading.current_thread() is threading.main_thread(): raise       # CI must notice
+        return
     ST.export = {"state": "done", "path": out, "seconds": round(time.time() - t0, 1), "frames": len(ex), "view": view}
 
 

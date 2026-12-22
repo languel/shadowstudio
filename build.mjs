@@ -12,6 +12,7 @@ const copy = (src, dest = src) => {
 };
 copy("app/browser.js", "browser.js");
 copy("app/operations.js", "operations.js");
+copy("app/sound.js");
 copy("projects/wakwak/sheet.json", "sheet.json");
 copy("site/index.html", "film.html");
 const html = readFileSync("app/index.html", "utf8").replace(

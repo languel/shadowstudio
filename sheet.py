@@ -8,7 +8,8 @@ drawings by the helpers below (used by the studio app and by Claude from the com
 sheet.json:
   {"title", "fps": 24, "size": [W, H], "set": "lake", "tint": "night", "fade": [in_s, out_s],
    "cast": {id: {"puppet": dir name, "depth": scale, "plane": "act"|"mid", "z": int, "gait": "profile"|"hop"|"flap"}},
-   "drawings": [{"hold": 2, "note": "", "cam": {"x", "y", "z"}, "pose": {id: {"x", "y", "rot", "face", "a": {part: rad}, "swap": {part: name}, "hide"}}}]}
+   "drawings": [{"hold": 2, "note": "", "cam": {"x", "y", "z"}, "pose": {id: {"x", "y", "rot", "face", "a": {part: rad}, "swap": {part: name}, "hide"}}}],
+   "sound": [{"id", "src", "at": film frame, "from", "dur", "gain", "fade", "stick"}]}   (see sound.py)
 The camera ("cam", optional) looks at the table from above: x, y move it (px, at the cast's front plane) and z
 zooms the lens about the frame centre; each plane slides by its own parallax, so a camera move is a multiplane move.
 Size never changes on a cast member ("depth" is fixed): scale would only mean moving along the camera axis.
@@ -337,6 +338,29 @@ OPS = {"shoot": shoot, "delete": delete, "hold": set_hold, "inbetween": inbetwee
        "move_range": move_range, "edit_range": edit_range}
 
 
+def _starts(D):
+    out, t = [], 0
+    for d in D: out.append(t); t += d["hold"]
+    return out + [t]
+
+
+def apply(sheet, op, *args):
+    """Run an op, and keep the sounds in step: one that sticks starts on the same drawing as before, wherever that
+    drawing now is. If its drawing was taken away it goes to the next one left. The others keep their time."""
+    clips = [c for c in sheet.get("sound", []) if c.get("stick")]
+    if not clips: return OPS[op](sheet, *args)
+    old = list(sheet["drawings"]); s0 = _starts(old)
+    r = OPS[op](sheet, *args)
+    D = sheet["drawings"]; s1 = _starts(D); where = {id(d): k for k, d in enumerate(D)}
+    if len(D) == len(old): where = {**{id(d): k for k, d in enumerate(old) if id(D[k]) not in {id(o) for o in old}}, **where}   # redrawn in place
+    for c in clips:
+        if c["at"] >= s0[-1]: continue
+        k = next(k for k in range(len(old)) if c["at"] < s0[k + 1])
+        if id(old[k]) in where: c["at"] = s1[where[id(old[k])]] + c["at"] - s0[k]
+        else: c["at"] = s1[next((where[id(d)] for d in old[k + 1:] if id(d) in where), len(D))]
+    return r
+
+
 # ---------------------------------------------------------------- the table: renders drawings
 
 class Table:
@@ -538,6 +562,6 @@ if __name__ == "__main__":
         except ValueError:
             try: conv.append(float(a))
             except ValueError: conv.append(a)
-    r = OPS[op](sh, *conv)
+    r = apply(sh, op, *conv)
     save(sh, path)
     print(op, "->", r, "|", len(sh["drawings"]), "drawings,", len(exposures(sh)), "frames")

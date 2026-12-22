@@ -5,6 +5,32 @@ const parallax = (layers, l) =>
   (layers.indexOf(l) > layers.findIndex((v) => v.id === "@mid") ? 1 : 0.5);
 const offsetOf = (d, id) => ((d.set ??= {})[id] ??= { dx: 0, dy: 0 });
 const ease = (u) => u * u * (3 - 2 * u);
+const startsOf = (D) => D.reduce((s, d) => [...s, s.at(-1) + d.hold], [0]);
+// Run an op and keep the sounds in step: apply() in sheet.py explains the rule.
+function edit(sheet, op, args) {
+  const clips = (sheet.sound || []).filter((c) => c.stick);
+  if (!clips.length) return change(sheet, op, args);
+  const old = [...sheet.drawings],
+    s0 = startsOf(old);
+  const result = change(sheet, op, args);
+  const D = sheet.drawings,
+    s1 = startsOf(D),
+    where = new Map(D.map((d, k) => [d, k]));
+  if (D.length === old.length)
+    old.forEach((d, k) => {
+      if (!where.has(d) && !old.includes(D[k])) where.set(d, k);
+    });
+  for (const c of clips) {
+    if (c.at >= s0.at(-1)) continue;
+    const k = old.findIndex((_, k) => c.at < s0[k + 1]);
+    if (where.has(old[k])) c.at += s1[where.get(old[k])] - s0[k];
+    else {
+      const next = old.slice(k + 1).find((d) => where.has(d));
+      c.at = s1[next ? where.get(next) : D.length];
+    }
+  }
+  return result;
+}
 function interpolate(a = {}, b = {}, u, keys = Object.keys({ ...a, ...b })) {
   return Object.fromEntries(
     keys.map((k) => [k, (a[k] ?? 0) * (1 - u) + (b[k] ?? 0) * u]),
@@ -122,7 +148,7 @@ function editRange(sheet, i, j, k, drawing, pin) {
   }
   return k;
 }
-function edit(sheet, op, [i, a, b, c, e, f, g, h]) {
+function change(sheet, op, [i, a, b, c, e, f, g, h]) {
   const { drawings: D, cast, layers } = sheet,
     d = D[i];
   switch (op) {

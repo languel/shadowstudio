@@ -13,10 +13,11 @@
   --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font:13px/1.4 var(--sans);overflow:hidden;
   -webkit-font-smoothing:antialiased;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.room{position:fixed;inset:0;display:grid;grid-template-rows:64px minmax(0,1fr) 154px;grid-template-columns:104px minmax(0,1fr) 248px}
+.room{position:fixed;inset:0;display:grid;grid-template-rows:64px minmax(0,1fr) calc(154px + var(--track,0px));grid-template-columns:104px minmax(0,1fr) 248px}
 
 /* header */
 header{grid-column:1/4;display:flex;align-items:center;gap:22px;padding:0 26px}
@@ -155,7 +156,7 @@ a.btn{text-decoration:none}
 
 /* sheet */
 footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0 26px 14px;align-content:flex-start}
-.strip{flex:0 0 100%;position:relative;height:66px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.strip{flex:0 0 100%;position:relative;height:calc(66px + var(--track,0px));overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .cells{position:relative;display:flex;width:max-content;height:56px;align-items:stretch;gap:2px;padding:8px 0 0;touch-action:pan-x}
 .cell{position:relative;flex:none;border-radius:4px;background:var(--ink3);cursor:pointer;transition:background .1s}
 .cell:hover{background:var(--line)}
@@ -165,6 +166,17 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
 .cell.cur{background:var(--tint);box-shadow:0 0 0 2px var(--warm);z-index:1}
 .cells.moving .cell.in,.cells.moving .cell.cur{opacity:.35}
 .drop{position:absolute;top:4px;bottom:0;width:3px;margin-left:-3px;border-radius:2px;background:var(--warm);z-index:3;pointer-events:none}
+.track{position:absolute;left:0;top:60px}
+.track .after{position:absolute;top:0;background:var(--ink);opacity:.62;pointer-events:none;border-left:1px solid var(--faint);z-index:2}
+.clip{position:absolute;height:22px;border-radius:5px;background:var(--ink3);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;cursor:grab;touch-action:none}
+.clip:hover{background:var(--line)}
+.clip.sel{box-shadow:inset 0 0 0 1.5px var(--warm)}
+.clip.lost{background:repeating-linear-gradient(45deg,#3a1d18 0 6px,var(--ink3) 6px 12px)}
+.clip canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clip span{position:absolute;left:8px;top:3px;font-size:10px;color:var(--paper);text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;pointer-events:none}
+.clip i{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize}
+.clip i:first-of-type{left:0}.clip i:last-of-type{right:0}
+.clip.sel i{background:var(--warm);opacity:.55}
 .selbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:none;align-items:center;gap:2px;background:rgba(13,12,11,.82);
   backdrop-filter:blur(8px);border-radius:99px;padding:4px 6px 4px 14px;font-size:11px;color:var(--mute);white-space:nowrap}
 .selbar.show{display:flex}
@@ -227,6 +239,8 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="8" r="4.5" opacity=".45"/><circle cx="10" cy="8" r="4.5"/></svg></button>
     <button class="ico" id="handles" title="Show the hinges (H)">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 8 8l5-3"/><circle cx="3" cy="13" r="1.6" fill="currentColor"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="13" cy="5" r="1.6" fill="currentColor"/></svg></button>
+    <button class="ico" id="hear" title="Sound on or off (M)" aria-label="Sound" hidden>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6v4h3l3.5 3V3L5 6z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6.3 6.3 0 0 1 0 9"/></svg></button>
     <div class="dots" id="tints" title="The light under the table"></div>
   </header>
 
@@ -246,7 +260,7 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
   <aside class="insp empty" id="insp"></aside>
 
   <footer>
-    <div class="strip" id="strip"><div class="cells" id="cells"></div></div>
+    <div class="strip" id="strip"><div class="cells" id="cells"></div><div class="track" id="track"></div></div>
     <div class="left">
       <div class="read"><span id="read"></span><input type="range" id="ppf" min="4" max="42" step="1" title="Size of the drawings on the strip" aria-label="Size of the drawings on the strip"></div>
       <input class="note-in" id="note" placeholder="a note on this drawing, for Claude…" spellcheck="false">
@@ -271,6 +285,8 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
 </div>
 
 <dialog id="films" aria-label="Projects"></dialog>
+<input type="file" id="sndfile" accept="audio/*,video/*" multiple hidden>
+<script src="app/sound.js"></script>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -308,11 +324,12 @@ async function load(keepI = true) {
   if (st.gone) return;
   if (!window.studio && !S.pid) history.replaceState(null, "", "?project=" + encodeURIComponent(st.project));
   S.pid = st.project;
-  S.sheet = st.sheet; S.lib = st.library; S.version = st.version; S.lab = st.lab;
+  S.sheet = st.sheet; S.sounds = st.sounds; S.lib = st.library; S.version = st.version; S.lab = st.lab;
   if (!keepI) S.i = 0;
   S.i = Math.min(S.i, D().length - 1);
   if (S.anchor >= D().length) S.anchor = null;
   if (S.sel && !S.sheet.cast[S.sel]) S.sel = null;
+  if (S.snd && !clipOf(S.snd)) S.snd = null;
   if (window.studio) $("#project").textContent = st.project;
   else { $("#tocut").href = "/cut?project=" + encodeURIComponent(S.pid); document.title = S.sheet.title + " · Shadow Studio"; }
   if (document.activeElement !== $("#title")) $("#title").textContent = S.sheet.title;
@@ -381,6 +398,7 @@ $("#handles").classList.add("on");
 /* ------------------------------------------------------------------ inspector */
 function drawInsp() {
   const el = $("#insp");
+  if (S.snd) return drawClip(el);
   if (!S.sel) {
     el.className = "insp";
     drawPlanes(el);
@@ -457,7 +475,7 @@ function drawStrip() {
     frag.appendChild(c);
   });
   cells.appendChild(frag);
-  markStrip(); scrollStrip(); thumbs();
+  markStrip(); scrollStrip(); thumbs(); drawTrack();
 }
 function markStrip() {
   const [a, b] = range(), n = b - a + 1;
@@ -696,7 +714,7 @@ $("#rig").addEventListener("pointerdown", async e => {
   await op("travel", [S.i, S.sel, m.x, n, flyer ? m.y : null]);
   toast(`${S.sel.replace(/_/g, " ")} ${flyer ? "flies" : "walks"}: ${n} drawings laid out`);
 });
-function select(cid) { S.sel = cid; if (cid) selLayer(null, true); if (!cid) setTravel(false); drawShelf(); drawInsp(); drawRig(); }
+function select(cid) { S.sel = cid; S.snd = null; markTrack(); if (cid) selLayer(null, true); if (!cid) setTravel(false); drawShelf(); drawInsp(); drawRig(); }
 
 /* ------------------------------------------------------------------ the work view: pan and zoom */
 const full = () => [0, 0, ...S.sheet.size];
@@ -803,6 +821,7 @@ function drawPlanes(el) {
   el.innerHTML = `<h2 style="font-size:20px">The table</h2><div class="sub">${S.sheet.tint} light · ${S.sheet.fps} fps · front to back</div>
     <div class="layers">${camRow}${rows}</div>
     <select class="add" id="addp"><option value="">+ lay another paper…</option>${opts}</select>
+    ${window.studio ? "" : `<select class="add" id="adds"><option value="">+ lay a sound…</option><option value="*">Bring in a file…</option>${(S.sounds || []).map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("")}</select>`}
     <div class="hint"><b>Click</b> a puppet to take it up; <b>drag a hinge</b> to bend it.<br><b>Click a paper</b> above, then drag on the table to slide it: in-betweens turn slides into pans.<br>
     <b>Drag</b> the empty table or <b>scroll</b> to pan; <b>pinch</b> or <b>⌘-scroll</b> to zoom; <b>0</b> shows it whole.<br><b>Return</b> shoots; <b>space</b> projects.<br><b>Drag</b> or <b>shift-click</b> across the strip to pick several drawings: what you change then changes in all of them. Drag the picked ones to move them.</div>`;
   el.querySelectorAll(".layer[data-l]").forEach(d => d.onclick = e => { if (e.target.closest("button,input")) return; selLayer(S.layer === d.dataset.l ? null : d.dataset.l); });
@@ -835,6 +854,7 @@ function drawPlanes(el) {
     toast(`${b.dataset.pan} pans ${dx} px over ${n} drawings`);
   });
   el.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => { (cur.set ||= {})[b.dataset.reset] = {dx: 0, dy: 0}; commit("set:" + b.dataset.reset); });
+  if ($("#adds")) $("#adds").onchange = e => { const f = e.target.value; e.target.value = ""; if (f === "*") $("#sndfile").click(); else if (f) laySound(f); };
   $("#addp").onchange = e => {
     const src = e.target.value; if (!src) return;
     const base = src.split("/").pop().replace(".png", ""); let id = base, n = 2; while (L.some(l => l.id === id)) id = base + "_" + n++;
@@ -849,7 +869,7 @@ function paraDefault(l) { const L = S.sheet.layers; return L.indexOf(l) > L.find
 function moveLayer(i, dir) { const L = S.sheet.layers, j = i + dir; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; saveLayers(); }
 async function saveLayers() { const r = await api("/api/meta", {layers: S.sheet.layers}); S.version = r.version; drawInsp(); render(); }
 function selLayer(lid, quiet) {
-  S.layer = lid; $("#glass").classList.toggle("slide", !!lid);
+  S.layer = lid; if (lid) { S.snd = null; markTrack(); } $("#glass").classList.toggle("slide", !!lid);
   if (!quiet) { drawInsp(); if (lid) toast(lid === "@cam" ? "Drag on the table to move the camera" : `Drag on the table to slide the ${lid.replace(/_/g, " ")} paper`); }
 }
 function camOf(d) { return {x: 0, y: 0, z: 1, ...(d.cam || {})}; }
@@ -872,17 +892,18 @@ function startSlide(e, lid) {
 let token = 1, playPoll = null;
 function play(on) {
   if (on === undefined) on = !S.playing;
-  if (S.playing) { api("/api/stop", {}); clearInterval(playPoll); }
+  if (S.playing) { api("/api/stop", {}); clearInterval(playPoll); Sound.stop(); }
   S.playing = on; $("#play").classList.toggle("on", on);
   $("#play").innerHTML = on ? '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/></svg>'
                             : '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>';
   if (on) {
-    token++; drawRig(); S.imgReg = full(); placeImg();
+    token++; S.looping = S.loop; drawRig(); S.imgReg = full(); placeImg();
     if (window.studio) studio.play(S.i, S.loop);
     else $("#view").src = here(`/api/play?from=${S.i}&view=${S.view === "table" ? "film" : S.view}&token=${token}&loop=${S.loop ? 1 : 0}`);
-    $("#ms").textContent = "projecting";
+    $("#ms").textContent = "projecting"; startSound(token);
     playPoll = setInterval(async () => {
-      const v = await api("/api/version");
+      const t = performance.now(), v = await api("/api/version");
+      hearAt(v.clock, t);
       if (v.playing !== undefined && v.playing !== null) {
         document.querySelectorAll("#cells .cell").forEach((c, k) => c.classList.toggle("play", k === v.playing));
         scrollStrip(v.playing); S.playAt = v.playing;
@@ -897,6 +918,138 @@ function play(on) {
 $("#play").onclick = () => play();
 $("#loop").onclick = () => { S.loop = !S.loop; $("#loop").classList.toggle("on", S.loop); };
 
+/* ------------------------------------------------------------------ sound: a track under the drawings */
+const heard = () => window.studio ? [] : S.sheet.sound || [];       // the Pages build is silent for now
+const clipOf = id => heard().find(c => c.id === id);
+const startOf = i => { let f = 0; for (let k = 0; k < i; k++) f += D()[k].hold; return f; };
+const totalF = () => startOf(D().length);
+const drawingAt = f => { let t = 0; for (let k = 0; k < D().length; k++) { t += D()[k].hold; if (f < t) return k; } return -1; };
+const soundURL = f => here("/api/sound?name=" + encodeURIComponent(f));
+const nameOf = c => c.src.replace(/\.[a-z0-9]+$/, "").replace(/_/g, " ");
+const ROW = 25;
+function drawTrack() {
+  const box = $("#track"), clips = heard(), fps = S.sheet.fps, P = S.ppf; box.innerHTML = "";
+  $("#hear").hidden = !clips.length; $("#hear").classList.toggle("on", Sound.on);
+  const ends = []; let far = 0;                                   // clips that overlap lie on rows of their own
+  for (const c of [...clips].sort((a, b) => a.at - b.at)) {
+    const x = c.at * P, w = Math.max(6, c.dur * fps * P); let row = ends.findIndex(e => e <= x); if (row < 0) row = ends.length; ends[row] = x + w; far = Math.max(far, x + w);
+    const e = document.createElement("div"); e.className = "clip" + (S.sounds.includes(c.src) ? "" : " lost"); e.dataset.id = c.id;
+    e.style.cssText = `left:${x}px;width:${w}px;top:${row * ROW}px`; e.title = S.sounds.includes(c.src) ? c.src : c.src + " is missing from the film's sound folder";
+    e.innerHTML = `<canvas></canvas><span>${esc(nameOf(c))}</span><i></i><i></i>`; box.append(e); wave(e, c);
+    e.addEventListener("pointerdown", ev => dragClip(ev, c.id, e));
+  }
+  document.documentElement.style.setProperty("--track", ends.length ? ends.length * ROW + 4 + "px" : "0px");
+  const end = totalF() * P;
+  if (far > end) box.insertAdjacentHTML("beforeend", `<div class="after" style="left:${end}px;width:${far - end}px;height:${ends.length * ROW}px" title="After the last drawing: not in the film"></div>`);
+  markTrack();
+}
+function markTrack() { document.querySelectorAll("#track .clip").forEach(e => e.classList.toggle("sel", e.dataset.id === S.snd)); }
+async function wave(e, c) {
+  if (!S.sounds.includes(c.src)) return;
+  const f = Sound.got(c.src) || await Sound.load(c.src, soundURL(c.src)); if (!f.peaks || !e.isConnected) return;
+  const cv = e.querySelector("canvas"), w = cv.width = Math.min(3000, Math.max(6, Math.round(parseFloat(e.style.width)))), h = cv.height = 44, g = cv.getContext("2d");
+  g.fillStyle = "rgba(242,180,90,.62)"; const [fi, fo] = c.fade;
+  for (let x = 0; x < w; x++) {
+    const s0 = x / w * c.dur, a = Math.floor((c.from + s0) * Sound.PEAKS), b = Math.max(a + 1, (c.from + (x + 1) / w * c.dur) * Sound.PEAKS); let v = 0;
+    for (let k = a; k < b && k < f.peaks.length; k++) v = Math.max(v, f.peaks[k]);
+    v *= c.gain * (fi ? Math.min(1, s0 / fi) : 1) * (fo ? Math.min(1, (c.dur - s0) / fo) : 1); const y = Math.max(1, Math.min(1, v) * h);
+    g.fillRect(x, (h - y) / 2, 1, y);
+  }
+}
+async function saveSound() {
+  const r = await api("/api/meta", {sound: S.sheet.sound}); if (r.error) { toast(r.error); return load(); }
+  S.version = r.version; drawTrack(); drawInsp();
+}
+function pickClip(id) { S.snd = id; if (id) { S.sel = S.layer = null; setTravel(false); $("#glass").classList.remove("slide"); } markTrack(); drawShelf(); drawInsp(); drawRig(); }
+function dropClip() { const c = clipOf(S.snd); if (!c) return; S.sheet.sound = heard().filter(x => x !== c); S.snd = null; saveSound(); toast(`${nameOf(c)} taken off (undo brings it back)`); }
+function dragClip(e, id, el) {
+  if (e.button) return; e.preventDefault(); e.stopPropagation(); if (S.playing) play(false);
+  const c = clipOf(id), c0 = {...c}, x0 = e.clientX + $("#strip").scrollLeft, fps = S.sheet.fps, side = e.target.tagName === "I" ? (e.target.previousElementSibling.tagName === "I" ? "end" : "head") : "all";
+  const len = Sound.got(c.src)?.buf.duration ?? c.from + c.dur; let moved = false; if (S.snd !== id) pickClip(id); el.setPointerCapture(e.pointerId);
+  const starts = [0]; D().forEach(d => starts.push(starts.at(-1) + d.hold));
+  const snap = f => { const s = starts.reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a); return Math.round(Math.abs(s - f) * S.ppf < 7 ? s : f); };
+  const mv = ev => {
+    const dx = ev.clientX + $("#strip").scrollLeft - x0; if (!moved && Math.abs(dx) < 4) return; moved = true;
+    const df = dx / S.ppf;
+    if (side === "all") c.at = Math.max(0, snap(c0.at + df));
+    else if (side === "head") { const d = Math.max(-c0.at, -Math.floor(c0.from * fps), Math.min(Math.ceil(c0.dur * fps) - 1, snap(c0.at + df) - c0.at)); c.at = c0.at + d; c.from = c0.from + d / fps; c.dur = c0.dur - d / fps; }
+    else c.dur = Math.max(1 / fps, Math.min(len - c0.from, (snap(c0.at + c0.dur * fps + df) - c0.at) / fps));
+    c.fade = c0.fade.map(v => Math.min(v, c.dur));
+    el.style.left = c.at * S.ppf + "px"; el.style.width = Math.max(6, c.dur * fps * S.ppf) + "px"; wave(el, c);
+  };
+  const up = ev => { el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+    if (ev.type === "pointercancel") { Object.assign(c, c0); drawTrack(); } else if (moved) saveSound(); };
+  el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+}
+async function laySound(src, at = startOf(S.i)) {
+  const f = await Sound.load(src, soundURL(src)); if (!f.buf) return toast(`${src} could not be read by this browser`);
+  const base = src.replace(/\.[a-z0-9]+$/, ""); let id = base, n = 2; while (clipOf(id)) id = base + "_" + n++;
+  const c = {id, src, at, from: 0, dur: f.buf.duration, gain: 1, fade: [0, 0], stick: f.buf.duration < 10};
+  (S.sheet.sound ||= []).push(c); await saveSound(); if (clipOf(id)) { pickClip(id); toast(`${nameOf(c)} starts on drawing ${drawingAt(at) + 1}`); }
+}
+async function bringSounds(list, at) {
+  for (const f of list) {
+    toast(`Bringing in ${f.name}…`);
+    const q = fetch(here("/api/sound?name=" + encodeURIComponent(f.name)), {method: "POST", body: f}).then(r => r.json()); busy.add(q);
+    const r = await q.catch(() => ({error: `${f.name} could not be brought in`})); busy.delete(q);
+    if (r.error) { toast(r.error); continue; }
+    if (!S.sounds.includes(r.src)) S.sounds = [...S.sounds, r.src].sort();
+    await laySound(r.src, at);
+  }
+}
+$("#sndfile").onchange = async e => { const l = [...e.target.files]; e.target.value = ""; await bringSounds(l); };
+if (!window.studio) {
+  addEventListener("dragover", e => { if (e.dataTransfer.types.includes("Files")) e.preventDefault(); });
+  addEventListener("drop", e => {
+    if (!e.dataTransfer.files.length) return; e.preventDefault(); if (stuck() || $("#films").open) return;
+    const st = $("#strip").getBoundingClientRect(), on = e.clientY > st.top && e.clientY < st.bottom, f = Math.floor((e.clientX - st.left + $("#strip").scrollLeft) / S.ppf);
+    bringSounds([...e.dataTransfer.files], on ? startOf(Math.max(0, drawingAt(Math.min(Math.max(0, f), totalF() - 1)))) : undefined);
+  });
+}
+function drawClip(el) {
+  const c = clipOf(S.snd), fps = S.sheet.fps, k = drawingAt(c.at), over = c.at / fps + c.dur - totalF() / fps, lost = !S.sounds.includes(c.src);
+  el.className = "insp"; el.style.setProperty("--c", "var(--warm)");
+  el.innerHTML = `<h2><i></i>${esc(nameOf(c))}</h2><div class="sub">${esc(c.src)} · ${c.dur.toFixed(2)} s</div>
+    ${lost ? `<div class="hint" style="margin:0 0 14px;color:var(--warm)">This file is not in the film's sound folder. Bring it in again, or take the sound off: the film can't be shot without it.</div>` : ""}
+    <div class="row"><button class="btn" id="chear">Hear it</button><button class="btn" id="chere" title="Start it on the drawing you are at">Start on drawing ${S.i + 1}</button></div>
+    <div class="row"><button class="btn" id="csplit" title="Cut it in two where the drawing you are at begins">Cut at drawing ${S.i + 1}</button></div>
+    <div class="sec">Volume</div><input type="range" min="0" max="2" step="0.01" value="${c.gain}" id="cgain" aria-label="Volume"><div class="mini"><span>silent</span><span id="cgainv">${Math.round(c.gain * 100)}%</span><span>double</span></div>
+    <div class="sec">Fade</div><div class="row pan">in <input type="number" min="0" step="0.1" value="${+c.fade[0].toFixed(2)}" id="cfi" aria-label="Fade in, seconds"> s, out <input type="number" min="0" step="0.1" value="${+c.fade[1].toFixed(2)}" id="cfo" aria-label="Fade out, seconds"> s</div>
+    <div class="sec">When drawings change before it</div>
+    <div class="row"><button class="chip${c.stick ? " on" : ""}" data-st="1" title="For a step, a knock, a word">stays with its drawing</button><button class="chip${c.stick ? "" : " on"}" data-st="" title="For music">keeps its time</button></div>
+    <div class="sec">On the film</div><div class="kv"><span>starts</span><b>${k < 0 ? "after the last drawing" : `drawing ${k + 1}`} · ${(c.at / fps).toFixed(2)} s</b><span>skips</span><b>${c.from.toFixed(2)} s of the file</b>${over > 0.05 ? `<span>cut off</span><b>${Math.min(over, c.dur).toFixed(1)} s past the end</b>` : ""}</div>
+    <div class="row" style="margin-top:22px"><button class="btn" id="coff">Take off</button></div>
+    <div class="hint"><b>Drag</b> it along the strip to move it, <b>drag an end</b> to trim it. Stepping with <b>←</b> and <b>→</b> lets you hear what lies under each drawing.</div>`;
+  $("#chear").onclick = () => { if (S.playing) play(false); Sound.hear(c); };
+  $("#chere").onclick = () => { c.at = startOf(S.i); saveSound(); };
+  $("#csplit").onclick = () => {
+    const d = (startOf(S.i) - c.at) / fps; if (d <= 0 || d >= c.dur - 0.02) return toast(`Drawing ${S.i + 1} does not begin inside this sound`);
+    const base = c.id.replace(/_\d+$/, ""); let id, n = 2; do id = base + "_" + n++; while (clipOf(id));
+    S.sheet.sound.push({...c, id, at: startOf(S.i), from: c.from + d, dur: c.dur - d, fade: [0, Math.min(c.fade[1], c.dur - d)]});
+    c.dur = d; c.fade = [Math.min(c.fade[0], d), 0]; S.snd = id; saveSound();
+  };
+  $("#cgain").oninput = e => { c.gain = +e.target.value; $("#cgainv").textContent = Math.round(c.gain * 100) + "%"; wave($(`.clip.sel`), c); };
+  $("#cgain").onchange = e => { e.target.blur(); saveSound(); };
+  for (const [q, n] of [["#cfi", 0], ["#cfo", 1]]) $(q).onchange = e => { c.fade[n] = Math.max(0, Math.min(c.dur, +e.target.value || 0)); saveSound(); };
+  el.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { c.stick = !!b.dataset.st; saveSound(); });
+  $("#coff").onclick = dropClip;
+}
+$("#hear").onclick = () => { if (!heard().length) return; Sound.on = !Sound.on; $("#hear").classList.toggle("on", Sound.on); toast(Sound.on ? "Sound on" : "Sound off"); };
+/* the projector tells how far into the film it is; `asked` is when we asked, so half the round trip is made up for */
+function hearAt(clock, asked) {
+  if (clock == null || !S.playing) return;
+  Sound.follow(clock + (performance.now() - asked) / 2000, {clips: heard(), fps: S.sheet.fps, total: totalF() / S.sheet.fps, loop: S.looping});
+}
+async function startSound(tok) {
+  if (!heard().length) return;
+  Sound.wake(); await Promise.all(heard().filter(c => S.sounds.includes(c.src)).map(c => Sound.load(c.src, soundURL(c.src))));
+  while (S.playing && token === tok) {          // from the first picture on; after that the poll keeps it in step
+    const t = performance.now(), v = await api("/api/version"); if (token !== tok) return;
+    if (v.clock != null) return hearAt(v.clock, t);
+    await new Promise(r => setTimeout(r, 30));
+  }
+}
+
 /* ------------------------------------------------------------------ buttons and keys */
 async function shootNow() {
   if (S.playing) return;
@@ -904,8 +1057,9 @@ async function shootNow() {
   await op("shoot", [S.i]);
 }
 $("#shoot").onclick = shootNow;
-$("#prev").onclick = () => go(S.i - 1);
-$("#next").onclick = () => go(S.i + 1);
+function step(n, stretch) { go(S.i + n, stretch); const from = startOf(S.i) / S.sheet.fps; Sound.scrub(heard(), S.sheet.fps, from, Math.max(0.09, D()[S.i].hold / S.sheet.fps)); }
+$("#prev").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
 $("#ibm").onclick = () => { S.ib = Math.max(1, S.ib - 1); $("#ibn").textContent = S.ib; };
 $("#ibp").onclick = () => { S.ib = Math.min(24, S.ib + 1); $("#ibn").textContent = S.ib; };
 $("#ib").onclick = async () => { if (S.i >= D().length - 1) return toast("No next drawing to move towards"); await op("inbetween", [S.i, S.ib]); toast(`${S.ib} inbetweens laid out`); };
@@ -922,8 +1076,8 @@ document.addEventListener("keydown", e => {
     if (f && !S.playing) { e.preventDefault(); f(); }
     return;
   }
-  if (k === "ArrowLeft") { e.preventDefault(); go(S.i - (e.altKey ? 12 : 1), e.shiftKey); }
-  else if (k === "ArrowRight") { e.preventDefault(); go(S.i + (e.altKey ? 12 : 1), e.shiftKey); }
+  if (k === "ArrowLeft") { e.preventDefault(); step(e.altKey ? -12 : -1, e.shiftKey); }
+  else if (k === "ArrowRight") { e.preventDefault(); step(e.altKey ? 12 : 1, e.shiftKey); }
   else if (k === "Home") go(0, e.shiftKey);
   else if (k === "End") go(D().length - 1, e.shiftKey);
   else if (k === " ") { e.preventDefault(); play(); }
@@ -932,13 +1086,14 @@ document.addEventListener("keydown", e => {
   else if (k === "o" || k === "O") $("#onion").click();
   else if (k === "h" || k === "H") $("#handles").click();
   else if (k === "t" || k === "T") setTravel(!S.travel);
-  else if (k === "Escape") { if (picked() > 1) return go(S.i); setTravel(false); select(null); selLayer(null); }
+  else if (k === "m" || k === "M") $("#hear").click();
+  else if (k === "Escape") { if (S.snd) return pickClip(null); if (picked() > 1) return go(S.i); setTravel(false); select(null); selLayer(null); }
   else if (k === "=" || k === "+") zoomCentre(1.5);
   else if (k === "-" || k === "_") zoomCentre(1 / 1.5);
   else if (k === "0") setRegion(full());
   else if (k === "Tab") { e.preventDefault(); const ids = castIds(); select(ids[(ids.indexOf(S.sel) + 1) % ids.length]); }
   else if (k >= "1" && k <= "4") setHold(+k);
-  else if (k === "Backspace" || k === "Delete") remove();
+  else if (k === "Backspace" || k === "Delete") S.snd ? dropClip() : remove();
 });
 
 /* ------------------------------------------------------------------ projects: each film its own folder */
@@ -1022,7 +1177,7 @@ setInterval(async () => {
   const v = await api("/api/version"); if (v.gone) return;
   const ex = v.export || {};
   $("#expst").innerHTML = ex.state === "running" ? `shooting ${ex.done}/${ex.total}` :
-    ex.state === "error" ? "Export failed" :
+    ex.state === "error" ? esc(ex.error || "Export failed") :
     ex.url ? `<a href="${ex.url}" download="film.${ex.ext}">Download film.${ex.ext}</a>` :
     ex.state === "done" ? `<a href="${here("/api/film.mp4")}" target="_blank">film.mp4</a> · ${ex.frames} frames in ${ex.seconds}s` : "";
   if (v.version !== S.version && !S.playing && !document.querySelector(":active")) {

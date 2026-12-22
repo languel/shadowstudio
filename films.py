@@ -60,12 +60,13 @@ def create(root, sheet):
 
 
 def duplicate(root, pid):
-    """A copy of the sheet under its own name. The shot film.mp4 is not copied."""
+    """A copy of the sheet and its sounds under its own name. The shot film.mp4 is not copied."""
     sheet = sh.load(os.path.join(path(root, pid), "sheet.json"))
     have = {p["title"] for p in listing(root)}; base = clean_title(sheet.get("title") or pid)[:100] + " copy"; t, k = base, 2
     while t in have: t = f"{base} {k}"; k += 1
-    sheet["title"] = t
-    return create(root, sheet)
+    sheet["title"] = t; new = create(root, sheet)
+    if os.path.isdir(s := os.path.join(root, pid, "sound")): shutil.copytree(s, os.path.join(root, new, "sound"))
+    return new
 
 
 def bin_(root, pid):

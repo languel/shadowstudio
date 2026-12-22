@@ -36,6 +36,7 @@ cd ~/dev/shadowstudio
 - `server.py`: stdlib HTTP server. It renders on demand, streams MJPEG projection, exports `film.mp4` with ffmpeg, keeps undo and redo, and reloads the sheet when it changes on disk.
 - `app/index.html`: the room, a single file in a dark Looom-like style. The user asked for "clean and elegant… looom".
 - `films.py`: the projects folder: list, start, duplicate and bin. Every API request names its project (`?project=<folder>`) and changes without one are refused, so two tabs can't write into each other's film. All open projects share one `Table` and one lock.
+- `sound.py`, `app/sound.js`: the sound track. `mix()` (ffmpeg, for the film) and `Sound` (Web Audio, for the studio) must apply the same rule: linear fades, volume, sum. Run ops through `sheet.apply()` / `edit()`, not `OPS` directly, so sounds that stick follow their drawing. `/api/version` gives the projector's `clock`, which the sound follows.
 - `sheet.py`: the exposure sheet, its ops and the `Table` renderer. There's a CLI for every op.
 - `app/cut.html`, `app/cut.js`, `cutting.py`: the cutting table (`/cut`), where puppets are made by hand, and its asset drawers.
 - `app/browser.js`, `app/operations.js`: the Pages runtime. Every sheet op exists in both `sheet.py` and `operations.js`; keep them the same.
@@ -90,7 +91,8 @@ Everything the studio needs is in this folder now.
   - There is no "hold the camera" / keyframe list view yet.
 - **Long papers.** The shore repeats every couple of frames. Cut more groves from other plates (see `cut_long.py` with a frame count and seed).
 - **Projects.** They aren't in the Pages build, which still edits one sheet per browser. Frame size (944×720) and 24 fps are fixed in the UI, and new films have no fade in or out (`fade` can only be set in `sheet.json`).
-- **Sound**, and undo that survives a server restart.
+- **Sound.** Recording from a microphone while projecting isn't built, and the Pages build is silent.
+- **Undo** that survives a server restart.
 - **Cutting table.** Spares can't be made there yet, and it isn't in the Pages build.
 - **A spare-parts library per character.** Mouths are subtle at film scale.
 - **Cutting table.** The Sorcerer's skirt hem still has a straight cut. The generated characters are busier than Reiniger's contours; steer them with film frames or a LoRA.
