@@ -99,6 +99,11 @@ window.studio = (() => {
       thumbs[id] = ctx.canvas.toDataURL();
     }
     $("#views [data-v=lab]").hidden = true;
+    $("#tocut").remove(); // the cutting table and projects need the local server
+    $("#films").remove();
+    const label = document.createElement("div");
+    label.id = label.className = "project";
+    $("#project").replaceWith(label);
     $("#exp").title = "Record this sheet in real time. Keep this tab active.";
     const save = document.createElement("button");
     save.className = "btn";
@@ -418,6 +423,11 @@ window.studio = (() => {
         return { version, playing, projecting: !!raf, export: ex };
       case "render":
         return frame(screen, sheet, b.index, b);
+      case "cell": {
+        const c = canvas(1, 1);
+        frame(c, sheet, 0, { drawing: b.drawing, out: [b.w || 120] });
+        return { img: c.toDataURL("image/jpeg", 0.8) };
+      }
       case "stop":
         cancelAnimationFrame(raf);
         raf = null;
@@ -440,7 +450,12 @@ window.studio = (() => {
       }
     } else {
       const next = op === "replace" ? b.sheet : structuredClone(sheet);
-      if (op === "op") result = edit(next, b.op, b.args);
+      if (op === "op")
+        try {
+          result = edit(next, b.op, b.args);
+        } catch (err) {
+          return { error: err.message };
+        }
       else if (op === "drawing")
         next.drawings[b.index] = structuredClone(b.drawing);
       else if (op === "meta") {

@@ -64,6 +64,64 @@ function stepPose(p, gait, dx, dy, k, n) {
     p.a[key] = (p.a[key] || 0) + value;
   p.y -= hop ? 10 * Math.abs(s) : 5 * Math.abs(c);
 }
+// Keep `next` as drawing k and carry the same change through drawings i..j (see edit_range in sheet.py).
+function editRange(sheet, i, j, k, drawing, pin) {
+  const D = sheet.drawings,
+    old = D[k],
+    next = structuredClone(drawing);
+  D[k] = next;
+  const zero = { dx: 0, dy: 0 },
+    [kind, what] = (pin || "").split(":");
+  for (let n = i; n <= j; n++) {
+    if (n === k) continue;
+    const d = D[n];
+    for (const [id, q] of Object.entries(next.pose)) {
+      const p = old.pose[id],
+        t = d.pose[id];
+      if (!p || !t) continue;
+      for (const f of ["x", "y", "rot"]) t[f] += q[f] - p[f];
+      for (const part of Object.keys({ ...p.a, ...q.a })) {
+        const delta = (q.a[part] || 0) - (p.a[part] || 0);
+        if (delta) t.a[part] = (t.a[part] || 0) + delta;
+      }
+      if (q.face !== p.face) t.face = -t.face;
+      if (!!q.hide !== !!p.hide) t.hide = !!q.hide;
+      for (const part of Object.keys({ ...p.swap, ...q.swap })) {
+        const v = q.swap?.[part];
+        if (v === p.swap?.[part]) continue;
+        t.swap ??= {};
+        if (v) t.swap[part] = v;
+        else delete t.swap[part];
+      }
+    }
+    for (const [id, o1] of Object.entries(next.set || {})) {
+      const o0 = old.set?.[id] || zero;
+      if (o0.dx === o1.dx && o0.dy === o1.dy) continue;
+      const o = offsetOf(d, id);
+      o.dx += o1.dx - o0.dx;
+      o.dy += o1.dy - o0.dy;
+    }
+    const c0 = cameraOf(old),
+      c1 = cameraOf(next);
+    if (c0.x !== c1.x || c0.y !== c1.y || c0.z !== c1.z) {
+      const c = cameraOf(d);
+      d.cam = {
+        x: c.x + c1.x - c0.x,
+        y: c.y + c1.y - c0.y,
+        z: Math.max(1, Math.min(4, (c.z * c1.z) / c0.z)),
+      };
+    }
+    if (kind === "pose" && d.pose[what])
+      Object.assign(d.pose[what], {
+        a: { ...next.pose[what].a },
+        rot: next.pose[what].rot,
+      });
+    else if (kind === "set")
+      Object.assign(offsetOf(d, what), next.set?.[what] || zero);
+    else if (kind === "cam") d.cam = { ...c1 };
+  }
+  return k;
+}
 function edit(sheet, op, [i, a, b, c, e, f, g, h]) {
   const { drawings: D, cast, layers } = sheet,
     d = D[i];
@@ -77,6 +135,40 @@ function edit(sheet, op, [i, a, b, c, e, f, g, h]) {
     case "hold":
       d.hold = Math.max(1, Math.min(48, a));
       return i;
+    case "delete_range":
+      if (a - i + 1 >= D.length)
+        throw Error("A sheet needs at least one drawing");
+      D.splice(i, a - i + 1);
+      return Math.min(i, D.length - 1);
+    case "hold_range":
+      for (const row of D.slice(i, a + 1))
+        row.hold = Math.max(1, Math.min(48, b));
+      return i;
+    case "paste":
+      if (!a?.length) throw Error("Nothing to paste");
+      D.splice(
+        i + 1,
+        0,
+        ...structuredClone(a).map((row) => {
+          row.pose = Object.fromEntries(
+            Object.keys(cast).map((id) => [
+              id,
+              row.pose[id] || structuredClone(d.pose[id]),
+            ]),
+          );
+          return row;
+        }),
+      );
+      return i + 1;
+    case "move_range": {
+      if (i <= b && b <= a + 1) return i;
+      const block = D.splice(i, a - i + 1),
+        to = b > a ? b - block.length : b;
+      D.splice(to, 0, ...block);
+      return to;
+    }
+    case "edit_range":
+      return editRange(sheet, i, a, b, c, e);
     case "add_cast":
       cast[i] = {
         puppet: a,

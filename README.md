@@ -2,7 +2,7 @@
 
 [Open the browser editor](https://languel.github.io/shadowstudio/) · [Watch the film](https://languel.github.io/shadowstudio/film.html) · [GitHub Actions](https://github.com/languel/shadowstudio/actions)
 
-The browser editor runs entirely in JavaScript and Canvas. Click a puppet to pose it, press Return to shoot a drawing, and press Space to play. Edits autosave in this browser. Use **Save JSON** to back up your sheet and **Open JSON** to restore it. **Shoot film** records in real time using MediaRecorder. Keep the tab active during recording. The browser approximates the film effects. The model-based Lab view and asset preparation tools remain in Python.
+The browser editor runs entirely in JavaScript and Canvas. Click a puppet to pose it, press Return to shoot a drawing, and press Space to play. Edits autosave in this browser. Use **Save JSON** to back up your sheet and **Open JSON** to restore it. **Shoot film** records in real time using MediaRecorder. Keep the tab active during recording. The browser approximates the film effects. The model-based Lab view, projects, the cutting table and the asset preparation tools need the local Python server.
 
 Run `node build.mjs` to generate the static editor in `dist/`, then serve that directory over HTTP. CI tests the editor in Chrome, renders the committed sheet with Python, and checks the MP4. Successful main builds publish both to Pages. Browser edits stay on your device.
 
@@ -34,16 +34,24 @@ The scene format and puppets don't depend on the renderer, so H3 or another diff
 
 ```
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt   # once
-.venv/bin/python server.py            # http://localhost:8765; defaults: --assets library --project projects/wakwak --pass library/pass.pt
-.venv/bin/python server.py --project projects/<other> --port 8766
+.venv/bin/python server.py            # http://localhost:8765; opens the last project; defaults: --assets library --pass library/pass.pt
+.venv/bin/python server.py --project <folder> --port 8766    # open this one first (made if it is not there); its parent is the projects folder
 ```
 
 A local web app for building a sequence by hand, Reiniger-style. Files: `server.py` (stdlib HTTP, renders on demand), `app/index.html` (the room), `sheet.py` (the exposure sheet and its operations, plus a CLI).
 
+- **Projects** (header, beside the title): every film is a folder in `projects/`. Open one, start a new one (name, set, light), duplicate one to try a variant, or throw one away.
+  - The title is only in the sheet, so renaming a film (click its title) keeps its folder name.
+  - The film is in the address (`/?project=<folder>`), so two tabs can hold two films. Each keeps its own undo until the server restarts.
+  - Duplicating copies the sheet, not the shot `film.mp4`. Thrown-away projects go to `projects/.trash/`; move the folder back to restore one.
 - **The exposure sheet** (`projects/<name>/sheet.json`) is the film: a list of drawings, each held for 1–4 exposures. A drawing records every cast member's position, tilt, facing, joint angles, spare parts and visibility. What is on the sheet is exactly what is shot; nothing is interpolated at render time. Depth (scale) is fixed per cast member.
 - **Shelf:** the cast on the table (paper discs, each with its thread colour) and the paper library to add more.
 - **Table:** drag a hinge to bend a limb, drag the square to move a puppet (shift keeps the height). Views: Table (bare light box, onion skin), Film (camera artefacts), Lab (the render pass).
 - **Shoot** (return) keeps the drawing and lays out a copy to move next. **In-between** inserts stepped drawings towards the next one (facing and spares hold, then cut). **Travel** (T, then click) lays out a walk, hop or wingbeat with the puppet's own gait, turning as a cut.
+- **The strip** shows every drawing as a picture (the slider sets their size). Drag across it or shift-click to pick several drawings; ⇧←/→ stretches the pick, ⌘A takes all, Esc goes back to one.
+  - **What you change with several picked changes in all of them.** Moves, bends, slides and camera moves are added to what each drawing already has, so a walk keeps walking; spares and visibility are set; "Rest pose" and "Back to place" give all of them the same. 1–4 sets every hold.
+  - **Drag the picked drawings** along the strip to move them. ⌘C, ⌘X, ⌘V, ⌘D and Delete copy, cut, paste after, duplicate and remove. ⌥←/→ jumps 12 drawings.
+  - CLI: `delete_range <i> <j>`, `hold_range <i> <j> <hold>`, `move_range <i> <j> <to>`.
 - **Pan and zoom** the work view: drag the empty table or scroll to pan, pinch or ⌘-scroll to zoom, `=`/`-`/`0`. Zoomed regions are re-rendered from the full-resolution paper, so edges stay sharp; Film and Lab views are shot whole and cropped.
 - **Set papers** (right panel when no puppet is held): the stack front to back, cast planes included. Show/hide, density (tissue to card), reorder, add or remove papers, and slide a paper by dragging on the table. Slides are stored per drawing (`drawing.set[id] = {dx, dy}`), so in-betweens turn them into pans and parallax; "Same in all drawings" pins it. Sheet-level stack: `sheet.layers`.
 - **Endless papers and pans:** a paper's edges can be bare, `repeat` (tiled) or `mirror` (folded, so there is no seam): a wrapping paper can slide forever, like a cycled pan background behind a walk in place. "Pan from this drawing" slides the selected paper steadily by N px over the next drawings and leaves it there (`python sheet.py <sheet> pan <i> <paper> <dx> <n>`); it adds to existing slides, so run it on two papers with different distances for parallax.
@@ -53,6 +61,19 @@ A local web app for building a sequence by hand, Reiniger-style. Files: `server.
 - **Project** (space) plays the sheet at film speed, holds included. **Shoot film** writes `film.mp4` (576 frames in about 6 s without the pass).
 - **Working with Claude:** notes on drawings are directions; Claude edits `sheet.json` or runs `.venv/bin/python sheet.py <sheet> <op> args…` (`shoot`, `delete`, `hold`, `inbetween`, `travel`, `add_cast`, `remove_cast`, `layer_all`, `pan`, `walk_in_place`, `camera`, `follow`). The app reloads outside edits within a second. Undo (⌘Z) covers both.
 - `projects/wakwak_to_sheet.py` turned the scripted Wak-Wak scene into the first project: 288 drawings on twos.
+
+## The cutting table (making puppets by hand)
+
+Open it from the studio's header, or at `/cut`. It needs the local server; the Pages build does not have it. Files: `app/cut.html`, `app/cut.js`, `cutting.py`.
+
+- **Drawers** (left): everything in `library/`, with search and tabs: puppets, their parts and spares, set papers, and your own scraps. Click or drag to lay something on the table. A puppet is laid out in pieces with its pins in.
+- **Cut:** a shape drawn on the bare table comes out of fresh black card. A line across a piece splits it; a loop takes a shape out. With "Leave a tab and pin it" both sides keep a round of paper about the cut and the pin goes in, so one cut makes a working joint. A cut that does not go all the way through does nothing.
+- **Draw** and **Scrape** add and remove paper. **Glue** joins the picked pieces. **Pin** goes through two overlapping pieces; click a pin to pull it out.
+- **Hand:** a pinned piece swings on its pin with everything that hangs from it, the body carries the whole figure, loose pieces slide. ⌥ slides a piece under its pins.
+- **Bring in a picture** (button, drop or paste): lift the dark or light parts as paper, or lay it under the table as a tracing guide.
+- **Names make it move.** `thigh_f`/`thigh_b` (and shins) walk, `thigh_l`/`thigh_r` dance, `wing_f`/`wing_b` fly. "Try it out" plays the gait on the table. Draw side views facing right.
+- **Keep puppet** writes an ordinary puppet to `library/pup/<name>/`; it appears on the studio's shelf at once. The way it lies is its rest pose. The original puppets can be opened and saved under a new name, but not saved over. Spares are not carried over.
+- The table is kept in `library/bench.json`; whatever is replaced or thrown away goes to `library/.trash/` (both gitignored).
 
 ## Run
 

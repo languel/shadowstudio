@@ -8,3 +8,10 @@ library/pass.pt
 library/full/
 library/train/
 dist/
+# the cutting table: work in progress, and what was replaced or binned
+library/bench.json
+library/bench.json.tmp
+library/.trash/
+# projects in the bin, and which one was open last
+projects/.trash/
+projects/.last

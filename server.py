@@ -1,33 +1,37 @@
 """The studio: serves the app and renders the table.
 
-  python studio/server.py --assets <assets_dir> --project studio/projects/wakwak [--port 8765] [--pass pass.pt]
+  python studio/server.py --assets <assets_dir> [--project studio/projects/wakwak] [--port 8765] [--pass pass.pt]
 
-The sheet lives in <project>/sheet.json. The app and Claude (editing that file, or using sheet.py's CLI)
+Every project is a folder with a sheet.json (see films.py); the app says with each request which one it means
+(?project=<folder>), so two tabs can work on two films. The app and Claude (editing that file, or using sheet.py's CLI)
 work on the same sheet: the server notices outside edits and the app reloads them.
 """
-import argparse, base64, copy, io, json, os, subprocess, sys, threading, time, urllib.parse
+import argparse, base64, copy, functools, io, json, os, subprocess, sys, threading, time, urllib.parse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import sheet as sh, lightbox as lb
+import sheet as sh, lightbox as lb, cutting, films
 
 ap = argparse.ArgumentParser()
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap.add_argument("--assets", default=os.path.join(HERE, "library"), help="puppets (pup/), set papers (sets/)")
-ap.add_argument("--project", default=os.path.join(HERE, "projects", "wakwak"), help="a folder with sheet.json")
+ap.add_argument("--project", help="the project folder to open first (default: the last one opened in projects/)")
 ap.add_argument("--port", type=int, default=8765)
 ap.add_argument("--pass", dest="pass_path", default=os.path.join(HERE, "library", "pass.pt"), help="render pass weights (Lab view)")
 args = ap.parse_args()
 if args.pass_path and not os.path.exists(args.pass_path): args.pass_path = None   # no weights: no Lab view
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app")
-SHEET = os.path.join(args.project, "sheet.json")
+ROOT = os.path.dirname(os.path.abspath(args.project)) if args.project else os.path.join(HERE, "projects")
+LOCK = threading.RLock()                             # one table, one hand on it at a time
+TABLE = sh.Table(args.assets, args.pass_path)
+BENCH = os.path.join(args.assets, "bench.json")      # what is lying on the cutting table
 
 
 class Studio:
-    def __init__(s):
-        s.lock = threading.RLock()
-        s.table = sh.Table(args.assets, args.pass_path)
-        s.sheet = sh.load(SHEET); s.mtime = os.path.getmtime(SHEET); s.version = 1
+    """One open project: its sheet, undo, projection and export. All projects share the table and its lock."""
+    def __init__(s, folder):
+        s.dir = folder; s.path = os.path.join(folder, "sheet.json"); s.lock = LOCK; s.table = TABLE
+        s.sheet = sh.load(s.path); s.mtime = os.path.getmtime(s.path); s.version = 1
         s.undo, s.redo = [], []
         s.film = lb.Film(seed=1, grain=0.03)
         s.play_token = 0; s.export = {"state": "idle"}
@@ -35,26 +39,63 @@ class Studio:
     def check_disk(s):
         """Reload when the sheet was changed outside the app (by Claude, or by hand)."""
         with s.lock:
-            m = os.path.getmtime(SHEET)
+            m = os.path.getmtime(s.path)
             if m != s.mtime:
                 try:
-                    s.undo.append(copy.deepcopy(s.sheet)); s.sheet = sh.load(SHEET)
+                    s.undo.append(copy.deepcopy(s.sheet)); s.sheet = sh.load(s.path)
                     s.mtime = m; s.version += 1; s.outside = time.time()
                 except Exception: pass
 
     def commit(s, before):
         s.undo.append(before); s.undo = s.undo[-200:]; s.redo.clear()
-        sh.save(s.sheet, SHEET); s.mtime = os.path.getmtime(SHEET); s.version += 1
+        sh.save(s.sheet, s.path); s.mtime = os.path.getmtime(s.path); s.version += 1
 
     def jpeg(s, img, q=88):
         return cv2.imencode(".jpg", img[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, q])[1].tobytes()
 
-    def fade(s, frame_no, n):
-        fi, fo = s.sheet.get("fade", [0, 0]); fps = s.sheet["fps"]; t = frame_no / fps; T = n / fps
+    @staticmethod
+    def fade(sheet, frame_no, n):
+        fi, fo = sheet.get("fade", [0, 0]); fps = sheet["fps"]; t = frame_no / fps; T = n / fps
         return float(min(1.0, t / fi if fi else 1.0, (T - t) / fo if fo else 1.0))
 
 
-ST = Studio()
+STUDIOS = {}
+
+
+def studio(pid):
+    """The open project pid. Raises LookupError if it is not (or no longer) in the projects folder."""
+    with LOCK:
+        folder = films.path(ROOT, pid)
+        if pid not in STUDIOS:
+            try: STUDIOS[pid] = Studio(folder)
+            except (ValueError, KeyError): raise LookupError(f"The sheet of {pid} cannot be read")
+        return STUDIOS[pid]
+
+
+def first():
+    """What to open when no project is named. An empty projects folder gets a blank film."""
+    with LOCK: return films.last(ROOT) or films.create(ROOT, films.blank("Untitled"))
+
+
+if args.project:
+    os.makedirs(args.project, exist_ok=True)
+    if not os.path.exists(os.path.join(args.project, "sheet.json")):
+        sh.save(films.blank(os.path.basename(os.path.abspath(args.project))), os.path.join(args.project, "sheet.json"))
+    films.remember(ROOT, os.path.basename(os.path.abspath(args.project)))
+try: ST = studio(first())      # the project the studio opens with (CI shoots this one)
+except LookupError: ST = None  # unreadable: the app says so and offers the others
+
+
+@functools.lru_cache(256)
+def picture(path, mtime):
+    """A small picture of a project: its middle drawing, through the camera."""
+    S = sh.load(path); return small(S, S["drawings"][len(S["drawings"]) // 2])
+
+
+def small(S, d, w=360):
+    with LOCK: img = TABLE.frame(S, d, "film")
+    return cv2.imencode(".jpg", cv2.resize(img, (w, round(w * img.shape[0] / img.shape[1])), interpolation=cv2.INTER_AREA)[..., ::-1],
+                        [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tobytes()
 
 
 class H(BaseHTTPRequestHandler):
@@ -73,33 +114,55 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(s):
         u = urllib.parse.urlparse(s.path); q = dict(urllib.parse.parse_qsl(u.query))
-        if u.path == "/" or u.path.startswith("/app/"):
-            f = os.path.join(APP, "index.html" if u.path == "/" else u.path[5:])
+        if u.path in ("/", "/cut") or u.path.startswith("/app/"):
+            f = os.path.join(APP, {"/": "index.html", "/cut": "cut.html"}.get(u.path) or u.path[5:])
             if not os.path.abspath(f).startswith(APP) or not os.path.exists(f): return s.send(404, {"error": "nope"})
             ct = {"html": "text/html", "js": "text/javascript", "css": "text/css", "svg": "image/svg+xml"}.get(f.rsplit(".", 1)[-1], "application/octet-stream")
             return s.send(200, open(f, "rb").read(), ct + "; charset=utf-8")
+        if u.path == "/api/projects":
+            with LOCK: lib = TABLE.library()
+            return s.send(200, {"projects": films.listing(ROOT), "sets": lib["sets"], "tints": lib["tints"]})
+        if u.path == "/api/project_pic":       # of a project, or of a blank film on a set
+            try:
+                if "project" in q:
+                    f = os.path.join(films.path(ROOT, q["project"]), "sheet.json"); jpg = picture(f, os.stat(f).st_mtime_ns)
+                else:
+                    with LOCK: S = films.blank("-", q.get("set", ""), q.get("tint", "night"), TABLE.library())
+                    jpg = small(S, S["drawings"][0])
+            except Exception: return s.send(404, {"error": "No picture"})
+            return s.send(200, jpg, "image/jpeg", {"Cache-Control": "max-age=3600"})
+        if u.path == "/api/thumb":
+            with LOCK: png = cv2.imencode(".png", cv2.cvtColor(TABLE.thumb(q["puppet"]), cv2.COLOR_RGBA2BGRA))[1].tobytes()
+            return s.send(200, png, "image/png", {"Cache-Control": "max-age=3600"})
+        if u.path == "/api/assets":
+            return s.send(200, {"assets": cutting.assets(args.assets)})
+        if u.path == "/api/asset":
+            try: png = cutting.paper_png(args.assets, q.get("path", ""), max(0, min(600, int(q.get("h", 0)))))
+            except ValueError as e: return s.send(404, {"error": str(e)})
+            return s.send(200, png, "image/png", {"Cache-Control": "max-age=3600"})
+        if u.path == "/api/bench":
+            return s.send(200, open(BENCH, "rb").read() if os.path.exists(BENCH) else {})
+        try: ST = studio(q.get("project") or first())
+        except LookupError as e: return s.send(404, {"error": str(e), "gone": True})
         if u.path == "/api/state":
-            ST.check_disk()
+            ST.check_disk(); films.remember(ROOT, os.path.basename(ST.dir))
             with ST.lock:
                 sh.stack(ST.sheet)
                 return s.send(200, {"version": ST.version, "sheet": ST.sheet, "library": ST.table.library(),
-                                    "project": os.path.basename(os.path.abspath(args.project)), "lab": bool(args.pass_path),
+                                    "project": os.path.basename(ST.dir), "lab": bool(args.pass_path),
                                     "can_undo": len(ST.undo) > 0, "can_redo": len(ST.redo) > 0})
         if u.path == "/api/version":
             ST.check_disk()
             return s.send(200, {"version": ST.version, "outside": getattr(ST, "outside", 0), "export": ST.export,
                                 "playing": getattr(ST, "playing", None), "projecting": bool(getattr(ST, "projecting", 0))})
-        if u.path == "/api/thumb":
-            with ST.lock: png = cv2.imencode(".png", cv2.cvtColor(ST.table.thumb(q["puppet"]), cv2.COLOR_RGBA2BGRA))[1].tobytes()
-            return s.send(200, png, "image/png", {"Cache-Control": "max-age=3600"})
         if u.path == "/api/play":
-            return s.play(int(q.get("from", 0)), q.get("view", "film"), int(q.get("token", 0)), q.get("loop") == "1")
+            return s.play(ST, int(q.get("from", 0)), q.get("view", "film"), int(q.get("token", 0)), q.get("loop") == "1")
         if u.path == "/api/film.mp4":
-            f = os.path.join(args.project, "film.mp4")
+            f = os.path.join(ST.dir, "film.mp4")
             if os.path.exists(f): return s.send(200, open(f, "rb").read(), "video/mp4")
         return s.send(404, {"error": "not found"})
 
-    def play(s, start, view, token, loop):
+    def play(s, ST, start, view, token, loop):
         """MJPEG: the sheet projected at film speed, every exposure (holds included), from drawing `start`."""
         ST.play_token = token
         s.send_response(200); s.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
@@ -117,7 +180,7 @@ class H(BaseHTTPRequestHandler):
                 with ST.lock:
                     d = ST.sheet["drawings"][i] if i < len(ST.sheet["drawings"]) else None
                     if d is None: break
-                    img = ST.table.frame(ST.sheet, d, view, ST.film, ST.fade(fno, len(ex)))
+                    img = ST.table.frame(ST.sheet, d, view, ST.film, ST.fade(ST.sheet, fno, len(ex)))
                 jp = ST.jpeg(img, 82)
                 s.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\nX-Drawing: " + str(i).encode() +
                               b"\r\nContent-Length: " + str(len(jp)).encode() + b"\r\n\r\n" + jp + b"\r\n")
@@ -130,8 +193,48 @@ class H(BaseHTTPRequestHandler):
             if ST.projecting == token: ST.projecting = 0
         s.close_connection = True
 
+    def cutting(s, path, b):
+        A = args.assets
+        try:
+            with LOCK:
+                if path == "/api/bench":
+                    json.dump(b, open(BENCH + ".tmp", "w")); os.replace(BENCH + ".tmp", BENCH); return s.send(200, {"ok": True})
+                if path == "/api/scrap": return s.send(200, {"name": cutting.save_scrap(A, b.get("name"), b.get("img"))})
+                if path == "/api/scrap_name": return s.send(200, {"name": cutting.rename_scrap(A, b.get("name"), b.get("to"))})
+                if path == "/api/scrap_bin": cutting.bin_scrap(A, b.get("name")); return s.send(200, {"ok": True})
+                n = cutting.save_puppet(A, b.get("name"), b["spec"], b["images"], b.get("over") is True)
+                TABLE.pups.pop(n, None)
+                for o in STUDIOS.values(): o.version += 1          # an open studio picks the new puppet up
+                return s.send(200, {"name": n})
+        except FileExistsError: return s.send(409, {"error": "taken", "taken": True})
+        except (ValueError, KeyError, TypeError, IndexError) as e: return s.send(400, {"error": str(e) if isinstance(e, ValueError) else "Something is missing"})
+
+    def projects(s, path, b):
+        try:
+            with LOCK:
+                pid = b.get("project")
+                if path == "/api/project_new":
+                    n = films.create(ROOT, films.blank(b.get("title"), b.get("set") or "", b.get("tint") or "night", TABLE.library()))
+                elif path == "/api/project_copy": n = films.duplicate(ROOT, pid)
+                else:
+                    o = STUDIOS.get(pid)
+                    if o and o.export.get("state") == "running": raise ValueError("It is being shot: wait for the film to finish")
+                    films.bin_(ROOT, pid); n = pid
+                    if STUDIOS.pop(pid, None): o.play_token = -1
+                return s.send(200, {"project": n})
+        except LookupError as e: return s.send(404, {"error": str(e)})
+        except (ValueError, TypeError) as e: return s.send(400, {"error": str(e)})
+
     def do_POST(s):
+        o = s.headers.get("Origin")          # another website open in the browser must not reach into the studio
+        if o and urllib.parse.urlparse(o).netloc != s.headers.get("Host"): return s.send(403, {"error": "not from here"})
         u = urllib.parse.urlparse(s.path); b = s.body()
+        if u.path in ("/api/puppet", "/api/scrap", "/api/scrap_name", "/api/scrap_bin", "/api/bench"): return s.cutting(u.path, b)
+        if u.path in ("/api/project_new", "/api/project_copy", "/api/project_bin"): return s.projects(u.path, b)
+        pid = dict(urllib.parse.parse_qsl(u.query)).get("project")       # never guess which film a change is for
+        if not pid: return s.send(400, {"error": "Reload the studio: this page is from before projects"})
+        try: ST = studio(pid)
+        except LookupError as e: return s.send(404, {"error": str(e), "gone": True})
         if u.path == "/api/render":
             # render drawing `index`, or a drawing sent along (while the hand is still moving the paper)
             with ST.lock:
@@ -148,6 +251,12 @@ class H(BaseHTTPRequestHandler):
                 rig = ST.table.rig(S, d)
                 ms = 1000 * (time.perf_counter() - t)
             return s.send(200, {"img": "data:image/jpeg;base64," + base64.b64encode(ST.jpeg(img)).decode(), "rig": rig, "ms": round(ms, 1)})
+        if u.path == "/api/cell":      # a small picture of a drawing, for the exposure strip
+            with ST.lock:
+                img = ST.table.frame(ST.sheet, b["drawing"])
+            w = int(max(24, min(320, b.get("w", 120))))
+            img = cv2.resize(img, (w, round(w * img.shape[0] / img.shape[1])), interpolation=cv2.INTER_AREA)
+            return s.send(200, {"img": "data:image/jpeg;base64," + base64.b64encode(ST.jpeg(img, 80)).decode()})
         if u.path == "/api/drawing":
             with ST.lock:
                 before = copy.deepcopy(ST.sheet)
@@ -175,21 +284,21 @@ class H(BaseHTTPRequestHandler):
                 src, dst = (ST.undo, ST.redo) if u.path == "/api/undo" else (ST.redo, ST.undo)
                 if src:
                     dst.append(copy.deepcopy(ST.sheet)); ST.sheet = src.pop()
-                    sh.save(ST.sheet, SHEET); ST.mtime = os.path.getmtime(SHEET); ST.version += 1
+                    sh.save(ST.sheet, ST.path); ST.mtime = os.path.getmtime(ST.path); ST.version += 1
             return s.send(200, {"version": ST.version})
         if u.path == "/api/stop":
             ST.play_token = -1; return s.send(200, {"ok": True})
         if u.path == "/api/export":
             if ST.export.get("state") == "running": return s.send(409, {"error": "already exporting"})
-            threading.Thread(target=export, args=(b.get("view", "film"),), daemon=True).start()
+            threading.Thread(target=export, args=(b.get("view", "film"), ST), daemon=True).start()
             return s.send(200, {"ok": True})
         return s.send(404, {"error": "not found"})
 
 
-def export(view):
+def export(view, ST=ST):
     """Shoot the whole sheet to <project>/film.mp4."""
     with ST.lock: S = copy.deepcopy(ST.sheet)
-    ex = sh.exposures(S); W, H = S["size"]; out = os.path.join(args.project, "film.mp4")
+    ex = sh.exposures(S); W, H = S["size"]; out = os.path.join(ST.dir, "film.mp4")
     ST.export = {"state": "running", "done": 0, "total": len(ex), "view": view}
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(S["fps"]),
                           "-i", "-", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
@@ -197,7 +306,7 @@ def export(view):
     t0 = time.time()
     for fno, i in enumerate(ex):
         with ST.lock:
-            fade = min(1.0, fno / S["fps"] / max(S.get("fade", [0, 0])[0], 1e-6), (len(ex) - fno) / S["fps"] / max(S.get("fade", [0, 0])[1], 1e-6))
+            fade = ST.fade(S, fno, len(ex))
             img = ST.table.frame(S, S["drawings"][i], view, film, fade)
         p.stdin.write(img.tobytes()); ST.export["done"] = fno + 1
     p.stdin.close(); p.wait()
@@ -205,5 +314,5 @@ def export(view):
 
 
 if __name__ == "__main__":
-    print(f"studio: http://localhost:{args.port}  sheet {SHEET}", flush=True)
+    print(f"studio: http://localhost:{args.port}  projects in {ROOT}", flush=True)
     ThreadingHTTPServer(("127.0.0.1", args.port), H).serve_forever()

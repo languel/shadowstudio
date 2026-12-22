@@ -33,9 +33,9 @@ jobs:
       - name: Check Python and render Wak-Wak
         run: |
           python -m compileall -q *.py doodles
-          python -c 'import server; server.export("film")'
+          python -c 'import server; server.export("film")' --project projects/wakwak
           mv projects/wakwak/film.mp4 dist/
-          expected=$(python -c 'import server; print(len(server.sh.exposures(server.ST.sheet)))')
+          expected=$(python -c 'import server; print(len(server.sh.exposures(server.ST.sheet)))' --project projects/wakwak)
           actual=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 dist/film.mp4)
           test "$actual" = "$expected"
           ffmpeg -v error -xerror -i dist/film.mp4 -f null -

@@ -239,6 +239,90 @@ def follow(sheet, i, cid, n=0, lag=0.5, vertical=0):
     return i + n - 1
 
 
+def _span(sheet, i, j):
+    n = len(sheet["drawings"]); i, j = sorted((int(i), int(j)))
+    return max(0, min(n - 1, i)), max(0, min(n - 1, j))
+
+
+def delete_range(sheet, i, j):
+    """Take drawings i..j off the sheet (at least one drawing always stays)."""
+    i, j = _span(sheet, i, j); D = sheet["drawings"]
+    if j - i + 1 >= len(D): raise ValueError("A sheet needs at least one drawing")
+    del D[i:j + 1]
+    return min(i, len(D) - 1)
+
+
+def hold_range(sheet, i, j, hold):
+    i, j = _span(sheet, i, j)
+    for k in range(i, j + 1): set_hold(sheet, k, hold)
+    return i
+
+
+def paste(sheet, i, drawings):
+    """Lay copies of `drawings` after drawing i. Cast that is not on this sheet is left out; cast the copies
+    don't know keeps its pose from drawing i."""
+    if not drawings: raise ValueError("Nothing to paste")
+    D = sheet["drawings"]; new = []
+    for d in copy.deepcopy(drawings):
+        d["pose"] = {c: d["pose"].get(c) or copy.deepcopy(D[i]["pose"].get(c) or blank_pose()) for c in sheet["cast"]}
+        new.append(d)
+    D[i + 1:i + 1] = new
+    return i + 1
+
+
+def move_range(sheet, i, j, to):
+    """Move drawings i..j so they stand before the drawing now at `to` (len = the end). -> their new start."""
+    i, j = _span(sheet, i, j); D = sheet["drawings"]; to = max(0, min(len(D), int(to)))
+    if i <= to <= j + 1: return i
+    block = D[i:j + 1]; del D[i:j + 1]
+    if to > j: to -= len(block)
+    D[to:to] = block
+    return to
+
+
+def edit_range(sheet, i, j, k, drawing, pin=None):
+    """Keep `drawing` as drawing k, and carry the same change through drawings i..j: moves, tilts, bends, slides and
+    camera moves are added to what each drawing already has (so a walk keeps walking); spares and visibility are set;
+    turning round turns each one round. pin = "pose:<cast>", "set:<paper>" or "cam" gives every drawing exactly
+    drawing k's joints, slide or camera instead."""
+    i, j = _span(sheet, i, j); D = sheet["drawings"]; old = D[k]; new = copy.deepcopy(drawing); D[k] = new
+    zero = {"dx": 0.0, "dy": 0.0}
+    for n in range(i, j + 1):
+        if n == k: continue
+        d = D[n]
+        for cid, q in new["pose"].items():
+            p, t = old["pose"].get(cid), d["pose"].get(cid)
+            if not p or not t or p == q: continue
+            for f in ("x", "y", "rot"): t[f] = t.get(f, 0.0) + q.get(f, 0.0) - p.get(f, 0.0)
+            a0, a1, ta = p.get("a", {}), q.get("a", {}), t.setdefault("a", {})
+            for part in set(a0) | set(a1):
+                delta = a1.get(part, 0.0) - a0.get(part, 0.0)
+                if delta: ta[part] = ta.get(part, 0.0) + delta
+            if q.get("face", 1) != p.get("face", 1): t["face"] = -t.get("face", 1)
+            if bool(q.get("hide")) != bool(p.get("hide")): t["hide"] = bool(q.get("hide"))
+            s0, s1, ts = p.get("swap", {}), q.get("swap", {}), t.setdefault("swap", {})
+            for part in set(s0) | set(s1):
+                if s0.get(part) == s1.get(part): continue
+                if s1.get(part): ts[part] = s1[part]
+                else: ts.pop(part, None)
+        for lid, o1 in new.get("set", {}).items():
+            o0 = old.get("set", {}).get(lid, zero)
+            if all(o0.get(f, 0.0) == o1.get(f, 0.0) for f in zero): continue
+            o = d.setdefault("set", {}).setdefault(lid, dict(zero))
+            for f in zero: o[f] = o.get(f, 0.0) + o1.get(f, 0.0) - o0.get(f, 0.0)
+        c0, c1 = {**CAM, **old.get("cam", {})}, {**CAM, **new.get("cam", {})}
+        if c0 != c1:
+            c = {**CAM, **d.get("cam", {})}
+            d["cam"] = {"x": c["x"] + c1["x"] - c0["x"], "y": c["y"] + c1["y"] - c0["y"],
+                        "z": max(1.0, min(4.0, c["z"] * c1["z"] / c0["z"]))}
+        kind, _, what = (pin or "").partition(":")
+        if kind == "pose" and what in d["pose"]:
+            d["pose"][what].update(a=dict(new["pose"][what]["a"]), rot=new["pose"][what]["rot"])
+        elif kind == "set": d.setdefault("set", {})[what] = dict(new.get("set", {}).get(what, zero))
+        elif kind == "cam": d["cam"] = dict(c1)
+    return k
+
+
 def exposures(sheet):
     """-> list of drawing indices, one per film frame."""
     out = []
@@ -249,7 +333,8 @@ def exposures(sheet):
 OPS = {"shoot": shoot, "delete": delete, "hold": set_hold, "inbetween": inbetween, "travel": travel,
        "add_cast": add_cast, "remove_cast": remove_cast, "layer_all": layer_all, "pan": pan,
        "walk_in_place": walk_in_place, "camera": camera,
-       "follow": follow}
+       "follow": follow, "delete_range": delete_range, "hold_range": hold_range, "paste": paste,
+       "move_range": move_range, "edit_range": edit_range}
 
 
 # ---------------------------------------------------------------- the table: renders drawings
@@ -268,6 +353,7 @@ class Table:
             if not os.path.exists(os.path.join(s.A, "pup", n, "puppet.json")): continue
             P = s.puppet(n)
             out.append({"id": n, "parts": [p["name"] for p in P.parts], "root": P.root,
+                        "rev": os.stat(os.path.join(s.A, "pup", n, "puppet.json")).st_mtime_ns // 10**6,
                         "variants": {k: sorted(v) for k, v in P.spec.get("variants", {}).items()}})
         sd = os.path.join(s.A, "sets")
         sets = sorted(n for n in os.listdir(sd) if os.path.exists(os.path.join(sd, n, "back.png")))

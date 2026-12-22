@@ -16,7 +16,7 @@
 html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font:13px/1.4 var(--sans);overflow:hidden;
   -webkit-font-smoothing:antialiased;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.room{position:fixed;inset:0;display:grid;grid-template-rows:64px 1fr 132px;grid-template-columns:104px minmax(0,1fr) 248px}
+.room{position:fixed;inset:0;display:grid;grid-template-rows:64px minmax(0,1fr) 154px;grid-template-columns:104px minmax(0,1fr) 248px}
 
 /* header */
 header{grid-column:1/4;display:flex;align-items:center;gap:22px;padding:0 26px}
@@ -35,6 +35,40 @@ header{grid-column:1/4;display:flex;align-items:center;gap:22px;padding:0 26px}
 .ico:hover{color:var(--paper);border-color:var(--faint)}
 .ico.on{color:var(--ink);background:var(--warm);border-color:var(--warm)}
 .ico svg{width:16px;height:16px}
+button.project{display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mute);white-space:nowrap}
+button.project:hover{color:var(--paper);border-color:var(--faint)}
+button.project svg{width:12px;height:12px}
+
+/* projects */
+dialog{margin:auto;width:min(960px,calc(100vw - 48px));max-height:calc(100vh - 64px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--ink2);color:var(--paper);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+dialog::backdrop{background:rgba(5,4,4,.72);backdrop-filter:blur(3px)}
+.films{padding:24px 28px 30px}
+.films .top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.films h2{font:400 26px var(--serif);margin:0;flex:1}
+.films .say{color:var(--warm);font-size:12px;margin:-8px 0 16px}
+.films .say:empty{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 18px}
+.film{min-width:0}
+.film .pic,.pick .pic{display:grid;place-items:center;width:100%;aspect-ratio:944/720;border-radius:10px;overflow:hidden;background:var(--ink3);color:var(--mute);box-shadow:0 0 0 1px var(--line);font-size:12px}
+.film .pic img,.pick .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.film button.pic:hover,.pick:hover .pic{box-shadow:0 0 0 2px var(--faint)}
+.film.on .pic,.pick.on .pic{box-shadow:0 0 0 2px var(--warm)}
+.film h3{font:italic 400 17px var(--serif);margin:10px 0 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.film small{color:var(--mute);font-size:11px}
+.film .acts{display:flex;gap:14px;margin-top:6px;font-size:11px;color:var(--mute)}
+.film .acts button:hover{color:var(--paper)}
+.film .acts .sure{color:var(--warm)}
+.newfilm label{display:block;font-size:11px;color:var(--mute);margin:0 0 6px}
+.newfilm input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--faint);color:var(--paper);font:italic 22px var(--serif);padding:4px 0 6px;outline:none;user-select:text}
+.newfilm input:focus{border-color:var(--warm)}
+.newfilm .grid{margin:0 0 20px}
+.newfilm .field{margin-bottom:22px}
+.pick{text-align:left;font-size:12px;color:var(--paper2)}
+.pick .pic{margin-bottom:7px}
+.btn.go{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.go:hover{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+:is(button,a):focus-visible{outline:2px solid var(--warm);outline-offset:2px}
 
 /* shelf */
 .shelf{position:relative;z-index:2;grid-row:2/3;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:12px;overflow-y:auto;scrollbar-width:none}
@@ -50,6 +84,8 @@ header{grid-column:1/4;display:flex;align-items:center;gap:22px;padding:0 26px}
 .disc.lib img{width:36px;height:36px;filter:invert(.88) sepia(.2)}
 .disc.lib:hover{background:var(--paper)}
 .disc.lib:hover img{filter:none}
+.make{font-size:11px;color:var(--warm);text-decoration:none;text-align:center;margin:2px 8px 14px}
+.make:hover{text-decoration:underline}
 .name{font-size:10px;color:var(--mute);margin-top:-8px;letter-spacing:.4px}
 
 /* table */
@@ -88,7 +124,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
 select.add{background:transparent;border:1px dashed var(--line);border-radius:99px;color:var(--mute);font:12px var(--sans);padding:6px 12px;outline:none;margin-top:8px}
 .glass.travel svg{cursor:crosshair}
 .ms{position:absolute;right:12px;bottom:10px;font:10px var(--sans);letter-spacing:1px;color:rgba(255,255,255,.45);pointer-events:none}
-.toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);background:var(--paper);color:var(--ink);padding:7px 14px;
+.toast{position:absolute;left:50%;top:54px;transform:translate(-50%,-8px);background:var(--paper);color:var(--ink);padding:7px 14px;
   border-radius:99px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -100,6 +136,7 @@ select.add{background:transparent;border:1px dashed var(--line);border-radius:99
 .sub{color:var(--faint);font-size:11px;margin-bottom:18px}
 .row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .btn{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 13px;color:var(--paper2);font-size:12px;display:inline-flex;gap:7px;align-items:center}
+a.btn{text-decoration:none}
 .btn:hover{border-color:var(--faint);color:var(--paper)}
 .btn.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .btn kbd{font:10px var(--sans);color:var(--faint)}
@@ -118,16 +155,28 @@ select.add{background:transparent;border:1px dashed var(--line);border-radius:99
 
 /* sheet */
 footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:0 26px 14px;align-content:flex-start}
-.strip{flex:0 0 100%;position:relative;height:46px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.cells{display:flex;height:34px;align-items:stretch;gap:2px;padding:6px 0 0}
+.strip{flex:0 0 100%;position:relative;height:66px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.cells{position:relative;display:flex;width:max-content;height:56px;align-items:stretch;gap:2px;padding:8px 0 0;touch-action:pan-x}
 .cell{position:relative;flex:none;border-radius:4px;background:var(--ink3);cursor:pointer;transition:background .1s}
 .cell:hover{background:var(--line)}
-.cell.cur{background:var(--tint)}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;pointer-events:none;opacity:.62}
+.cell:hover img,.cell.in img,.cell.cur img{opacity:1}
+.cell.in{box-shadow:0 0 0 2px var(--paper2)}
+.cell.cur{background:var(--tint);box-shadow:0 0 0 2px var(--warm);z-index:1}
+.cells.moving .cell.in,.cells.moving .cell.cur{opacity:.35}
+.drop{position:absolute;top:4px;bottom:0;width:3px;margin-left:-3px;border-radius:2px;background:var(--warm);z-index:3;pointer-events:none}
+.selbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:none;align-items:center;gap:2px;background:rgba(13,12,11,.82);
+  backdrop-filter:blur(8px);border-radius:99px;padding:4px 6px 4px 14px;font-size:11px;color:var(--mute);white-space:nowrap}
+.selbar.show{display:flex}
+.selbar b{color:var(--paper);font-weight:500;margin-right:8px}
+.selbar button{height:24px;padding:0 9px;border-radius:99px;color:var(--paper2)}
+.selbar button:hover{background:rgba(255,255,255,.12);color:#fff}
+.read input{width:74px;margin:0 0 0 12px;vertical-align:middle}
 .cell.ib{background:color-mix(in srgb,var(--ink3) 70%,var(--faint))}
 .cell.cur.ib{background:var(--tint)}
-.cell .n{position:absolute;top:-1px;left:3px;font-size:8px;color:var(--faint);letter-spacing:.5px}
+.cell .n{position:absolute;bottom:1px;left:3px;font-size:9px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;letter-spacing:.3px;z-index:1;pointer-events:none}
 .cell .note{position:absolute;top:-6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--warm)}
-.cell.play{box-shadow:inset 0 0 0 2px var(--paper)}
+.cell.play{box-shadow:0 0 0 2px var(--paper)}
 .tc{position:sticky;left:0}
 .left,.right{display:flex;align-items:center;gap:10px}
 .left{flex:1 1 0;min-width:0}.right{flex:1 1 0;min-width:max-content;justify-content:flex-end}
@@ -166,8 +215,9 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
     <div>
       <div class="title" id="title" contenteditable spellcheck="false"></div>
     </div>
-    <div class="project" id="project"></div>
+    <button class="project" id="project" title="Your projects: open, start or duplicate one"></button>
     <div class="spacer"></div>
+    <a class="btn" id="tocut" href="/cut" title="Draw, cut and pin new puppets">Cutting table</a>
     <div class="pill" id="views">
       <button data-v="table" class="on" title="The bare light box: handles and onion skin">Table</button>
       <button data-v="film" title="Through the camera: grain, flicker, weave">Film</button>
@@ -188,6 +238,7 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
       <svg id="rig" viewBox="0 0 944 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="ms" id="ms"></div>
       <div class="zoom" id="zoom"><button id="zout" title="Zoom out (-)">−</button><button id="zfit" title="Whole table (0)">100%</button><button id="zin" title="Zoom in (=). Pinch or ⌘-scroll to zoom, scroll or drag the empty table to pan">+</button></div>
+      <div class="selbar" id="selbar"></div>
       <div class="toast" id="toast"></div>
     </div>
   </main>
@@ -197,7 +248,7 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
   <footer>
     <div class="strip" id="strip"><div class="cells" id="cells"></div></div>
     <div class="left">
-      <div class="read" id="read"></div>
+      <div class="read"><span id="read"></span><input type="range" id="ppf" min="4" max="42" step="1" title="Size of the drawings on the strip" aria-label="Size of the drawings on the strip"></div>
       <input class="note-in" id="note" placeholder="a note on this drawing, for Claude…" spellcheck="false">
     </div>
     <div class="center">
@@ -219,32 +270,51 @@ footer{grid-column:1/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18
   </footer>
 </div>
 
+<dialog id="films" aria-label="Projects"></dialog>
+
 <script>
 const $ = s => document.querySelector(s);
 const THREADS = ["#f2b45a", "#ff7a6b", "#6fd3c1", "#a99bff", "#f7e07b", "#7fb4ff", "#e58fd6"];
 const TINT_UI = {night: "#3b9bf0", amber: "#e9b23c", rose: "#d8624f", green: "#93a85a"};
 const S = {sheet: null, lib: null, version: 0, i: 0, sel: null, view: "table", onion: false, handles: true,
            playing: false, loop: false, rig: {}, ib: 3, travel: false, outside: 0, lab: false,
-           vw: null, imgReg: null, layer: null};
+           vw: null, imgReg: null, layer: null, anchor: null, clip: null, ppf: +(localStorage.getItem("shadowstudio/ppf") || 24)};
 let cur = null;           // the drawing being moved (a copy until the hand lets go)
 let inflight = false, pending = false;
 
-const api = window.studio?.api ?? ((p, b) => fetch(p, b === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)})
-  .then(r => r.json()));
+const PID = new URLSearchParams(location.search).get("project");
+const busy = new Set();   // changes on their way to the server
+const here = p => p + (p.includes("?") ? "&" : "?") + "project=" + encodeURIComponent(S.pid ?? PID ?? "");
+const send = (p, b) => {
+  const q = fetch(p, b === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)}).then(r => r.json());
+  if (b !== undefined) { busy.add(q); q.catch(() => {}).finally(() => busy.delete(q)); }
+  return q;
+};
+const api = window.studio?.api ?? (async (p, b) => {      // every request says which project it is for
+  const r = await send(here(p), b);
+  if (r.gone && !$("#films").open) { S.gone = true; openFilms(r.error); }
+  return r;
+});
 const D = () => S.sheet.drawings;
 const castIds = () => Object.keys(S.sheet.cast);
 const color = cid => THREADS[castIds().indexOf(cid) % THREADS.length];
+const thumbURL = id => `/api/thumb?puppet=${id}&v=${lib(id)?.rev}`;
 const lib = name => S.lib.puppets.find(p => p.id === name);
 
 function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2200); }
 
 async function load(keepI = true) {
   const st = await api("/api/state");
+  if (st.gone) return;
+  if (!window.studio && !S.pid) history.replaceState(null, "", "?project=" + encodeURIComponent(st.project));
+  S.pid = st.project;
   S.sheet = st.sheet; S.lib = st.library; S.version = st.version; S.lab = st.lab;
   if (!keepI) S.i = 0;
   S.i = Math.min(S.i, D().length - 1);
+  if (S.anchor >= D().length) S.anchor = null;
   if (S.sel && !S.sheet.cast[S.sel]) S.sel = null;
-  $("#project").textContent = st.project;
+  if (window.studio) $("#project").textContent = st.project;
+  else { $("#tocut").href = "/cut?project=" + encodeURIComponent(S.pid); document.title = S.sheet.title + " · Shadow Studio"; }
   if (document.activeElement !== $("#title")) $("#title").textContent = S.sheet.title;
   $("#views [data-v=lab]").disabled = !S.lab;
   cur = structuredClone(D()[S.i]);
@@ -261,22 +331,24 @@ function drawShelf() {
     const d = document.createElement("button");
     d.className = "disc" + (S.sel === cid ? " sel" : "") + (p.hide ? " off" : "");
     d.style.setProperty("--c", color(cid));
-    d.innerHTML = `<img src="${window.studio?.thumbs[c.puppet] ?? ("/api/thumb?puppet="+ c.puppet)}"><span class="thread"></span>`;
+    d.innerHTML = `<img src="${window.studio?.thumbs[c.puppet] ?? thumbURL(c.puppet)}"><span class="thread"></span>`;
     d.title = cid; d.onclick = () => select(S.sel === cid ? null : cid);
     sh.appendChild(d);
     const n = document.createElement("div"); n.className = "name"; n.textContent = cid.replace(/_/g, " "); sh.appendChild(n);
   }
+  if (!castIds().length) sh.insertAdjacentHTML("beforeend", `<div class="name" style="margin:0 10px;text-align:center">Nobody yet. Click a puppet below.</div>`);
   const h = document.createElement("h6"); h.textContent = "Paper"; sh.appendChild(h);
   for (const p of S.lib.puppets) {
     const d = document.createElement("button"); d.className = "disc lib"; d.title = "Put another " + p.id + " on the table";
-    d.innerHTML = `<img src="${window.studio?.thumbs[p.id] ?? ("/api/thumb?puppet="+ p.id)}">`; d.onclick = () => addCast(p.id); sh.appendChild(d);
+    d.innerHTML = `<img src="${window.studio?.thumbs[p.id] ?? thumbURL(p.id)}">`; d.onclick = () => addCast(p.id); sh.appendChild(d);
   }
+  if (!window.studio) sh.insertAdjacentHTML("beforeend", `<a class="make" href="${$("#tocut").href}" title="Draw, cut and pin a new puppet">Make a puppet</a>`);
 }
 
 async function addCast(pid) {
   let id = pid, k = 2; while (S.sheet.cast[id]) id = pid + "_" + k++;
   const flyer = lib(pid).parts.includes("wing_b");
-  const gait = flyer ? "flap" : pid === "sorcerer" ? "hop" : "profile";
+  const gait = flyer ? "flap" : lib(pid).parts.includes("thigh_l") ? "hop" : "profile";
   await op("add_cast", [id, pid, flyer ? 0.2 : 0.3, flyer ? "mid" : "act", gait, 472, flyer ? 200 : 560]);
   select(id); toast(`${id} is on the table, in every drawing`);
 }
@@ -293,7 +365,8 @@ function drawTints() {
 }
 async function meta(m) { const r = await api("/api/meta", m); S.version = r.version; await load(); }
 $("#title").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } e.stopPropagation(); });
-$("#title").addEventListener("blur", e => { const t = e.target.textContent.trim(); if (t && t !== S.sheet.title) meta({title: t}); });
+function saveTitle() { const t = $("#title").textContent.trim(); if (S.sheet && t && t !== S.sheet.title) return meta({title: t}); }
+$("#title").addEventListener("blur", saveTitle);
 document.querySelectorAll("#views button").forEach(b => b.onclick = () => setView(b.dataset.v));
 function setView(v) {
   if (v === "lab" && !S.lab) return;
@@ -344,7 +417,7 @@ function drawInsp() {
     <div class="row" style="margin-top:22px"><button class="btn" id="off">Take off the shelf</button></div>`;
   $("#flip").onclick = flip;
   $("#hide").onclick = () => { p.hide = !p.hide; commit(); };
-  $("#rest").onclick = () => { p.a = {}; p.rot = 0; commit(); };
+  $("#rest").onclick = () => { p.a = {}; p.rot = 0; commit("pose:" + S.sel); };
   $("#trav").onclick = () => setTravel(!S.travel);
   $("#follow").onclick = async () => {
     const id = S.sel, i0 = S.i, r = await op("follow", [S.i, id]);
@@ -368,22 +441,127 @@ function flip() { if (!S.sel) return; const p = cur.pose[S.sel]; p.face = -p.fac
 function setTravel(on) { S.travel = on && !!S.sel; $("#glass").classList.toggle("travel", S.travel); drawInsp(); if (S.travel) toast("Click where it should go"); }
 
 /* ------------------------------------------------------------------ the exposure sheet */
+const range = () => S.anchor === null ? [S.i, S.i] : [Math.min(S.anchor, S.i), Math.max(S.anchor, S.i)];
+const picked = () => { const [a, b] = range(); return b - a + 1; };
 function drawStrip() {
-  const cells = $("#cells"); cells.innerHTML = "";
+  const cells = $("#cells"), old = [...cells.querySelectorAll(".cell")].map(c => c.querySelector("img")?.src);
+  const same = old.length === D().length, wide = S.ppf >= 12;
+  cells.innerHTML = "";
   const frag = document.createDocumentFragment();
   D().forEach((d, i) => {
-    const c = document.createElement("div");
-    c.className = "cell" + (i === S.i ? " cur" : "");
-    c.style.width = (d.hold * 7 - 2) + "px";
-    if (i % 12 === 0) c.innerHTML = `<span class="n">${i}</span>`;
-    if (d.note) { c.innerHTML += `<span class="note"></span>`; c.title = d.note; }
-    c.onclick = () => go(i);
+    const c = document.createElement("div"), w = d.hold * S.ppf - 2;
+    c.className = "cell"; c.dataset.i = i; c.style.width = w + "px";
+    if (wide && same && old[i]) c.append(Object.assign(new Image(), {src: old[i], alt: ""}));     // the last picture, until the new one is ready
+    if (i % 12 === 0 || w >= 30) c.insertAdjacentHTML("beforeend", `<span class="n">${i + 1}</span>`);
+    if (d.note) { c.insertAdjacentHTML("beforeend", `<span class="note"></span>`); c.title = d.note; }
     frag.appendChild(c);
   });
   cells.appendChild(frag);
-  scrollStrip();
-  document.querySelectorAll("#hold button").forEach(b => b.classList.toggle("on", +b.dataset.h === D()[S.i].hold));
+  markStrip(); scrollStrip(); thumbs();
 }
+function markStrip() {
+  const [a, b] = range(), n = b - a + 1;
+  document.querySelectorAll("#cells .cell").forEach((c, k) => { c.classList.toggle("cur", k === S.i); c.classList.toggle("in", n > 1 && k >= a && k <= b); });
+  document.querySelectorAll("#hold button").forEach(x => x.classList.toggle("on", D().slice(a, b + 1).every(d => d.hold === +x.dataset.h)));
+  const bar = $("#selbar"), clip = S.clip?.length || 0;
+  bar.classList.toggle("show", n > 1 || clip > 0);
+  bar.innerHTML = (n > 1 ? `<b>${n} drawings</b><button data-do="copy" title="⌘C">Copy</button><button data-do="cut" title="⌘X">Cut</button>
+    <button data-do="dup" title="⌘D">Duplicate</button><button data-do="del" title="Delete">Delete</button>` : "") +
+    (clip ? `<button data-do="paste" title="Lay the copies after this drawing (⌘V)">Paste ${clip} after ${b + 1}</button>` : "") +
+    `<button data-do="clear" title="${n > 1 ? "Back to one drawing (esc)" : "Forget the copies"}" aria-label="Clear">×</button>`;
+}
+$("#selbar").onclick = e => ({copy, cut, dup: duplicate, del: remove, paste,
+  clear: () => { if (picked() > 1) go(S.i); else { S.clip = null; markStrip(); } }})[e.target.dataset.do]?.();
+
+/* small pictures of the drawings in view, made one at a time while the table is idle */
+const pics = new Map(); let picking = false;
+async function thumbs() {
+  if (picking || S.ppf < 12) return;
+  picking = true; let more = false;
+  try {
+    const st = $("#strip"), base = JSON.stringify([S.sheet.layers, S.sheet.tint, S.sheet.cast]);
+    const sheet = S.sheet; let todo = null;
+    const keyOf = i => base + JSON.stringify([D()[i].pose, D()[i].set]);
+    for (const c of $("#cells").querySelectorAll(".cell")) {
+      if (c.offsetLeft + c.offsetWidth < st.scrollLeft - 80) continue;
+      if (c.offsetLeft > st.scrollLeft + st.clientWidth + 80) break;
+      const i = +c.dataset.i; if (!D()[i]) break;
+      const k = keyOf(i);
+      if (c.key === k) continue;
+      if (pics.has(k)) { showPic(c, k); continue; }
+      if (!todo) todo = {i, k, c};
+    }
+    if (!todo || S.playing) return;
+    const r = await api("/api/cell", {drawing: D()[todo.i], w: 128});
+    if (r.img && sheet === S.sheet) {
+      if (pics.size > 1200) pics.delete(pics.keys().next().value);
+      pics.set(todo.k, r.img); if (todo.c.isConnected) showPic(todo.c, todo.k);
+    } else if (!r.img) return;
+    more = true;
+  } catch (e) { console.warn("thumbnail", e); } finally { picking = false; if (more) thumbs(); }
+}
+function showPic(c, k) {
+  let im = c.querySelector("img"); if (!im) { im = new Image(); im.alt = ""; c.prepend(im); }
+  im.src = pics.get(k); c.key = k;
+}
+$("#strip").addEventListener("scroll", () => thumbs());
+$("#ppf").value = S.ppf;
+$("#ppf").oninput = e => { S.ppf = +e.target.value; localStorage.setItem("shadowstudio/ppf", S.ppf); drawStrip(); };
+$("#ppf").onchange = e => e.target.blur();
+
+/* pick drawings: click one, drag across several, shift-click to stretch; drag what is picked to move it */
+$("#cells").addEventListener("pointerdown", e => {
+  const c = e.target.closest(".cell"); if (!c || e.button) return;
+  e.preventDefault(); document.activeElement?.blur?.();      // a note being written belongs to the drawing we are leaving
+  if (S.playing) play(false);
+  const i = +c.dataset.i, box = $("#cells"), [a, b] = range(), x0 = e.clientX;
+  const moving = !e.shiftKey && i >= a && i <= b;
+  if (e.shiftKey) go(i, true); else if (!moving) go(i);
+  let moved = false, to = null, mark = null;
+  const over = ev => {
+    const y = box.getBoundingClientRect().top + 24, cs = box.querySelectorAll(".cell");
+    const hit = document.elementFromPoint(ev.clientX, y)?.closest?.(".cell");
+    return hit || (ev.clientX < cs[0].getBoundingClientRect().left ? cs[0] : ev.clientX > cs[cs.length - 1].getBoundingClientRect().right ? cs[cs.length - 1] : null);
+  };
+  const mv = ev => {
+    if (!moved && Math.abs(ev.clientX - x0) < 5) return;
+    moved = true;
+    const st = $("#strip"), r = st.getBoundingClientRect();
+    if (ev.clientX > r.right - 30) st.scrollLeft += 16; else if (ev.clientX < r.left + 30) st.scrollLeft -= 16;
+    const h = over(ev); if (!h) return;
+    const k = +h.dataset.i;
+    if (!moving) { if (k !== S.i) go(k, true); return; }
+    const hr = h.getBoundingClientRect(); to = k + (ev.clientX > hr.left + hr.width / 2 ? 1 : 0);
+    box.classList.add("moving");
+    if (!mark) { mark = document.createElement("div"); mark.className = "drop"; box.append(mark); }
+    mark.style.left = (to > k ? h.offsetLeft + h.offsetWidth + 2 : h.offsetLeft) + "px";
+  };
+  const end = async ev => {
+    removeEventListener("pointermove", mv); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
+    mark?.remove(); box.classList.remove("moving");
+    if (ev.type === "pointercancel") return;
+    if (moving && !moved) go(i);
+    else if (moving && to !== null && (to < a || to > b + 1)) await moveTo(a, b, to);
+  };
+  addEventListener("pointermove", mv); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+});
+function show(a, b, i = a) { S.i = i; S.anchor = a === b ? null : (i === a ? b : a); cur = structuredClone(D()[S.i]); drawAll(); }
+async function moveTo(a, b, to) {
+  const r = await op("move_range", [a, b, to]); if (!r) return;
+  show(r.result, r.result + b - a); toast(`${b - a + 1 > 1 ? b - a + 1 + " drawings" : "Drawing"} moved to ${r.result + 1}`);
+}
+function copy() { const [a, b] = range(); S.clip = structuredClone(D().slice(a, b + 1)); markStrip(); toast(`${b - a + 1} drawing${a === b ? "" : "s"} copied`); }
+async function remove() {
+  const [a, b] = range(), r = await op("delete_range", [a, b]);
+  if (r) { S.anchor = null; S.i = r.result; cur = structuredClone(D()[S.i]); drawAll(); } return r;
+}
+async function cut() { const [a, b] = range(), clip = structuredClone(D().slice(a, b + 1)); if (await remove()) { S.clip = clip; markStrip(); } }
+async function paste(rows = S.clip) {
+  if (!Array.isArray(rows)) rows = S.clip; if (!rows?.length) return toast("Copy some drawings first");
+  const r = await op("paste", [range()[1], rows]); if (r) { show(r.result, r.result + rows.length - 1); toast(`${rows.length} laid after drawing ${r.result}`); }
+}
+function duplicate() { const [a, b] = range(); return paste(structuredClone(D().slice(a, b + 1))); }
+
 function scrollStrip(i = S.i) {
   const c = $("#cells").children[i], st = $("#strip"); if (!c) return;
   const x = c.offsetLeft - st.clientWidth / 2;
@@ -392,31 +570,35 @@ function scrollStrip(i = S.i) {
 function drawRead() {
   let f = 0; for (let k = 0; k < S.i; k++) f += D()[k].hold;
   const total = D().reduce((a, d) => a + d.hold, 0), fps = S.sheet.fps;
-  $("#read").innerHTML = `drawing <b>${S.i + 1}</b> / ${D().length} <em>· ${(f / fps).toFixed(2)} / ${(total / fps).toFixed(1)}s</em>`;
+  $("#read").innerHTML = `${picked() > 1 ? `drawings <b>${range()[0] + 1}–${range()[1] + 1}</b>` : `drawing <b>${S.i + 1}</b>`} / ${D().length} <em>· ${(f / fps).toFixed(2)} / ${(total / fps).toFixed(1)}s</em>`;
   if (document.activeElement !== $("#note")) $("#note").value = D()[S.i].note || "";
 }
-function go(i) {
+function go(i, stretch = false) {
   if (S.playing) play(false);
+  if (!stretch) S.anchor = null; else if (S.anchor === null) S.anchor = S.i;
   S.i = Math.max(0, Math.min(D().length - 1, i)); cur = structuredClone(D()[S.i]);
-  document.querySelectorAll("#cells .cell").forEach((c, k) => c.classList.toggle("cur", k === S.i));
-  document.querySelectorAll("#hold button").forEach(b => b.classList.toggle("on", +b.dataset.h === D()[S.i].hold));
-  scrollStrip(); drawRead(); drawShelf(); drawInsp(); render();
+  if (S.anchor === S.i) S.anchor = null;
+  markStrip(); scrollStrip(); thumbs(); drawRead(); drawShelf(); drawInsp(); render();
 }
 $("#note").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") e.target.blur(); });
-$("#note").addEventListener("blur", e => { if ((cur.note || "") !== e.target.value) { cur.note = e.target.value; commit(); } });
-document.querySelectorAll("#hold button").forEach(b => b.onclick = () => op("hold", [S.i, +b.dataset.h]));
+function saveNote() { if (S.sheet && (cur.note || "") !== $("#note").value) { cur.note = $("#note").value; return commit(); } }
+$("#note").addEventListener("blur", saveNote);
+document.querySelectorAll("#hold button").forEach(b => b.onclick = () => setHold(+b.dataset.h));
+function setHold(h) { return op("hold_range", [...range(), h]); }
 
 /* ------------------------------------------------------------------ server round trips */
 async function op(name, args) {
-  const r = await api("/api/op", {op: name, args});
+  const count = D().length, r = await api("/api/op", {op: name, args});
   if (r.error) { toast(r.error); return; }
   S.version = r.version;
   const st = await api("/api/state"); S.sheet = st.sheet; S.version = st.version;
   if (["shoot", "delete", "travel", "walk_in_place"].includes(name) && typeof r.result === "number") S.i = r.result;
+  if (D().length !== count) S.anchor = null;
   S.i = Math.min(S.i, D().length - 1); cur = structuredClone(D()[S.i]);
   drawAll(); return r;
 }
-async function commit() {
+async function commit(pin) {        // with several drawings picked, the change goes to all of them
+  if (picked() > 1) return op("edit_range", [...range(), S.i, cur, pin ?? null]);
   D()[S.i] = structuredClone(cur);
   const r = await api("/api/drawing", {index: S.i, drawing: cur}); S.version = r.version;
   drawShelf(); drawInsp(); drawStrip(); render();
@@ -622,7 +804,7 @@ function drawPlanes(el) {
     <div class="layers">${camRow}${rows}</div>
     <select class="add" id="addp"><option value="">+ lay another paper…</option>${opts}</select>
     <div class="hint"><b>Click</b> a puppet to take it up; <b>drag a hinge</b> to bend it.<br><b>Click a paper</b> above, then drag on the table to slide it: in-betweens turn slides into pans.<br>
-    <b>Drag</b> the empty table or <b>scroll</b> to pan; <b>pinch</b> or <b>⌘-scroll</b> to zoom; <b>0</b> shows it whole.<br><b>Return</b> shoots; <b>space</b> projects.</div>`;
+    <b>Drag</b> the empty table or <b>scroll</b> to pan; <b>pinch</b> or <b>⌘-scroll</b> to zoom; <b>0</b> shows it whole.<br><b>Return</b> shoots; <b>space</b> projects.<br><b>Drag</b> or <b>shift-click</b> across the strip to pick several drawings: what you change then changes in all of them. Drag the picked ones to move them.</div>`;
   el.querySelectorAll(".layer[data-l]").forEach(d => d.onclick = e => { if (e.target.closest("button,input")) return; selLayer(S.layer === d.dataset.l ? null : d.dataset.l); });
   el.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const l = L[+b.dataset.eye]; l.visible = l.visible === false; saveLayers(); });
   el.querySelectorAll("[data-up]").forEach(b => b.onclick = () => moveLayer(+b.dataset.up, 1));
@@ -636,7 +818,7 @@ function drawPlanes(el) {
   if ($("#camz")) {
     $("#camz").oninput = e => { cur.cam = {...camOf(cur), z: Math.exp(+e.target.value)}; e.target.previousElementSibling.querySelector("span:nth-child(2)").textContent = `zoom ${cur.cam.z.toFixed(2)}×`; drawRig(); render(); };
     $("#camz").onchange = () => commit();
-    $("#camreset").onclick = () => { cur.cam = {x: 0, y: 0, z: 1}; commit(); };
+    $("#camreset").onclick = () => { cur.cam = {x: 0, y: 0, z: 1}; commit("cam"); };
     $("#cammove").onclick = async () => {
       const dx = +$("#cmx").value || 0, dy = +$("#cmy").value || 0, z = Math.max(0.25, +$("#cmz").value || 1), n = Math.max(1, +$("#cmn").value | 0);
       Object.assign(S, {camDx: dx, camDy: dy, camZ: z, camN: n});
@@ -652,7 +834,7 @@ function drawPlanes(el) {
     await op("pan", [S.i, b.dataset.pan, dx, n]);
     toast(`${b.dataset.pan} pans ${dx} px over ${n} drawings`);
   });
-  el.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => { (cur.set ||= {})[b.dataset.reset] = {dx: 0, dy: 0}; commit(); });
+  el.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => { (cur.set ||= {})[b.dataset.reset] = {dx: 0, dy: 0}; commit("set:" + b.dataset.reset); });
   $("#addp").onchange = e => {
     const src = e.target.value; if (!src) return;
     const base = src.split("/").pop().replace(".png", ""); let id = base, n = 2; while (L.some(l => l.id === id)) id = base + "_" + n++;
@@ -697,7 +879,7 @@ function play(on) {
   if (on) {
     token++; drawRig(); S.imgReg = full(); placeImg();
     if (window.studio) studio.play(S.i, S.loop);
-    else $("#view").src = `/api/play?from=${S.i}&view=${S.view === "table" ? "film" : S.view}&token=${token}&loop=${S.loop ? 1 : 0}`;
+    else $("#view").src = here(`/api/play?from=${S.i}&view=${S.view === "table" ? "film" : S.view}&token=${token}&loop=${S.loop ? 1 : 0}`);
     $("#ms").textContent = "projecting";
     playPoll = setInterval(async () => {
       const v = await api("/api/version");
@@ -732,35 +914,117 @@ $("#undo").onclick = () => undo(false);
 $("#exp").onclick = async () => { const r = await api("/api/export", {view: S.view === "table" ? "film" : S.view}); if (r.error) toast(r.error); };
 
 document.addEventListener("keydown", e => {
-  if (e.target.isContentEditable || e.target.tagName === "INPUT") return;
+  if (e.target.isContentEditable || e.target.tagName === "INPUT" || $("#films")?.open || !S.sheet) return;
   const k = e.key;
   if ((e.metaKey || e.ctrlKey) && k.toLowerCase() === "z") { e.preventDefault(); return undo(e.shiftKey); }
-  if (e.metaKey || e.ctrlKey) return;
-  if (k === "ArrowLeft") go(S.i - (e.shiftKey ? 12 : 1));
-  else if (k === "ArrowRight") go(S.i + (e.shiftKey ? 12 : 1));
+  if (e.metaKey || e.ctrlKey) {
+    const f = {c: copy, x: cut, v: () => paste(), d: duplicate, a: () => { if (D().length > 1) show(0, D().length - 1); }}[k.toLowerCase()];
+    if (f && !S.playing) { e.preventDefault(); f(); }
+    return;
+  }
+  if (k === "ArrowLeft") { e.preventDefault(); go(S.i - (e.altKey ? 12 : 1), e.shiftKey); }
+  else if (k === "ArrowRight") { e.preventDefault(); go(S.i + (e.altKey ? 12 : 1), e.shiftKey); }
+  else if (k === "Home") go(0, e.shiftKey);
+  else if (k === "End") go(D().length - 1, e.shiftKey);
   else if (k === " ") { e.preventDefault(); play(); }
   else if (k === "Enter") shootNow();
   else if (k === "f" || k === "F") flip();
   else if (k === "o" || k === "O") $("#onion").click();
   else if (k === "h" || k === "H") $("#handles").click();
   else if (k === "t" || k === "T") setTravel(!S.travel);
-  else if (k === "Escape") { setTravel(false); select(null); selLayer(null); }
+  else if (k === "Escape") { if (picked() > 1) return go(S.i); setTravel(false); select(null); selLayer(null); }
   else if (k === "=" || k === "+") zoomCentre(1.5);
   else if (k === "-" || k === "_") zoomCentre(1 / 1.5);
   else if (k === "0") setRegion(full());
   else if (k === "Tab") { e.preventDefault(); const ids = castIds(); select(ids[(ids.indexOf(S.sel) + 1) % ids.length]); }
-  else if (k >= "1" && k <= "4") op("hold", [S.i, +k]);
-  else if (k === "Backspace" || k === "Delete") op("delete", [S.i]);
+  else if (k >= "1" && k <= "4") setHold(+k);
+  else if (k === "Backspace" || k === "Delete") remove();
 });
+
+/* ------------------------------------------------------------------ projects: each film its own folder */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+function ago(s) {
+  const d = (Date.now() / 1000 - s) / 60;
+  if (d < 1) return "just now"; if (d < 60) return plural(Math.floor(d), "minute") + " ago"; if (d < 1440) return plural(Math.floor(d / 60), "hour") + " ago";
+  return d < 43200 ? plural(Math.floor(d / 1440), "day") + " ago" : new Date(s * 1000).toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"});
+}
+const stuck = () => !S.sheet || S.gone;    // no film to go back to: one has to be picked
+async function openProject(id) {        // a fresh page: nothing of one film is left lying on another
+  if (S.playing) play(false);
+  if (!stuck()) { await saveNote(); await saveTitle(); }       // still being written: kept first
+  while (busy.size) await Promise.allSettled([...busy]);
+  location.href = "/?project=" + encodeURIComponent(id);
+}
+async function openFilms(say = "", mark) {
+  const box = $("#films"), {projects, sets, tints} = await send("/api/projects");
+  box.innerHTML = `<div class="films"><div class="top"><h2>Projects</h2><button class="btn go" data-new>New film</button>${!stuck() ? `<button class="btn" data-shut>Close</button>` : ""}</div>
+    <div class="say" role="status">${esc(say)}</div>
+    <div class="grid">${projects.map(p => `<div class="film${p.id === (mark ?? S.pid) ? " on" : ""}" data-id="${esc(p.id)}">
+      <button class="pic" data-open ${p.broken ? "disabled" : ""} aria-label="Open ${esc(p.title)}">${p.broken ? "This sheet cannot be read" : `<img alt="" loading="lazy" src="/api/project_pic?project=${encodeURIComponent(p.id)}&v=${p.rev}">`}</button>
+      <h3 title="${esc(p.title)}">${esc(p.title)}</h3>
+      <small>${p.broken ? esc(p.id) : `${plural(p.drawings, "drawing")} · ${p.seconds} s · ${ago(p.modified)}`}</small>
+      <div class="acts">${p.id === S.pid ? "<span>Open now</span>" : ""}${p.broken ? "" : "<button data-copy>Duplicate</button>"}${p.id === S.pid ? "" : "<button data-bin>Throw away</button>"}</div></div>`).join("")}</div></div>`;
+  if (!box.open) box.showModal();
+  box.onclose = () => { if (stuck()) box.showModal(); };       // Escape
+  box.onclick = async e => {
+    if (e.target === box) { if (!stuck()) box.close(); return; }
+    const b = e.target.closest("button"), id = b?.closest(".film")?.dataset.id; if (!b || b.disabled) return;
+    const fail = t => { box.querySelector(".say").textContent = t; b.disabled = false; };
+    if ("shut" in b.dataset) return box.close();
+    if ("new" in b.dataset) return newFilm(sets, tints);
+    if ("open" in b.dataset) return id === S.pid && !stuck() ? box.close() : openProject(id);
+    if ("bin" in b.dataset && !b.classList.contains("sure")) { b.className = "sure"; b.textContent = "Really throw away?"; b.onblur = () => { b.className = ""; b.textContent = "Throw away"; }; return; }
+    b.onblur = null; b.disabled = true;
+    while (busy.size) await Promise.allSettled([...busy]);
+    const copy = "copy" in b.dataset, title = projects.find(p => p.id === id).title;
+    const r = await send(copy ? "/api/project_copy" : "/api/project_bin", {project: id});
+    if (r.error) return fail(r.error);
+    openFilms(copy ? `${title} was duplicated. Open the copy and click its title to rename it.` : `${title} was moved to projects/.trash.`, copy ? r.project : undefined);
+  };
+}
+function newFilm(sets, tints) {
+  const box = $("#films"); let set = sets[0] ?? "", tint = "night";
+  const word = s => s ? s[0].toUpperCase() + s.slice(1).replace(/_/g, " ") : "Bare table";
+  box.innerHTML = `<form class="films newfilm"><div class="top"><h2>New film</h2></div><div class="say" role="alert"></div>
+    <div class="field"><label for="nfname">Name</label><input id="nfname" maxlength="120" autocomplete="off" spellcheck="false" required></div>
+    <label>Set</label><div class="grid">${[...sets, ""].map(s => `<button type="button" class="pick" data-set="${esc(s)}"><span class="pic"><img alt=""></span>${esc(word(s))}</button>`).join("")}</div>
+    <div class="field"><label>Light</label><div class="dots">${tints.map(k => `<button type="button" class="dot" data-tint="${k}" title="${k} light" aria-label="${k} light" style="background:${TINT_UI[k] || "#888"}"></button>`).join("")}</div></div>
+    <div class="row" style="margin:0"><button class="btn go">Start the film</button><button type="button" class="btn" data-back>Back</button></div></form>`;
+  const form = box.querySelector("form"), draw = () => {
+    form.querySelectorAll("[data-set]").forEach(b => {
+      b.classList.toggle("on", b.dataset.set === set); b.setAttribute("aria-pressed", b.dataset.set === set);
+      const u = `/api/project_pic?set=${encodeURIComponent(b.dataset.set)}&tint=${tint}`, im = b.querySelector("img"); if (im.getAttribute("src") !== u) im.src = u;
+    });
+    form.querySelectorAll("[data-tint]").forEach(b => { b.classList.toggle("on", b.dataset.tint === tint); b.setAttribute("aria-pressed", b.dataset.tint === tint); });
+  };
+  box.onclick = e => {
+    if (e.target === box) return;          // a stray click must not lose the name
+    const d = e.target.closest("button")?.dataset; if (!d) return;
+    if ("set" in d) { set = d.set; draw(); } else if (d.tint) { tint = d.tint; draw(); } else if ("back" in d) openFilms();
+  };
+  form.onsubmit = async e => {
+    e.preventDefault(); const go = form.querySelector(".go"); go.disabled = true;
+    const r = await send("/api/project_new", {title: $("#nfname").value, set, tint});
+    if (r.error) { form.querySelector(".say").textContent = r.error; go.disabled = false; return; }
+    openProject(r.project);
+  };
+  draw(); $("#nfname").focus();
+}
+if (!window.studio) {
+  $("#project").innerHTML = `Projects <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg>`;
+  $("#project").onclick = () => openFilms();
+}
 
 /* ------------------------------------------------------------------ the sheet is shared with Claude */
 setInterval(async () => {
-  const v = await api("/api/version");
+  if (stuck()) return;
+  const v = await api("/api/version"); if (v.gone) return;
   const ex = v.export || {};
   $("#expst").innerHTML = ex.state === "running" ? `shooting ${ex.done}/${ex.total}` :
     ex.state === "error" ? "Export failed" :
     ex.url ? `<a href="${ex.url}" download="film.${ex.ext}">Download film.${ex.ext}</a>` :
-    ex.state === "done" ? `<a href="/api/film.mp4" target="_blank">film.mp4</a> · ${ex.frames} frames in ${ex.seconds}s` : "";
+    ex.state === "done" ? `<a href="${here("/api/film.mp4")}" target="_blank">film.mp4</a> · ${ex.frames} frames in ${ex.seconds}s` : "";
   if (v.version !== S.version && !S.playing && !document.querySelector(":active")) {
     const outside = v.outside !== S.outside; S.outside = v.outside;
     await load(); if (outside) toast("The sheet was changed outside — reloaded");
